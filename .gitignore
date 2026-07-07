@@ -17,3 +17,6 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+notebooks/.ipynb_checkpoints/
+figures/*.png
