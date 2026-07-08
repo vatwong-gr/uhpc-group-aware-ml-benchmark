@@ -20,3 +20,4 @@ Thumbs.db
 
 notebooks/.ipynb_checkpoints/
 figures/*.png
+reports/*.xlsx

@@ -16,6 +16,7 @@ from scripts.data_prep import (
 )
 from scripts.models import get_algorithms
 from scripts.evaluate import benchmark_algorithms
+from scripts.generate_report import generate_report
 
 DATA_PATH = Path("data/raw/demo_rpc_data.csv")
 TEST_TYPES = ["CC", "ST", "FB"]  # per your instruction: we need all three
@@ -70,6 +71,9 @@ def main():
         best = results_df.iloc[0]
         print(f"  Best for {test_type}: {best['algorithm']} "
               f"(RMSE={best['RMSE_mean']:.2f}, R2={best['R2_mean']:.2f})")
+
+    report_path = generate_report(df, all_results, data_path=str(DATA_PATH))
+    print(f"\nExcel report generated -> {report_path}")
 
 
 if __name__ == "__main__":
