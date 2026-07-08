@@ -29,16 +29,29 @@ def benchmark_algorithms(X, y, groups, algorithms: dict, n_splits: int = 5, rand
     results = []
     for name, model in algorithms.items():
         maes, rmses, r2s = [], [], []
-        for train_idx, test_idx in gkf.split(X, y, groups):
+        failed = False
+        for fold_i, (train_idx, test_idx) in enumerate(gkf.split(X, y, groups)):
             X_train, X_test = X.iloc[train_idx], X.iloc[test_idx]
             y_train, y_test = y.iloc[train_idx], y.iloc[test_idx]
 
-            model.fit(X_train, y_train)
-            preds = model.predict(X_test)
+            try:
+                model.fit(X_train, y_train)
+                preds = model.predict(X_test)
+            except Exception as e:
+                # One algorithm failing on one fold should not kill the
+                # whole benchmark -- log it, skip this algorithm, move on.
+                print(f"  [evaluate.py] {name} failed on fold {fold_i}: "
+                      f"{type(e).__name__}: {e}")
+                failed = True
+                break
 
             maes.append(mean_absolute_error(y_test, preds))
             rmses.append(np.sqrt(mean_squared_error(y_test, preds)))
             r2s.append(r2_score(y_test, preds))
+
+        if failed or len(maes) == 0:
+            print(f"  [evaluate.py] Skipping {name} -- did not complete all folds.")
+            continue
 
         results.append({
             "algorithm": name,
@@ -46,6 +59,11 @@ def benchmark_algorithms(X, y, groups, algorithms: dict, n_splits: int = 5, rand
             "RMSE_mean": np.mean(rmses), "RMSE_std": np.std(rmses),
             "R2_mean": np.mean(r2s), "R2_std": np.std(r2s),
         })
+
+    if not results:
+        print("  [evaluate.py] WARNING: every algorithm failed for this test_type.")
+        return pd.DataFrame(columns=["algorithm", "MAE_mean", "MAE_std",
+                                       "RMSE_mean", "RMSE_std", "R2_mean", "R2_std"])
 
     results_df = pd.DataFrame(results).sort_values("RMSE_mean")
     return results_df
