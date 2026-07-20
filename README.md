@@ -16,7 +16,7 @@ Two independent single-target benchmarks (never pooled, never multi-output):
 | Target | Training data | External evidence |
 |---|---|---|
 | Compressive strength (fc) | Mahjoubi V1, fc sheet — 626 records, 8 flagged excluded → 618 | Tier B: Marani-651 (common-feature) · Tier C: 11 KUCSC–MSU mixes |
-| Flexural strength (ff) | Mahjoubi V1, ff sheet — 317 records, 1 flagged excluded → 316 | Tier B: Marani-651 Malik Dataset · Tier C only: 11 KUCSC–MSU mixes|
+| Flexural strength (ff) | Mahjoubi V1, ff sheet — 317 records, 1 flagged excluded → 316 | Tier B: Malik Dataset · Tier C only: 11 KUCSC–MSU mixes|
 
 Ten algorithms: Ridge, Elastic Net, SVR, RandomForest, Extra Trees, XGBoost,
 LightGBM, CatBoost, MLP, and a stacking ensemble (XGB+LGBM+CatBoost+RF bases,
