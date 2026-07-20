@@ -15,8 +15,8 @@ Two independent single-target benchmarks (never pooled, never multi-output):
 
 | Target | Training data | External evidence |
 |---|---|---|
-| Compressive strength (fc) | Mahjoubi V1, fc sheet — 626 records, 8 flagged excluded → 618 | Tier B: Marani-651 (common-feature) · Tier C: 11 KUCSC–MSU mixes |
-| Flexural strength (ff) | Mahjoubi V1, ff sheet — 317 records, 1 flagged excluded → 316 | Tier C only: 11 KUCSC–MSU mixes (no external flexural compilation exists) |
+| Compressive strength (fc) | Mahjoubi V1, fc sheet — 626 records, 8 flagged excluded to 618 | Tier B: Marani-651 (common-feature) · Tier C: 11 KUCSC-MSU mixes |
+| Flexural strength (ff) | Mahjoubi V1, ff sheet — 317 records, 1 flagged excluded to 316 | Tier B-FS: screened Malik compilation · Tier C: 11 KUCSC-MSU mixes |
 
 Ten algorithms: Ridge, Elastic Net, SVR, RandomForest, Extra Trees, XGBoost,
 LightGBM, CatBoost, MLP, and a stacking ensemble (XGB+LGBM+CatBoost+RF bases,
@@ -24,16 +24,20 @@ elastic-net meta-learner fitted on out-of-fold predictions only).
 
 ## Leakage-safe protocol
 
-- GroupKFold cross-validation, **group = mixture identity + literature source**
+- GroupKFold cross-validation. **Group = mixture identity**, assigned by
+  exact match on the 21 composition columns (GROUPING_SPEC, ratified). Same
+  mixture at a different curing age or specimen size stays in one group;
+  grouping is deterministic, never similarity-based, and the data file is
+  never modified.
 - Nested CV: inner loop tunes hyperparameters, outer loop estimates
-  generalisation; preprocessing fitted inside training folds only
-- Parallel naive random split reported as the **optimism gap**
+  generalisation; preprocessing fitted inside training folds only.
+- Parallel naive random split reported as the **optimism gap**.
 - Tier B uses the 12-variable common-feature configuration (no imputation of
-  columns Marani never measured)
-- Size-feature ablation (with/without specimen dimensions) as a second,
-  feature-level leakage check
-- Conformal prediction intervals (MAPIE, CQR, Mondrian by fly-ash band, 90%),
-  calibrated independently per target
+  columns Marani never measured).
+- Size-feature ablation (FULL vs NO_SIZE) as a second, feature-level leakage
+  check.
+- Conformal prediction intervals (split conformal via MAPIE, Mondrian by
+  fly-ash band, 90% nominal), calibrated independently per target.
 
 ## Data integrity
 
@@ -46,21 +50,51 @@ Raw data is never committed to this repository.
 
 ```
 conda activate rpc_ml_2026
-python run.py --target fc    # compressive-strength benchmark
-python run.py --target ff    # flexural-strength benchmark
+pip install -r requirements.txt
+
+python run.py --target both              # fc and ff, leakage-safe baseline
+python run.py --target fc --random-arm   # add the naive arm (optimism gap)
+python run.py --target both --tune --size-ablation   # M2: tuning + ablation
 ```
 
-Outputs land in `runs/<date>_<target>/` as the six per-target files defined
-by the Q12 checklist: `cv_summary.csv`, `cv_per_fold.csv`,
-`test_predictions_intervals.csv`, `feature_importance.csv`,
-`importance.png`, `report.json`, plus figure PNGs.
+Each invocation writes a self-contained, timestamped folder
+`runs/<timestamp>_<targets>/`:
+
+| File | Contents |
+|---|---|
+| `cv_metrics.csv` | per-fold R2/RMSE/MAE, one row per algorithm x fold (FAILED rows explicit) |
+| `cv_summary.csv` | leaderboard: mean +/- sample-SD (ddof=1) across folds |
+| `fold_assignments.csv` | row_id to group_id to outer fold (audit trail) |
+| `environment.txt` | pip freeze + seed (reproducibility snapshot) |
+| `run_config.json` | exact settings + verified input hashes |
+
+## Verification (run before every push)
+
+```
+python sanity_checks.py --data data/raw/Mahjoubi2021_V1_labeled.xlsx \
+    --folds runs/<folder>/fold_assignments.csv \
+    --metrics runs/<folder>/cv_metrics.csv
+```
+Expected: `RESULT: ALL GREEN`. A FAIL means do not push.
+
+## Delivery milestones (IMPLEMENTATION_BRIEF)
+
+- **M1** (done) real-data baseline benchmark (both targets), ratified
+  grouping, sanity checks green, per-fold outputs
+- **M2** all 10 algorithms incl. stacking, nested 5/3 CV, random arm, size
+  ablation
+- **M3** conformal intervals (split conformal, Mondrian FA bands, coverage)
+- **M4** frozen Tier B / Tier C predictions + intervals; prediction tool
 
 ## Repository layout
 
 ```
-DATA_SOURCES.md      file names + SHA-256 hashes (the verification reference)
+DATA_SOURCES.md      file names + SHA-256 hashes (verification reference)
+config.yaml          protocol constants (seed, folds, alpha, calibration)
+requirements.txt     pinned environment
+sanity_checks.py     pre-push leakage & integrity audit
 data/raw/            input .xlsx files (gitignored, immutable)
-scripts/             pipeline modules
+scripts/             pipeline modules (verify_data, data_prep, models, evaluate)
 runs/                one folder per run — the auditable results record
 notebooks/           exploration only
 papers/              manuscript-related material
