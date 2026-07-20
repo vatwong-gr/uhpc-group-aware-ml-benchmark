@@ -1,0 +1,170 @@
+"""
+sanity_checks.py - standalone leakage & integrity checks for the P_ML01 pipeline.
+
+Run this yourself BEFORE every push. Every check prints [PASS]/[FAIL]/[SKIP];
+exit code is 1 if anything FAILs.
+
+Usage:
+    python sanity_checks.py --data <Mahjoubi2021_V1_labeled.xlsx> \
+        [--folds results/fold_assignments.csv] \
+        [--intervals results/predictions_intervals.csv] \
+        [--metrics results/cv_metrics.csv]
+
+File formats expected = the M4 output contract in IMPLEMENTATION_BRIEF_FOR_DHRUV.md.
+The dataset file is opened READ-ONLY and never modified.
+"""
+
+import argparse
+import sys
+
+import pandas as pd
+
+# The 21 composition columns that define mixture identity (GROUPING_SPEC).
+COMP_COLS = [
+    "cement_kg_m3", "cement_strength_mpa", "cement_type_code", "cement_class_code",
+    "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3", "nano_silica_kg_m3",
+    "limestone_kg_m3", "sand_kg_m3", "coarse_agg_kg_m3", "max_agg_size_mm",
+    "quartz_powder_kg_m3", "water_kg_m3", "superplasticizer_kg_m3",
+    "ps_fiber_pct", "ps_fiber_dia_um", "ps_fiber_len_mm",
+    "steel_fiber_pct", "steel_fiber_dia_mm", "steel_fiber_len_mm",
+]
+SHEETS = {"fc": "Compressive strength", "ff": "Flexural strength"}
+EXPECTED_OK = {"fc": 618, "ff": 316}
+VALID_TARGETS = set(SHEETS)
+COVERAGE_LO, COVERAGE_HI = 0.85, 0.95
+
+_failures = []
+
+
+def report(name: str, ok: bool | None, detail: str = "") -> None:
+    if ok is None:
+        print(f"[SKIP] {name}" + (f" - {detail}" if detail else ""))
+    elif ok:
+        print(f"[PASS] {name}" + (f" - {detail}" if detail else ""))
+    else:
+        print(f"[FAIL] {name}" + (f" - {detail}" if detail else ""))
+        _failures.append(name)
+
+
+def load_sheets(data_path: str) -> dict:
+    out = {}
+    for tgt, sheet in SHEETS.items():
+        df = pd.read_excel(data_path, sheet_name=sheet)
+        ok = df[df["data_flag"] == "ok"].copy()
+        ok["_comp_key"] = list(map(tuple, ok[COMP_COLS].round(6).to_numpy()))
+        out[tgt] = ok
+    return out
+
+
+def check_row_counts(sheets: dict) -> None:
+    for tgt, df in sheets.items():
+        n = len(df)
+        report(f"row count ({tgt})", n == EXPECTED_OK[tgt],
+               f'ok rows = {n}, expected {EXPECTED_OK[tgt]}')
+
+
+def check_folds(sheets: dict, folds_path: str | None) -> None:
+    if not folds_path:
+        report("group integrity (folds)", None, "no --folds file given")
+        return
+    folds = pd.read_csv(folds_path)
+    need = {"target", "row_id", "group_id", "outer_fold"}
+    if not need.issubset(folds.columns):
+        report("group integrity (folds)", False,
+               f"fold_assignments.csv missing columns: {sorted(need - set(folds.columns))}")
+        return
+    bad_targets = set(folds["target"]) - VALID_TARGETS
+    report("targets are fc/ff only (folds)", not bad_targets,
+           f"unexpected targets: {sorted(bad_targets)}" if bad_targets else "fc, ff")
+    for tgt in sorted(set(folds["target"]) & VALID_TARGETS):
+        sub = folds[folds["target"] == tgt]
+        df = sheets[tgt]
+        merged = sub.merge(df[["row_id", "_comp_key"]], on="row_id", how="left")
+        missing = merged["_comp_key"].isna().sum()
+        report(f"fold rows exist in data ({tgt})", missing == 0,
+               f"{missing} row_ids not found among ok rows" if missing else f"{len(sub)} rows matched")
+        # 1) a declared group must sit in exactly one fold (=> never train AND val)
+        g2f = merged.groupby("group_id")["outer_fold"].nunique()
+        split_groups = g2f[g2f > 1]
+        report(f"no group in both train and val ({tgt})", len(split_groups) == 0,
+               f"{len(split_groups)} group_ids span multiple folds: "
+               f"{list(split_groups.index[:5])}" if len(split_groups) else
+               f"{g2f.size} groups, each in exactly one fold")
+        # 2) identical composition (recomputed key) must never straddle folds,
+        #    even if the declared group_id says otherwise (catches similarity ids)
+        k2f = merged.dropna(subset=["_comp_key"]).groupby("_comp_key")["outer_fold"].nunique()
+        straddle = k2f[k2f > 1]
+        report(f"no train-test overlap on composition key ({tgt})", len(straddle) == 0,
+               f"{len(straddle)} identical mixtures appear in more than one fold"
+               if len(straddle) else f"{k2f.size} unique mixtures, all fold-consistent")
+
+
+def check_intervals(intervals_path: str | None) -> None:
+    if not intervals_path:
+        report("coverage check (intervals)", None, "no --intervals file given")
+        return
+    iv = pd.read_csv(intervals_path)
+    need = {"target", "tier", "row_id", "y_true", "y_pred", "lo", "hi", "method", "alpha"}
+    if not need.issubset(iv.columns):
+        report("coverage check (intervals)", False,
+               f"predictions_intervals.csv missing columns: {sorted(need - set(iv.columns))}")
+        return
+    bad_targets = set(iv["target"]) - VALID_TARGETS
+    report("targets are fc/ff only (intervals)", not bad_targets,
+           f"unexpected targets: {sorted(bad_targets)}" if bad_targets else "fc, ff")
+    # OOD rows must not be pooled into headline coverage
+    if "final_role" in iv.columns:
+        pooled = iv[(iv.get("final_role") == "OOD_diagnostic")]
+        headline = iv[~(iv.get("final_role") == "OOD_diagnostic")]
+        if len(pooled):
+            cov_ood = ((pooled.y_true >= pooled.lo) & (pooled.y_true <= pooled.hi)).mean()
+            print(f"[INFO] OOD_diagnostic rows: {len(pooled)} "
+                  f"(coverage {cov_ood:.1%} - diagnostic only, no pass/fail, never pooled)")
+    else:
+        headline = iv
+    for (tgt, tier), grp in headline.groupby(["target", "tier"]):
+        cov = ((grp.y_true >= grp.lo) & (grp.y_true <= grp.hi)).mean()
+        ok = COVERAGE_LO <= cov <= COVERAGE_HI
+        report(f"coverage in [{COVERAGE_LO}, {COVERAGE_HI}] ({tgt}/{tier})", ok,
+               f"empirical {cov:.1%} on n={len(grp)}")
+    sane = (iv.lo <= iv.hi).all()
+    report("intervals well-formed (lo <= hi)", bool(sane))
+
+
+def check_metrics(metrics_path: str | None) -> None:
+    if not metrics_path:
+        report("targets are fc/ff only (metrics)", None, "no --metrics file given")
+        return
+    m = pd.read_csv(metrics_path)
+    if "target" not in m.columns:
+        report("targets are fc/ff only (metrics)", False, "cv_metrics.csv has no 'target' column")
+        return
+    bad = set(m["target"]) - VALID_TARGETS
+    report("targets are fc/ff only (metrics)", not bad,
+           f"unexpected targets: {sorted(bad)}" if bad else "fc, ff")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="P_ML01 sanity checks (run before every push)")
+    ap.add_argument("--data", required=True, help="path to Mahjoubi2021_V1_labeled.xlsx")
+    ap.add_argument("--folds", default=None, help="results/fold_assignments.csv")
+    ap.add_argument("--intervals", default=None, help="results/predictions_intervals.csv")
+    ap.add_argument("--metrics", default=None, help="results/cv_metrics.csv")
+    args = ap.parse_args()
+
+    sheets = load_sheets(args.data)
+    check_row_counts(sheets)
+    check_folds(sheets, args.folds)
+    check_intervals(args.intervals)
+    check_metrics(args.metrics)
+
+    print("-" * 60)
+    if _failures:
+        print(f"RESULT: FAIL ({len(_failures)} check(s) failed: {_failures})")
+        return 1
+    print(f"RESULT: ALL GREEN")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

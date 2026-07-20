@@ -1,88 +1,202 @@
 """
-data_prep.py
-------------
-Loading + cleaning + feature/target splitting, following the golden rules
-in RPC_ML_Dataset_Spec.pdf:
-  - one row = one specimen (never average replicates away)
-  - mix_id is the GROUP KEY (used later for leakage-safe cross-validation)
-  - long format: test_type (CC/ST/FB) + strength_MPa
+data_prep.py  (real-data version, dual-target)
+----------------------------------------------
+Loads and prepares the three verified data files per the manuscript
+(Main.pdf) and the Master Parameter Set.
+
+Targets:  fc (Compressive strength sheet)  |  ff (Flexural strength sheet)
+Rules implemented here:
+  - data_flag exclusions: only rows with data_flag == "ok" are used
+    (8 flagged rows in fc, 1 in ff -- manuscript section 2.2 / 2.5)
+  - RULE_3 (V1 _provenance): cement_strength_mpa, cement_type_code,
+    cement_class_code are CATEGORICAL, never continuous
+  - Feature configurations (Master Parameter Set):
+      FULL        = all 24 inputs           -> Tier A + Tier C
+      COMMON12    = 12 shared with Marani   -> Tier B (fc only)
+      NO_SIZE     = FULL minus specimen dims -> size-ablation check
+  - COMMON12 harmonisation: V1's sand + coarse are summed AT RUNTIME to
+    match Marani's merged-aggregate definition (manuscript section 3.6).
+    The data files are never modified.
+  - GROUPS: group = SOURCE STUDY (professor's directive). The V1 file has
+    no per-row source column, so groups come from an external lookup file
+    the team will provide -- see get_groups() below. NO similarity-based
+    or AI-computed grouping is permitted.
 """
 
-import pandas as pd
 from pathlib import Path
+import pandas as pd
 
-# Columns we feed the model as INPUT FEATURES.
-# We deliberately EXCLUDE identifiers (mix_id, specimen_id, source) and
-# anything that leaks the answer (specimen_geometry/standard are just
-# metadata about the test, not the mix).
-FEATURE_COLUMNS = [
-    "cement_kg", "silica_fume_kg", "fly_ash_kg", "ggbfs_kg", "quartz_powder_kg",
-    "fine_sand_kg", "coarse_agg_kg", "water_kg", "superplast_kg", "steel_fiber_kg",
-    "w_b", "fa_repl_pct", "sf_b", "ggbfs_pct", "s_ca", "steel_fiber_vol_pct",
-    "fiber_L_mm", "fiber_d_mm", "curing_temp_C", "age_days",
-    # categorical columns -- need encoding before modeling, handled below
-    "fiber_type", "curing_type",
+from scripts.verify_data import verify_required
+
+DATA_DIR = Path("data/raw")
+V1_FILE = "Mahjoubi2021_V1_labeled.xlsx"
+MARANI_FILE = "Marani810_testready_v1schema.xlsx"
+MSU_FILE = "MSU_RPC_2026_v1schema.xlsx"
+
+# Path where the professor-supplied row_id -> source lookup will live.
+# Expected format: CSV with columns  row_id,source_id  covering every V1 row.
+SOURCE_MAP_PATH = Path("data/group_map/v1_source_map.csv")
+
+TARGETS = {
+    "fc": {"sheet": "Compressive strength", "target_col": "fc_mpa"},
+    "ff": {"sheet": "Flexural strength", "target_col": "flexural_strength_mpa"},
+}
+
+# RULE_3 -- categorical inputs (from the V1 _provenance sheet)
+CATEGORICAL_FEATURES = ["cement_strength_mpa", "cement_type_code", "cement_class_code"]
+
+NUMERIC_FEATURES = [
+    "cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3",
+    "nano_silica_kg_m3", "limestone_kg_m3", "sand_kg_m3", "coarse_agg_kg_m3",
+    "max_agg_size_mm", "quartz_powder_kg_m3", "water_kg_m3",
+    "superplasticizer_kg_m3", "ps_fiber_pct", "ps_fiber_dia_um",
+    "ps_fiber_len_mm", "steel_fiber_pct", "steel_fiber_dia_mm",
+    "steel_fiber_len_mm", "curing_days", "spec_width_mm", "spec_length_mm",
 ]
 
-TARGET_COLUMN = "strength_MPa"
-GROUP_COLUMN = "mix_id"
-TEST_TYPE_COLUMN = "test_type"
+FULL_FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES  # 21 + 3 = 24
+
+# Manuscript section 3.6 -- the 12 descriptors genuinely present in BOTH
+# V1 and Marani. sand here means the runtime-merged (sand + coarse) column.
+COMMON12_FEATURES = [
+    "cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3",
+    "nano_silica_kg_m3", "limestone_kg_m3", "quartz_powder_kg_m3",
+    "sand_merged_kg_m3",  # = sand_kg_m3 + coarse_agg_kg_m3, built at runtime
+    "water_kg_m3", "superplasticizer_kg_m3", "steel_fiber_pct", "curing_days",
+]
+
+NO_SIZE_FEATURES = [c for c in FULL_FEATURES
+                    if c not in ("spec_width_mm", "spec_length_mm")]  # 22
+
+FEATURE_CONFIGS = {
+    "FULL": FULL_FEATURES,
+    "COMMON12": COMMON12_FEATURES,
+    "NO_SIZE": NO_SIZE_FEATURES,
+}
 
 
-def load_raw_data(path: str | Path) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    return df
-
-
-def report_counts_per_test_type(df: pd.DataFrame) -> pd.Series:
-    """
-    Spec instruction: 'Count rows per test_type before modeling.'
-    Conformal UQ wants ~80-100+ rows per property to calibrate properly.
-    """
-    counts = df[TEST_TYPE_COLUMN].value_counts()
-    print("Rows per test_type:")
-    print(counts)
-    for tt, n in counts.items():
-        flag = "OK" if n >= 80 else "LOW -- treat as secondary/demonstration only"
-        print(f"  {tt}: {n} rows -> {flag}")
-    return counts
-
-
-def basic_clean(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Minimal cleaning for the demo pipeline:
-      - drop rows missing the target
-      - drop exact duplicate specimen rows
-      - fill s_ca NaN (mixes with no coarse aggregate) with 0,
-        since 0 coarse aggregate is a real, meaningful value here
-    Real data will likely need more (unit fixes, outlier checks, etc.) --
-    this is intentionally the simplest version to get run.py working end to end.
-    """
+def _add_merged_aggregate(df: pd.DataFrame) -> pd.DataFrame:
+    """Runtime harmonisation for COMMON12 (section 3.6). Never saved to disk."""
     df = df.copy()
-    before = len(df)
-    df = df.dropna(subset=[TARGET_COLUMN])
-    df = df.drop_duplicates(subset=["specimen_id"])
-    df["s_ca"] = df["s_ca"].fillna(0)
-    after = len(df)
-    if before != after:
-        print(f"basic_clean: dropped {before - after} rows (missing target / duplicates)")
+    df["sand_merged_kg_m3"] = df["sand_kg_m3"].fillna(0) + df["coarse_agg_kg_m3"].fillna(0)
     return df
 
 
-def get_features_target_groups(df: pd.DataFrame, test_type: str):
+def load_training(target: str, verify: bool = True) -> pd.DataFrame:
     """
-    Filter to ONE test_type (model per property, per the spec), then
-    split into X (features), y (target), groups (mix_id, for GroupKFold).
+    Load the V1 training sheet for one target and apply the flag rule.
+    Returns the cleaned dataframe (still contains row_id + target column).
     """
-    subset = df[df[TEST_TYPE_COLUMN] == test_type].copy()
+    if target not in TARGETS:
+        raise ValueError(f"target must be one of {list(TARGETS)}, got {target!r}")
+    if verify:
+        verify_required([V1_FILE], data_dir=DATA_DIR)
 
-    # one-hot encode the two categorical columns
-    subset = pd.get_dummies(subset, columns=["fiber_type", "curing_type"], drop_first=True)
+    spec = TARGETS[target]
+    df = pd.read_excel(DATA_DIR / V1_FILE, sheet_name=spec["sheet"])
 
-    feature_cols = [c for c in subset.columns if c in FEATURE_COLUMNS or
-                     c.startswith("fiber_type_") or c.startswith("curing_type_")]
+    n_before = len(df)
+    flags = df["data_flag"].value_counts()
+    df = df[df["data_flag"] == "ok"].copy()
+    n_excluded = n_before - len(df)
+    print(f"[data_prep] {target}: {n_before} rows loaded, "
+          f"{n_excluded} flagged row(s) excluded -> {len(df)} training rows")
+    if n_excluded:
+        print(f"[data_prep]   flag breakdown: "
+              f"{ {k: int(v) for k, v in flags.items() if k != 'ok'} }")
 
-    X = subset[feature_cols]
-    y = subset[TARGET_COLUMN]
-    groups = subset[GROUP_COLUMN]
-    return X, y, groups
+    df = _add_merged_aggregate(df)
+    for col in CATEGORICAL_FEATURES:  # RULE_3
+        df[col] = df[col].astype("category")
+    return df
+
+
+# GROUPING_SPEC_FOR_DHRUV (ratified, CMD-63): one group = one unique mixture,
+# by EXACT matching on the 21 composition columns. NO curing_days, NO specimen
+# dims, NO target in the key -- same mix at another age/size is the same mix.
+# Deterministic exact matching on file values; never similarity, never edits
+# to the V1 file (group_id lives only in the pipeline dataframe).
+COMP_COLS = [
+    "cement_kg_m3", "cement_strength_mpa", "cement_type_code",
+    "cement_class_code", "fly_ash_kg_m3", "slag_kg_m3",
+    "silica_fume_kg_m3", "nano_silica_kg_m3", "limestone_kg_m3",
+    "sand_kg_m3", "coarse_agg_kg_m3", "max_agg_size_mm",
+    "quartz_powder_kg_m3", "water_kg_m3", "superplasticizer_kg_m3",
+    "ps_fiber_pct", "ps_fiber_dia_um", "ps_fiber_len_mm",
+    "steel_fiber_pct", "steel_fiber_dia_mm", "steel_fiber_len_mm",
+]
+
+# Acceptance numbers from GROUPING_SPEC section e (post flag-drop):
+EXPECTED_GROUPS = {"fc": 199, "ff": 137}
+EXPECTED_MAX_FAMILY = 12
+
+
+def get_groups(df: pd.DataFrame, target: str) -> pd.Series:
+    """
+    Build group_id per the ratified GROUPING_SPEC: exact match on the 21
+    composition columns, computed AFTER flag-dropping (load_training already
+    drops), file never modified. Verifies the spec's acceptance counts.
+    """
+    nan_rows = df[df[COMP_COLS].isna().any(axis=1)]["row_id"].tolist()
+    if nan_rows:
+        raise ValueError(
+            "NaN found in composition columns -- per GROUPING_SPEC d.2 do not "
+            f"guess/impute; send this row list to the team: {nan_rows}"
+        )
+    group_id = df.groupby(COMP_COLS, sort=False).ngroup()
+
+    n_groups = group_id.nunique()
+    max_family = group_id.value_counts().max()
+    if target in EXPECTED_GROUPS and n_groups != EXPECTED_GROUPS[target]:
+        raise AssertionError(
+            f"{target}: {n_groups} groups found, spec expects "
+            f"{EXPECTED_GROUPS[target]} -- investigate before proceeding."
+        )
+    if max_family != EXPECTED_MAX_FAMILY:
+        raise AssertionError(
+            f"{target}: largest mixture family = {max_family}, spec expects "
+            f"{EXPECTED_MAX_FAMILY} -- investigate before proceeding."
+        )
+    print(f"[data_prep] {target}: {n_groups} mixture groups "
+          f"(max family {max_family}) -- matches GROUPING_SPEC")
+    return group_id
+
+
+def build_X_y(df: pd.DataFrame, target: str, config: str = "FULL"):
+    """Split a loaded dataframe into features X and target y for a config."""
+    features = FEATURE_CONFIGS[config]
+    X = df[features].copy()
+    y = df[TARGETS[target]["target_col"]].copy()
+    # categorical/numeric split for this config (used by the model pipelines)
+    cats = [c for c in features if c in CATEGORICAL_FEATURES]
+    nums = [c for c in features if c not in CATEGORICAL_FEATURES]
+    return X, y, nums, cats
+
+
+def load_marani(verify: bool = True) -> pd.DataFrame:
+    """Tier B external test set (fc only), 651 rows, already de-overlapped."""
+    if verify:
+        verify_required([MARANI_FILE], data_dir=DATA_DIR)
+    df = pd.read_excel(DATA_DIR / MARANI_FILE, sheet_name="Marani651_testready")
+    assert len(df) == 651, f"Expected 651 Marani rows, found {len(df)}"
+    df = _add_merged_aggregate(df)
+    return df
+
+
+def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
+    """
+    Tier C experimental set (11 mixes) for either target.
+    Returns df including mix_id and subset_tag (in_domain / ood_ca);
+    the two subsets must always be REPORTED SEPARATELY.
+    NOTE: cement grade 42.5 in this file is an ASSUMED value; run.py must
+    run the mandatory 42.5 vs 52.5 sensitivity pair for Tier C.
+    """
+    if verify:
+        verify_required([MSU_FILE], data_dir=DATA_DIR)
+    sheet = TARGETS[target]["sheet"]
+    df = pd.read_excel(DATA_DIR / MSU_FILE, sheet_name=sheet)
+    assert len(df) == 11, f"Expected 11 MSU rows, found {len(df)}"
+    df = _add_merged_aggregate(df)
+    for col in CATEGORICAL_FEATURES:
+        df[col] = df[col].astype("category")
+    return df

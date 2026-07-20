@@ -1,79 +1,130 @@
 """
-run.py
-------
-End-to-end demo run of the RPC-ML pipeline (Paper 1: CS/ML track).
-Runs on DEMO data (data/raw/demo_rpc_data.csv) so the pipeline can be
-verified before real lab data arrives.
+run.py  (M1 version)
+--------------------
+Entry point for the P_ML01 benchmark.
 
 Usage:
-    python scripts/make_demo_data.py   # only needed once, to create demo data
-    python run.py
+    python run.py --target fc          # one target
+    python run.py --target both        # fc then ff
+    python run.py --target fc --tune   # M2 mode: nested tuning ON
+    python run.py --target fc --random-arm   # add the plain-KFold arm
+
+Each invocation writes a self-contained per-run folder:
+    runs/<timestamp>_<target(s)>/
+        cv_metrics.csv        per-fold rows (M4 file 1)
+        cv_summary.csv        mean +/- sd (ddof=1) leaderboard
+        fold_assignments.csv  row -> group_id -> outer fold (M4 file 2)
+        environment.txt       pip freeze + seed (M4 file 4)
+        run_config.json       exact settings + verified input hashes
+
+Pipeline order per target: verify hashes -> load + flag-drop -> build
+group_id (GROUPING_SPEC, acceptance counts enforced) -> benchmark.
 """
 
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime
 from pathlib import Path
-from scripts.data_prep import (
-    load_raw_data, basic_clean, report_counts_per_test_type, get_features_target_groups
-)
-from scripts.models import get_algorithms
-from scripts.evaluate import benchmark_algorithms
-from scripts.generate_report import generate_report
 
-DATA_PATH = Path("data/raw/demo_rpc_data.csv")
-TEST_TYPES = ["CC", "ST", "FB"]  # per your instruction: we need all three
+import pandas as pd
+import yaml
+
+from scripts.verify_data import verify_required
+from scripts.data_prep import (load_training, get_groups, build_X_y,
+                               V1_FILE, DATA_DIR)
+from scripts.models import get_algorithms
+from scripts.evaluate import run_benchmark, summarise
+
+CONFIG = yaml.safe_load(Path("config.yaml").read_text())
+
+
+def run_target(target, *, tune, random_arm, size_configs, verified_hashes):
+    seed = CONFIG["seed"]
+    df = load_training(target, verify=False)  # verified once in main()
+    gid = get_groups(df, target)              # enforces GROUPING_SPEC counts
+    groups = gid.to_numpy()
+    df = df.set_index("row_id")               # row_id flows into fold_assignments
+
+    all_fold_rows, all_assign = [], []
+    for size_config in size_configs:
+        X, y, nums, cats = build_X_y(df, target, size_config)
+        algos = get_algorithms(nums, cats, random_state=seed)
+
+        modes = ["group"] + (["random"] if random_arm else [])
+        for mode in modes:
+            per_fold, assigns = run_benchmark(
+                X, y, groups, algos, target=target, split_mode=mode,
+                size_config=size_config,
+                n_splits=CONFIG["cv"]["outer_folds"], tune=tune,
+                inner_splits=CONFIG["cv"]["inner_folds"], seed=seed)
+            all_fold_rows.append(per_fold)
+            all_assign.append(assigns)
+
+    return pd.concat(all_fold_rows, ignore_index=True), \
+           pd.concat(all_assign, ignore_index=True)
 
 
 def main():
-    print("=" * 60)
-    print("RPC-ML-2026 pipeline run")
-    print("=" * 60)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--target", choices=["fc", "ff", "both"], required=True)
+    ap.add_argument("--tune", action="store_true",
+                    help="nested inner-loop tuning (M2); off = M1 baseline")
+    ap.add_argument("--random-arm", action="store_true",
+                    help="also run the plain-KFold arm (optimism gap)")
+    ap.add_argument("--size-ablation", action="store_true",
+                    help="run FULL and NO_SIZE configs (M2)")
+    args = ap.parse_args()
 
-    if not DATA_PATH.exists():
-        raise FileNotFoundError(
-            f"{DATA_PATH} not found. Run `python scripts/make_demo_data.py` first."
-        )
+    targets = ["fc", "ff"] if args.target == "both" else [args.target]
+    size_configs = ["FULL", "NO_SIZE"] if args.size_ablation else ["FULL"]
 
-    df = load_raw_data(DATA_PATH)
-    print(f"\nLoaded {len(df)} specimen rows, {df['mix_id'].nunique()} unique mixes.")
+    verified = verify_required([V1_FILE], data_dir=DATA_DIR)
 
-    report_counts_per_test_type(df)
-    df = basic_clean(df)
+    stamp = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    out_dir = Path("runs") / f"{stamp}_{'-'.join(targets)}"
+    out_dir.mkdir(parents=True, exist_ok=False)
+    print(f"[run] output folder: {out_dir}")
 
-    all_results = {}
-    for test_type in TEST_TYPES:
-        print("\n" + "-" * 60)
-        print(f"Benchmarking algorithms for test_type = {test_type}")
-        print("-" * 60)
+    fold_frames, assign_frames = [], []
+    for target in targets:
+        pf, fa = run_target(target, tune=args.tune, random_arm=args.random_arm,
+                            size_configs=size_configs, verified_hashes=verified)
+        fold_frames.append(pf)
+        assign_frames.append(fa)
 
-        X, y, groups = get_features_target_groups(df, test_type)
-        n_rows = len(X)
-        n_groups = groups.nunique()
-        print(f"  {n_rows} rows across {n_groups} mixes")
+    per_fold = pd.concat(fold_frames, ignore_index=True)
+    assignments = pd.concat(assign_frames, ignore_index=True)
+    summary = summarise(per_fold)
 
-        if n_rows < 20:
-            print(f"  Too few rows to benchmark meaningfully -- skipping {test_type}.")
-            continue
+    per_fold.to_csv(out_dir / "cv_metrics.csv", index=False)
+    # fold_assignments.csv = GROUP-mode assignments only (the audit contract).
+    # The random arm intentionally splits groups across folds -- including it
+    # here would (correctly) fail sanity_checks.py's one-fold-per-group rule.
+    (assignments[assignments["split_mode"] == "group"]
+     .drop(columns=["split_mode"]).drop_duplicates()
+     .to_csv(out_dir / "fold_assignments.csv", index=False))
+    summary.to_csv(out_dir / "cv_summary.csv", index=False)
 
-        algorithms = get_algorithms()
-        results_df = benchmark_algorithms(X, y, groups, algorithms, n_splits=5)
-        all_results[test_type] = results_df
+    # M4 file 4: environment snapshot (reproducibility record)
+    freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"],
+                            capture_output=True, text=True).stdout
+    (out_dir / "environment.txt").write_text(
+        f"# seed: {CONFIG['seed']}\n# python: {sys.version}\n{freeze}")
 
-        print(results_df.to_string(index=False))
+    (out_dir / "run_config.json").write_text(json.dumps({
+        "timestamp": stamp, "targets": targets, "tune": args.tune,
+        "random_arm": args.random_arm, "size_configs": size_configs,
+        "config_yaml": CONFIG, "verified_input_hashes": verified,
+    }, indent=2))
 
-        out_path = Path("figures") / f"benchmark_results_{test_type}.csv"
-        out_path.parent.mkdir(exist_ok=True)
-        results_df.to_csv(out_path, index=False)
-        print(f"  Saved results -> {out_path}")
-
-    print("\n" + "=" * 60)
-    print("Pipeline run complete.")
-    print("=" * 60)
-    for test_type, results_df in all_results.items():
-        best = results_df.iloc[0]
-        print(f"  Best for {test_type}: {best['algorithm']} "
-              f"(RMSE={best['RMSE_mean']:.2f}, R2={best['R2_mean']:.2f})")
-
-    report_path = generate_report(df, all_results, data_path=str(DATA_PATH))
-    print(f"\nExcel report generated -> {report_path}")
+    n_failed = int((per_fold["status"] == "FAILED").sum())
+    print("\n" + "=" * 66)
+    print(f"[run] complete -> {out_dir}")
+    if n_failed:
+        print(f"[run] *** {n_failed} FAILED fold-runs -- see cv_metrics.csv ***")
+    print(summary.to_string(index=False))
 
 
 if __name__ == "__main__":
