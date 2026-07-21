@@ -38,9 +38,17 @@ def _outer_splitter(split_mode: str, n_splits: int, seed: int):
 
 def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
                   size_config="FULL", n_splits=5, tune=False, inner_splits=3,
-                  seed=42):
+                  seed=42, numeric_cols=None, categorical_cols=None,
+                  include_stacking=False):
     """
     Run every algorithm through the outer CV under one split mode.
+
+    If include_stacking=True (and numeric_cols/categorical_cols are given),
+    the Stacking ensemble is built PER OUTER FOLD so its meta-learner sees
+    only out-of-fold base predictions computed with that fold's group-aware
+    inner CV -- the anti-leakage rule (decision 23). numeric_cols /
+    categorical_cols are needed because the stack's preprocessing must match
+    the current size_config.
 
     algorithms: {name: (pipeline, search_space)} from models.get_algorithms.
     Returns (per_fold_df, fold_assignments_df).
@@ -105,6 +113,60 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
                 msg = f"{type(e).__name__}: {e}"
                 print("!" * 70)
                 print(f"[evaluate] FAILED: {name} fold {k} ({target}/{split_mode})")
+                print(f"[evaluate]   {msg}")
+                print("!" * 70, flush=True)
+                row.update({"status": "FAILED", "R2": np.nan, "RMSE": np.nan,
+                            "MAE": np.nan, "error": msg})
+            records.append(row)
+
+    # ---- Stacking ensemble (built per outer fold) --------------------------
+    if include_stacking and numeric_cols is not None and categorical_cols is not None:
+        from scripts.models import make_stacking
+        print(f"[evaluate] {target} | {split_mode} | {size_config} | Stack ...",
+              flush=True)
+        for k, (tr, te) in enumerate(folds):
+            X_tr, X_te = X.iloc[tr], X.iloc[te]
+            y_tr, y_te = y.iloc[tr], y.iloc[te]
+            row = {"target": target, "algorithm": "Stack", "split_mode": split_mode,
+                   "size_config": size_config, "outer_fold": k,
+                   "n_test": len(te), "best_params": "", "error": ""}
+            try:
+                # inner CV indices for THIS training fold -> the out-of-fold
+                # base predictions the meta-learner is allowed to see.
+                if split_mode == "group":
+                    inner = GroupKFold(n_splits=inner_splits)
+                    inner_cv = list(inner.split(X_tr, y_tr, groups[tr]))
+                else:
+                    inner_cv = list(KFold(n_splits=inner_splits, shuffle=True,
+                                          random_state=seed).split(X_tr, y_tr))
+                built = make_stacking(numeric_cols, categorical_cols, inner_cv,
+                                      random_state=seed)
+                if built is None:  # a base library missing -> honest DNF
+                    row.update({"status": "DNF", "R2": np.nan, "RMSE": np.nan,
+                                "MAE": np.nan,
+                                "error": "DNF: a stacking base library is not installed"})
+                    records.append(row)
+                    continue
+                stack_pipe, stack_space = built
+                est = clone(stack_pipe)
+                if tune and stack_space:
+                    gs = GridSearchCV(est, stack_space, cv=inner_cv,
+                                      scoring="neg_root_mean_squared_error",
+                                      n_jobs=-1, refit=True)
+                    gs.fit(X_tr, y_tr)
+                    est = gs.best_estimator_
+                    row["best_params"] = str(gs.best_params_)
+                else:
+                    est.fit(X_tr, y_tr)
+                pred = est.predict(X_te)
+                row.update({"status": "OK",
+                            "R2": r2_score(y_te, pred),
+                            "RMSE": float(np.sqrt(mean_squared_error(y_te, pred))),
+                            "MAE": mean_absolute_error(y_te, pred)})
+            except Exception as e:
+                msg = f"{type(e).__name__}: {e}"
+                print("!" * 70)
+                print(f"[evaluate] FAILED: Stack fold {k} ({target}/{split_mode})")
                 print(f"[evaluate]   {msg}")
                 print("!" * 70, flush=True)
                 row.update({"status": "FAILED", "R2": np.nan, "RMSE": np.nan,

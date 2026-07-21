@@ -35,7 +35,7 @@ from scripts.verify_data import verify_required
 from scripts.data_prep import (load_training, get_groups, build_X_y,
                                V1_FILE, DATA_DIR)
 from scripts.models import get_algorithms
-from scripts.evaluate import run_benchmark, summarise, stacking_dnf_rows
+from scripts.evaluate import run_benchmark, summarise
 
 CONFIG = yaml.safe_load(Path("config.yaml").read_text())
 
@@ -87,12 +87,9 @@ def run_target(target, *, tune, random_arm, size_configs, verified_hashes):
                 X, y, groups, algos, target=target, split_mode=mode,
                 size_config=size_config,
                 n_splits=CONFIG["cv"]["outer_folds"], tune=tune,
-                inner_splits=CONFIG["cv"]["inner_folds"], seed=seed)
-            # Stacking not yet in the eval loop -> explicit DNF rows, never
-            # silently dropped (review 2026-07-21).
-            dnf = stacking_dnf_rows(target, mode, size_config,
-                                    CONFIG["cv"]["outer_folds"])
-            per_fold = pd.concat([per_fold, pd.DataFrame(dnf)], ignore_index=True)
+                inner_splits=CONFIG["cv"]["inner_folds"], seed=seed,
+                numeric_cols=nums, categorical_cols=cats,
+                include_stacking=True)
             all_fold_rows.append(per_fold)
             all_assign.append(assigns)
 
