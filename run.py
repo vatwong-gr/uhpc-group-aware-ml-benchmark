@@ -35,9 +35,38 @@ from scripts.verify_data import verify_required
 from scripts.data_prep import (load_training, get_groups, build_X_y,
                                V1_FILE, DATA_DIR)
 from scripts.models import get_algorithms
-from scripts.evaluate import run_benchmark, summarise
+from scripts.evaluate import run_benchmark, summarise, stacking_dnf_rows
 
 CONFIG = yaml.safe_load(Path("config.yaml").read_text())
+
+
+def git_provenance():
+    """
+    Capture the exact code state that produced a run, so every results
+    folder self-identifies its source commit (traceability requirement,
+    review 2026-07-21).
+
+    Returns a dict with:
+      commit    - full 40-char HEAD hash, or None if not a git repo
+      dirty     - True if the working tree has uncommitted changes at run
+                  time (means the commit hash alone does NOT fully describe
+                  the code that ran -- reported honestly rather than hidden)
+      branch    - current branch name
+    A dirty=True run is a warning sign: commit before reporting the numbers.
+    """
+    def _git(*args):
+        return subprocess.run(["git", *args], capture_output=True, text=True)
+
+    head = _git("rev-parse", "HEAD")
+    if head.returncode != 0:
+        return {"commit": None, "dirty": None, "branch": None,
+                "note": "not a git repository"}
+    commit = head.stdout.strip()
+    # porcelain output is empty exactly when the tree is clean
+    status = _git("status", "--porcelain")
+    dirty = bool(status.stdout.strip())
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    return {"commit": commit, "dirty": dirty, "branch": branch}
 
 
 def run_target(target, *, tune, random_arm, size_configs, verified_hashes):
@@ -59,6 +88,11 @@ def run_target(target, *, tune, random_arm, size_configs, verified_hashes):
                 size_config=size_config,
                 n_splits=CONFIG["cv"]["outer_folds"], tune=tune,
                 inner_splits=CONFIG["cv"]["inner_folds"], seed=seed)
+            # Stacking not yet in the eval loop -> explicit DNF rows, never
+            # silently dropped (review 2026-07-21).
+            dnf = stacking_dnf_rows(target, mode, size_config,
+                                    CONFIG["cv"]["outer_folds"])
+            per_fold = pd.concat([per_fold, pd.DataFrame(dnf)], ignore_index=True)
             all_fold_rows.append(per_fold)
             all_assign.append(assigns)
 
@@ -113,15 +147,22 @@ def main():
     (out_dir / "environment.txt").write_text(
         f"# seed: {CONFIG['seed']}\n# python: {sys.version}\n{freeze}")
 
+    prov = git_provenance()
     (out_dir / "run_config.json").write_text(json.dumps({
         "timestamp": stamp, "targets": targets, "tune": args.tune,
         "random_arm": args.random_arm, "size_configs": size_configs,
+        "git": prov,
         "config_yaml": CONFIG, "verified_input_hashes": verified,
     }, indent=2))
 
     n_failed = int((per_fold["status"] == "FAILED").sum())
     print("\n" + "=" * 66)
     print(f"[run] complete -> {out_dir}")
+    if prov.get("commit"):
+        flag = "  *** WORKING TREE DIRTY -- commit before reporting ***" \
+               if prov.get("dirty") else ""
+        print(f"[run] source commit: {prov['commit'][:12]} "
+              f"({prov.get('branch')}){flag}")
     if n_failed:
         print(f"[run] *** {n_failed} FAILED fold-runs -- see cv_metrics.csv ***")
     print(summary.to_string(index=False))

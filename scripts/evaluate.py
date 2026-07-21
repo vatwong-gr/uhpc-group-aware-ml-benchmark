@@ -115,6 +115,22 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
     return per_fold, fold_assignments
 
 
+def stacking_dnf_rows(target, split_mode, size_config, n_splits):
+    """
+    Until the stacking ensemble is wired into the evaluation loop (M2), it is
+    recorded as an explicit DNF row per fold -- never silently omitted.
+    The status column exists exactly for this (ADDENDUM item 2 / review
+    2026-07-21). One row per outer fold, mirroring the OK/FAILED schema.
+    """
+    return [{
+        "target": target, "algorithm": "Stack", "split_mode": split_mode,
+        "size_config": size_config, "outer_fold": k, "n_test": -1,
+        "best_params": "", "status": "DNF",
+        "error": "DNF: stacking ensemble scheduled for M2 (nested tuning chain)",
+        "R2": np.nan, "RMSE": np.nan, "MAE": np.nan,
+    } for k in range(n_splits)]
+
+
 def summarise(per_fold: pd.DataFrame) -> pd.DataFrame:
     """
     Mean +/- sample SD (ddof=1) across outer folds, per
@@ -124,7 +140,9 @@ def summarise(per_fold: pd.DataFrame) -> pd.DataFrame:
     """
     def agg(g):
         ok = g[g["status"] == "OK"]
-        out = {"n_folds": len(g), "n_failed": int((g["status"] == "FAILED").sum())}
+        out = {"n_folds": len(g),
+               "n_failed": int((g["status"] == "FAILED").sum()),
+               "n_dnf": int((g["status"] == "DNF").sum())}
         for m in ("R2", "RMSE", "MAE"):
             out[f"{m}_mean"] = ok[m].mean() if len(ok) else np.nan
             out[f"{m}_sd"] = ok[m].std(ddof=1) if len(ok) > 1 else np.nan
