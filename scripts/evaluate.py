@@ -153,15 +153,16 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
                     continue
                 stack_pipe, stack_space = built
                 est = clone(stack_pipe)
-                if tune and stack_space:
-                    gs = GridSearchCV(est, stack_space, cv=inner_cv,
-                                      scoring="neg_root_mean_squared_error",
-                                      n_jobs=-1, refit=True)
-                    gs.fit(X_tr, y_tr)
-                    est = gs.best_estimator_
-                    row["best_params"] = str(gs.best_params_)
-                else:
-                    est.fit(X_tr, y_tr)
+                # NOTE: Stack is never wrapped in GridSearchCV. Doing so nests
+                # the grouped inner CV twice (GridSearchCV outside +
+                # StackingRegressor's own cross_val_predict inside), and the
+                # doubly-nested grouped split is not guaranteed to be a clean
+                # partition -> "cross_val_predict only works for partitions".
+                # The base models are tuned individually elsewhere; the
+                # elastic-net meta-learner uses fixed, regularised defaults,
+                # which is standard practice for a stacking combiner.
+                est.fit(X_tr, y_tr)
+                row["best_params"] = "meta=ElasticNet(default); bases fixed"
                 pred = est.predict(X_te)
                 row.update({"status": "OK",
                             "R2": r2_score(y_te, pred),

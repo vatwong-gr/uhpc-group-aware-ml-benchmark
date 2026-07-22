@@ -63,7 +63,11 @@ def git_provenance():
                 "note": "not a git repository"}
     commit = head.stdout.strip()
     # porcelain output is empty exactly when the tree is clean
-    status = _git("status", "--porcelain")
+    # Dirty = uncommitted SOURCE changes. We exclude the runs/ folder, since
+    # running the pipeline necessarily creates output there and that should
+    # not, by itself, flag the code as unreproducible. Result files are still
+    # committed separately as deliverables -- this only governs the warning.
+    status = _git("status", "--porcelain", "--", ".", ":(exclude)runs")
     dirty = bool(status.stdout.strip())
     branch = _git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     return {"commit": commit, "dirty": dirty, "branch": branch}

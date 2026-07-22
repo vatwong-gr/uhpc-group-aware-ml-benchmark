@@ -1,0 +1,376 @@
+target,algorithm,split_mode,size_config,outer_fold,n_test,best_params,error,status,R2,RMSE,MAE
+ff,Ridge,group,full,0,64,{'model__alpha': 1.0},,OK,0.5235278342723166,5.577597601711711,4.170214567443363
+ff,Ridge,group,full,1,63,{'model__alpha': 1.0},,OK,0.6462618839016483,4.460522206214639,3.402973910736685
+ff,Ridge,group,full,2,63,{'model__alpha': 1.0},,OK,0.5516437568496518,5.230964462254272,3.933792778989356
+ff,Ridge,group,full,3,63,{'model__alpha': 0.1},,OK,0.6232962510356354,4.372760939779529,3.418575698367411
+ff,Ridge,group,full,4,63,{'model__alpha': 1.0},,OK,0.46256289629316016,5.358948450545688,4.283346788060057
+ff,ElasticNet,group,full,0,64,"{'model__alpha': 0.01, 'model__l1_ratio': 0.2}",,OK,0.5116523334070895,5.6466773048716545,4.14725762218397
+ff,ElasticNet,group,full,1,63,"{'model__alpha': 0.01, 'model__l1_ratio': 0.2}",,OK,0.6245227079166548,4.595540682193386,3.5114454875869847
+ff,ElasticNet,group,full,2,63,"{'model__alpha': 0.01, 'model__l1_ratio': 0.8}",,OK,0.5484156523422439,5.249761807817442,3.9527110477928282
+ff,ElasticNet,group,full,3,63,"{'model__alpha': 0.01, 'model__l1_ratio': 0.8}",,OK,0.5946436592287472,4.536012568402666,3.549362972787414
+ff,ElasticNet,group,full,4,63,"{'model__alpha': 0.01, 'model__l1_ratio': 0.2}",,OK,0.40806067943172997,5.624117057047789,4.501196170809681
+ff,SVR,group,full,0,64,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}",,OK,0.6711796852953467,4.633484679116585,3.7132131807062314
+ff,SVR,group,full,1,63,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}",,OK,0.7944126002107067,3.4005019120772646,2.6820726538096245
+ff,SVR,group,full,2,63,"{'model__C': 100, 'model__epsilon': 1.0, 'model__gamma': 'scale'}",,OK,0.6977495708375431,4.294905592334533,3.2531162845832586
+ff,SVR,group,full,3,63,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}",,OK,0.8065031864931755,3.133954396322976,2.43866077419314
+ff,SVR,group,full,4,63,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}",,OK,0.6023348754065105,4.60971959900567,3.372654253503022
+ff,RandomForest,group,full,0,64,"{'model__max_depth': None, 'model__min_samples_leaf': 1}",,OK,0.7493591911617713,4.04533323686072,2.748260411820672
+ff,RandomForest,group,full,1,63,"{'model__max_depth': None, 'model__min_samples_leaf': 1}",,OK,0.7115264105887107,4.0280773882196055,3.0570753954530256
+ff,RandomForest,group,full,2,63,"{'model__max_depth': 10, 'model__min_samples_leaf': 1}",,OK,0.848295014488131,3.0427767244325072,2.246759375965595
+ff,RandomForest,group,full,3,63,"{'model__max_depth': 10, 'model__min_samples_leaf': 1}",,OK,0.8066825167760372,3.132501805980297,2.413182536442137
+ff,RandomForest,group,full,4,63,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}",,OK,0.7646196351951629,3.5465074151368516,2.646910674570297
+ff,ExtraTrees,group,full,0,64,"{'model__max_depth': None, 'model__min_samples_leaf': 1}",,OK,0.7516429790147249,4.026860936544139,2.8582966214130616
+ff,ExtraTrees,group,full,1,63,"{'model__max_depth': 10, 'model__min_samples_leaf': 1}",,OK,0.7315671986737429,3.885640063379762,2.879798849505739
+ff,ExtraTrees,group,full,2,63,"{'model__max_depth': 10, 'model__min_samples_leaf': 2}",,OK,0.8523122577635635,3.002219106056487,2.2441640700708674
+ff,ExtraTrees,group,full,3,63,"{'model__max_depth': 10, 'model__min_samples_leaf': 2}",,OK,0.8354639682320862,2.8899230121810615,2.2603368346729673
+ff,ExtraTrees,group,full,4,63,"{'model__max_depth': None, 'model__min_samples_leaf': 2}",,OK,0.7016562823041157,3.9927691841890574,2.892608169594474
+ff,MLP,group,full,0,64,"{'model__alpha': 0.0001, 'model__hidden_layer_sizes': (64, 32)}",,OK,0.4133779656641141,6.188816370295321,4.682690216094934
+ff,MLP,group,full,1,63,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64, 32)}",,OK,0.40754222976090104,5.7726267347219675,4.338836548170792
+ff,MLP,group,full,2,63,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64,)}",,OK,0.4733901964058389,5.66910666982365,4.160827935757715
+ff,MLP,group,full,3,63,"{'model__alpha': 0.001, 'model__hidden_layer_sizes': (64,)}",,OK,0.36880880574689734,5.660258030140275,4.097482917909762
+ff,MLP,group,full,4,63,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64,)}",,OK,0.2308319454592469,6.411008840008417,4.950103368864163
+ff,XGBoost,group,full,0,64,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",,OK,0.7574619775955616,3.9794067023325286,2.730365075759655
+ff,XGBoost,group,full,1,63,"{'model__learning_rate': 0.03, 'model__max_depth': 7, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",,OK,0.6932666058577763,4.153606081593672,3.0070185513975454
+ff,XGBoost,group,full,2,63,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",,OK,0.8176021615045347,3.336414519691284,2.4780849541429193
+ff,XGBoost,group,full,3,63,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",,OK,0.8417579890031479,2.8341097264272483,2.112893985169139
+ff,XGBoost,group,full,4,63,"{'model__learning_rate': 0.03, 'model__max_depth': 7, 'model__reg_lambda': 1.0, 'model__subsample': 1.0}",,OK,0.8315964170215485,2.9997939168540673,2.238373137700219
+ff,LightGBM,group,full,0,64,"{'model__learning_rate': 0.1, 'model__max_depth': -1, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}",,OK,0.7979580425188232,3.632028057285427,2.658354894143082
+ff,LightGBM,group,full,1,63,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}",,OK,0.6024704342813307,4.728566418796224,3.541970000111473
+ff,LightGBM,group,full,2,63,"{'model__learning_rate': 0.03, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}",,OK,0.7984285525233557,3.5073948992327706,2.715128269277895
+ff,LightGBM,group,full,3,63,"{'model__learning_rate': 0.03, 'model__max_depth': -1, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}",,OK,0.8144259828522546,3.0691233853483446,2.379748106291756
+ff,LightGBM,group,full,4,63,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}",,OK,0.7884983409562036,3.361805981785621,2.513608816879474
+ff,CatBoost,group,full,0,64,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",,OK,0.766067734021766,3.908170253370464,2.7598291346887174
+ff,CatBoost,group,full,1,63,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",,OK,0.7476627085841552,3.767345883691329,2.8118474915216036
+ff,CatBoost,group,full,2,63,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",,OK,0.859122135633172,2.9321861529171827,2.2171596173189156
+ff,CatBoost,group,full,3,63,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",,OK,0.8348149893445452,2.8956167598016944,2.266837151085799
+ff,CatBoost,group,full,4,63,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",,OK,0.8035229935289303,3.240198545372205,2.3145623293609296
+ff,Stack,group,full,0,64,,"ValueError: 
+All the 27 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+27 fits failed with the following error:
+joblib.externals.loky.process_executor._RemoteTraceback: 
+""""""
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\_utils.py"", line 109, in __call__
+    return self.func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\_param_validation.py"", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 1215, in cross_val_predict
+    raise ValueError(""cross_val_predict only works for partitions"")
+ValueError: cross_val_predict only works for partitions
+""""""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\pipeline.py"", line 649, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params[""fit""])
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 1043, in fit
+    return super().fit(X, y, **fit_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 253, in fit
+    predictions = Parallel(n_jobs=self.n_jobs)(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1784, in _retrieve
+    self._raise_error_fast()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 773, in _return_or_raise
+    raise self._result
+ValueError: cross_val_predict only works for partitions
+",FAILED,,,
+ff,Stack,group,full,1,63,,"ValueError: 
+All the 27 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+27 fits failed with the following error:
+joblib.externals.loky.process_executor._RemoteTraceback: 
+""""""
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\_utils.py"", line 109, in __call__
+    return self.func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\_param_validation.py"", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 1215, in cross_val_predict
+    raise ValueError(""cross_val_predict only works for partitions"")
+ValueError: cross_val_predict only works for partitions
+""""""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\pipeline.py"", line 649, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params[""fit""])
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 1043, in fit
+    return super().fit(X, y, **fit_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 253, in fit
+    predictions = Parallel(n_jobs=self.n_jobs)(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1784, in _retrieve
+    self._raise_error_fast()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 773, in _return_or_raise
+    raise self._result
+ValueError: cross_val_predict only works for partitions
+",FAILED,,,
+ff,Stack,group,full,2,63,,"ValueError: 
+All the 27 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+27 fits failed with the following error:
+joblib.externals.loky.process_executor._RemoteTraceback: 
+""""""
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\_utils.py"", line 109, in __call__
+    return self.func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\_param_validation.py"", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 1215, in cross_val_predict
+    raise ValueError(""cross_val_predict only works for partitions"")
+ValueError: cross_val_predict only works for partitions
+""""""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\pipeline.py"", line 649, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params[""fit""])
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 1043, in fit
+    return super().fit(X, y, **fit_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 253, in fit
+    predictions = Parallel(n_jobs=self.n_jobs)(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1784, in _retrieve
+    self._raise_error_fast()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 773, in _return_or_raise
+    raise self._result
+ValueError: cross_val_predict only works for partitions
+",FAILED,,,
+ff,Stack,group,full,3,63,,"ValueError: 
+All the 27 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+27 fits failed with the following error:
+joblib.externals.loky.process_executor._RemoteTraceback: 
+""""""
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\_utils.py"", line 109, in __call__
+    return self.func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\_param_validation.py"", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 1215, in cross_val_predict
+    raise ValueError(""cross_val_predict only works for partitions"")
+ValueError: cross_val_predict only works for partitions
+""""""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\pipeline.py"", line 649, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params[""fit""])
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 1043, in fit
+    return super().fit(X, y, **fit_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 253, in fit
+    predictions = Parallel(n_jobs=self.n_jobs)(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1784, in _retrieve
+    self._raise_error_fast()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 773, in _return_or_raise
+    raise self._result
+ValueError: cross_val_predict only works for partitions
+",FAILED,,,
+ff,Stack,group,full,4,63,,"ValueError: 
+All the 27 fits failed.
+It is very likely that your model is misconfigured.
+You can try to debug the error by setting error_score='raise'.
+
+Below are more details about the failures:
+--------------------------------------------------------------------------------
+27 fits failed with the following error:
+joblib.externals.loky.process_executor._RemoteTraceback: 
+""""""
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\_utils.py"", line 109, in __call__
+    return self.func(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 607, in __call__
+    return [func(*args, **kwargs) for func, args, kwargs in self.items]
+            ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 184, in __call__
+    return self.function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\_param_validation.py"", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 1215, in cross_val_predict
+    raise ValueError(""cross_val_predict only works for partitions"")
+ValueError: cross_val_predict only works for partitions
+""""""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\model_selection\_validation.py"", line 851, in _fit_and_score
+    estimator.fit(X_train, y_train, **fit_params)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\pipeline.py"", line 649, in fit
+    self._final_estimator.fit(Xt, y, **last_step_params[""fit""])
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 1043, in fit
+    return super().fit(X, y, **fit_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\base.py"", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\ensemble\_stacking.py"", line 253, in fit
+    predictions = Parallel(n_jobs=self.n_jobs)(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\sklearn\utils\parallel.py"", line 91, in __call__
+    return super().__call__(iterable_with_config_and_warning_filters)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 2072, in __call__
+    return output if self.return_generator else list(output)
+                                                ^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1682, in _get_outputs
+    yield from self._retrieve()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1784, in _retrieve
+    self._raise_error_fast()
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 1859, in _raise_error_fast
+    error_job.get_result(self.timeout)
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 758, in get_result
+    return self._return_or_raise()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File ""E:\Anaconda\envs\rpc_ml_2026\Lib\site-packages\joblib\parallel.py"", line 773, in _return_or_raise
+    raise self._result
+ValueError: cross_val_predict only works for partitions
+",FAILED,,,
