@@ -57,6 +57,10 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
       outer_fold, status, n_test, R2, RMSE, MAE, best_params, error
     """
     groups = np.asarray(groups)
+    # M4 output contract (fix c9): size_config values are the lowercase
+    # strings "full"/"nosize", not the internal config keys FULL/NO_SIZE.
+    contract_size = {"FULL": "full", "NO_SIZE": "nosize"}.get(size_config, size_config.lower())
+    size_config = contract_size
     splitter = _outer_splitter(split_mode, n_splits, seed)
     split_args = (X, y, groups) if split_mode == "group" else (X, y)
     folds = list(splitter.split(*split_args))
@@ -211,5 +215,9 @@ def summarise(per_fold: pd.DataFrame) -> pd.DataFrame:
         return pd.Series(out)
 
     keys = ["target", "algorithm", "split_mode", "size_config"]
-    return (per_fold.groupby(keys, sort=False).apply(agg, include_groups=False)
-            .reset_index().sort_values(["target", "split_mode", "RMSE_mean"]))
+    summary = (per_fold.groupby(keys, sort=False).apply(agg, include_groups=False)
+               .reset_index().sort_values(["target", "split_mode", "RMSE_mean"]))
+    # Fix c10: counts are integers, not floats (strict equality in the audit).
+    for col in ("n_folds", "n_failed", "n_dnf"):
+        summary[col] = summary[col].astype(int)
+    return summary

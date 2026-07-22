@@ -1,7 +1,7 @@
-# Data files
-*.csv
-*.xlsx
-*.xls
+# Raw data files — never commit (immutable, live on shared drive)
+data/raw/*.xlsx
+data/raw/*.xls
+data/processed/*
 
 # Python cache
 __pycache__/
@@ -10,14 +10,9 @@ __pycache__/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
-# Virtual environments
+# Environments / OS junk
 venv/
 .env
-
-# OS files
 .DS_Store
 Thumbs.db
 
-notebooks/.ipynb_checkpoints/
-figures/*.png
-reports/*.xlsx
