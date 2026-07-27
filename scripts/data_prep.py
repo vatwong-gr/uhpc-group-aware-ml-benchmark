@@ -32,6 +32,16 @@ DATA_DIR = Path("data/raw")
 V1_FILE = "Mahjoubi2021_V1_labeled.xlsx"
 MARANI_FILE = "Marani810_testready_v1schema.xlsx"
 MSU_FILE = "MSU_RPC_2026_v1schema.xlsx"
+TIERBFS_FILE = "TierBFS_external_test_cmd60.xlsx"
+
+# Malik (Tier B-FS) column name -> V1 schema name. Malik is a reduced-schema
+# external ff test (same COMMON12-style mix vars as Marani).
+MALIK_TO_V1 = {
+    "cement": "cement_kg_m3", "sf": "silica_fume_kg_m3", "fa": "fly_ash_kg_m3",
+    "ggbfs": "slag_kg_m3", "qp": "quartz_powder_kg_m3", "lp": "limestone_kg_m3",
+    "nsi": "nano_silica_kg_m3", "sand": "sand_kg_m3", "water": "water_kg_m3",
+    "sp": "superplasticizer_kg_m3", "fiber_kg": "steel_fiber_pct",
+}
 
 # Path where the professor-supplied row_id -> source lookup will live.
 # Expected format: CSV with columns  row_id,source_id  covering every V1 row.
@@ -200,3 +210,36 @@ def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
     for col in CATEGORICAL_FEATURES:
         df[col] = df[col].astype("category")
     return df
+
+def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
+    """
+    Tier B-FS external FLEXURAL test set (Malik 2025), 301 rows.
+    EXTERNAL TEST ONLY -- never training (READ_ME rule).
+
+    Reads the pre-computed governance flags verbatim (never recomputes):
+      final_role: in_domain_headline (235) | OOD_diagnostic (66)
+        -> OOD rows carry NO coverage guarantee and must never be pooled
+           into the headline (ratified มติ 31).
+    Columns are renamed to the V1 schema (MALIK_TO_V1); 'sand' is already a
+    merged fine+coarse aggregate quantity (as in Marani), exposed under the
+    COMMON12 merged name. ff target is exposed as 'strength'.
+    """
+    if verify:
+        verify_required([TIERBFS_FILE], data_dir=DATA_DIR)
+    df = pd.read_excel(DATA_DIR / TIERBFS_FILE, sheet_name="TierBFS_external_test")
+    assert len(df) == 301, f"Expected 301 Tier B-FS rows, found {len(df)}"
+
+    out = df.rename(columns=MALIK_TO_V1).copy()
+    out["coarse_agg_kg_m3"] = 0.0
+    out["sand_merged_kg_m3"] = out["sand_kg_m3"].fillna(0)
+    # DOCUMENTED ASSUMPTION (Malik READ_ME): the Malik flexural block has NO
+    # age column, so ff is taken at the standard 28-day test age. This is a
+    # ratified caveat, declared in the manuscript -- not a silent fill.
+    out["curing_days"] = 28.0
+    out["curing_age_assumed"] = True
+    out["strength"] = df["ff_mpa"]
+    out["row_id"] = df["mixid"]
+    out["fa_mass"] = out["fly_ash_kg_m3"]          # for FA-band conformal
+    for c in ("final_role", "in_domain_ff", "curing_flag", "ff_source"):
+        out[c] = df[c]
+    return out
