@@ -204,3 +204,23 @@ def make_stacking(numeric_cols, categorical_cols, cv_indices,
         "model__final_estimator__l1_ratio": [0.2, 0.5, 0.8],
     }
     return pipeline, search_space
+
+
+def make_model_factory(algo_name, random_state=RANDOM_STATE):
+    """
+    Return a factory f(numeric_cols, categorical_cols) -> unfitted pipeline
+    for ONE named algorithm. Used by the conformal tier-prediction step,
+    which must rebuild the chosen best model with preprocessing matched to
+    each tier's feature configuration (COMMON12 vs FULL). Stacking is not
+    offered here (its per-fold CV construction is handled in evaluate.py);
+    if the best model is 'Stack', the caller falls back to the top
+    non-stacking algorithm for the conformal export and records that choice.
+    """
+    def factory(numeric_cols, categorical_cols):
+        algos = get_algorithms(numeric_cols, categorical_cols, random_state)
+        if algo_name not in algos:
+            raise KeyError(f"{algo_name} not available as a single-model factory "
+                           f"(have: {list(algos)})")
+        pipeline, _search_space = algos[algo_name]
+        return pipeline
+    return factory

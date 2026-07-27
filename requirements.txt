@@ -9,7 +9,7 @@ scipy==1.18.0
 xgboost==3.3.0
 lightgbm
 catboost
-mapie
+mapie==1.4.1
 shap==0.52.0
 matplotlib==3.11.0
 seaborn==0.13.2

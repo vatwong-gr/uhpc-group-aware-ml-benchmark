@@ -59,6 +59,28 @@ def _empirical_coverage(y_true, lo, hi):
     return float(((y_true >= lo) & (y_true <= hi)).mean())
 
 
+def _conformal_quantile(residuals, alpha):
+    """
+    Finite-sample split-conformal quantile of absolute residuals.
+
+    Uses the level ceil((n+1)(1-alpha)) / n rather than a plain (1-alpha)
+    quantile. This is the standard finite-sample correction that guarantees
+    marginal coverage >= 1-alpha for split conformal; on small calibration
+    sets a plain quantile slightly under-covers. If the corrected level
+    exceeds 1 (very small n), the interval is unbounded in theory -> we
+    return the max residual as the tightest finite width available and the
+    caller can flag it. (professor 2026-07-26)
+    """
+    residuals = np.asarray(residuals, dtype=float)
+    n = len(residuals)
+    if n == 0:
+        return np.inf
+    level = np.ceil((n + 1) * (1 - alpha)) / n
+    if level >= 1.0:
+        return float(residuals.max())
+    return float(np.quantile(residuals, level, method="higher"))
+
+
 def group_safe_calibration_split(X, y, groups, calib_size, seed):
     """
     Split (X, y) into proper-train and calibration GROUP-WISE.
@@ -168,25 +190,36 @@ def conformal_mondrian(estimator, X_train, y_train, groups_train, fa_train,
     resid_c = np.abs(np.asarray(yc) - est.predict(Xc))
 
     MIN_CALIB = 20  # below this, a band's own quantile is unreliable -> pooled
-    pooled_q = np.quantile(resid_c, confidence_level, method="higher")
+    # Finite-sample split-conformal quantile (professor 2026-07-26): use the
+    # ceil((n+1)(1-alpha))/n level, not a plain (1-alpha) quantile. On small
+    # calibration sets a plain quantile slightly UNDER-covers; this correction
+    # restores the exact 1-alpha guarantee. Guard the level at <=1.0.
+    pooled_q = _conformal_quantile(resid_c, alpha)
 
     band_q = {}
+    band_is_pooled = {}
     for band in np.unique(fa_c):
         r = resid_c[fa_c == band]
-        band_q[band] = (np.quantile(r, confidence_level, method="higher")
-                        if len(r) >= MIN_CALIB else pooled_q)
+        if len(r) >= MIN_CALIB:
+            band_q[band] = _conformal_quantile(r, alpha)
+            band_is_pooled[band] = False
+        else:
+            band_q[band] = pooled_q
+            band_is_pooled[band] = True
 
     # Apply per-band widths to the eval rows.
     point = est.predict(X_eval)
     fa_e = _fa_band(fa_eval, fa_edges).to_numpy()
     widths = np.array([band_q.get(b, pooled_q) for b in fa_e])
+    pooled_flag = np.array([band_is_pooled.get(b, True) for b in fa_e])
     lo, hi = point - widths, point + widths
 
     out = pd.DataFrame({
         "target": target, "tier": tier, "row_id": np.asarray(eval_row_ids),
         "y_true": (np.asarray(y_eval) if y_eval is not None else np.nan),
         "y_pred": point, "lo": lo, "hi": hi,
-        "fa_band": fa_e, "method": f"{METHOD_NAME}_mondrian", "alpha": alpha,
+        "fa_band": fa_e, "band_used_pooled_quantile": pooled_flag,
+        "method": f"{METHOD_NAME}_mondrian", "alpha": alpha,
     })
     cov = _empirical_coverage(y_eval, lo, hi) if y_eval is not None else np.nan
     width = float(np.mean(hi - lo))

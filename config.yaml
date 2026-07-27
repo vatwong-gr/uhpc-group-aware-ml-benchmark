@@ -24,6 +24,8 @@ conformal:
                                # (CV+/Jackknife+ guarantee only 1-2*alpha -- if ever
                                #  used, the output MUST state that weaker guarantee)
   mondrian_by: fly_ash_bands   # group-conditional calibration target (protocol goal)
+  fa_edges: [15.0, 30.0]       # fly-ash % band edges: FA_low / FA_mid / FA_high
+                               # (revisit against the real FA distribution)
 
 metrics:
   # ADDENDUM item 3 -- canonical definition:

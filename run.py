@@ -110,6 +110,10 @@ def main():
                     help="also run the plain-KFold arm (optimism gap)")
     ap.add_argument("--size-ablation", action="store_true",
                     help="run FULL and NO_SIZE configs (M2)")
+    ap.add_argument("--conformal", action="store_true",
+                    help="after the benchmark, refit the best group/full model "
+                         "per target and export split-conformal tier intervals "
+                         "-> predictions_intervals.csv (M3/M4)")
     args = ap.parse_args()
 
     targets = ["fc", "ff"] if args.target == "both" else [args.target]
@@ -141,6 +145,45 @@ def main():
      .drop(columns=["split_mode"]).drop_duplicates()
      .to_csv(out_dir / "fold_assignments.csv", index=False))
     summary.to_csv(out_dir / "cv_summary.csv", index=False)
+
+    # ---- M3/M4: conformal tier predictions ---------------------------------
+    if args.conformal:
+        from scripts.data_prep import load_training
+        from scripts.models import make_model_factory
+        from scripts.predict_tiers import predict_all_tiers, headline_coverage
+
+        interval_frames = []
+        chosen = {}
+        for target in targets:
+            # Pick the best model by honest group/full RMSE, excluding Stack
+            # (its per-fold CV construction isn't a single refit-able factory;
+            # we export intervals on the best single algorithm and record it).
+            grp = summary[(summary.target == target) &
+                          (summary.split_mode == "group") &
+                          (summary.size_config == "full") &
+                          (summary.algorithm != "Stack")]
+            best_algo = grp.sort_values("RMSE_mean").iloc[0]["algorithm"]
+            chosen[target] = best_algo
+            print(f"[run] conformal: {target} best single model = {best_algo}")
+
+            df_train = load_training(target, verify=False)
+            factory = make_model_factory(best_algo, random_state=CONFIG["seed"])
+            preds = predict_all_tiers(
+                factory, df_train, target,
+                alpha=CONFIG["conformal"]["alpha"],
+                calib_size=CONFIG["conformal"]["calib_size"],
+                seed=CONFIG["seed"], mondrian=True,
+                fa_edges=tuple(CONFIG["conformal"].get("fa_edges", (15.0, 30.0))))
+            interval_frames.append(preds)
+
+        intervals = pd.concat(interval_frames, ignore_index=True)
+        intervals.to_csv(out_dir / "predictions_intervals.csv", index=False)
+        cov = headline_coverage(intervals)
+        cov.to_csv(out_dir / "coverage_summary.csv", index=False)
+        (out_dir / "conformal_models.json").write_text(json.dumps(chosen, indent=2))
+        print(f"[run] conformal: wrote predictions_intervals.csv "
+              f"({len(intervals)} rows) + coverage_summary.csv")
+        print(cov.to_string(index=False))
 
     # M4 file 4: environment snapshot (reproducibility record)
     freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"],
