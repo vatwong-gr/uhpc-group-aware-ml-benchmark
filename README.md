@@ -1,102 +1,193 @@
 # RPC-ML-2026
 
-Pipeline for **Paper 1 (P_ML01)**:
-
-> **Machine Learning Prediction of the Mechanical Properties of Fly Ash
-> Reactive Powder Concrete: A Leakage-Safe Multi-Algorithm Benchmark with
-> Conformal Uncertainty Quantification**
+**Machine Learning Prediction of the Mechanical Properties of Fly Ash
+Reactive Powder Concrete: A Leakage-Safe Multi-Algorithm Benchmark with
+Conformal Uncertainty Quantification** (Paper P_ML01)
 
 Dhruv Melwani (KUCSC) · Krit Chaimoon (MSU) · Kittisak Lathong (MSU) ·
 Vatwong Greepala (KUCSC, corresponding)
 
-## Scope
+---
 
-Two independent single-target benchmarks (never pooled, never multi-output):
+## What this project does (in one paragraph)
 
-| Target | Training data | External evidence |
+Reactive Powder Concrete (RPC) is an ultra-high-strength concrete. Measuring
+its strength means physically casting and crushing specimens in a lab — slow
+and expensive. This project trains machine-learning models that **predict**
+the strength of a concrete mix from its recipe (how much cement, water, fly
+ash, silica fume, steel fibre, etc.), so a promising mix can be screened
+before anyone mixes it. Crucially, it does this **honestly**: it avoids the
+subtle data-leakage that inflates accuracy in much of the published
+literature, and every prediction comes with a **calibrated uncertainty
+interval** ("128 MPa, and we are 90% confident the true value is
+118-138 MPa") rather than a bare number.
+
+Two properties are predicted, as two independent models:
+- **fc** — compressive strength
+- **ff** — flexural strength
+
+---
+
+## Why "leakage-safe" matters (the core idea)
+
+One concrete recipe is often tested several times (different ages, specimen
+sizes). Those rows all describe the **same mixture**. If you split data into
+train/test randomly, rows from the same mixture can land on both sides, and
+the model effectively "sees the answer" during testing — accuracy looks great
+but is fake. We prevent this by splitting **by mixture** (GroupKFold), so
+every row of a mixture stays entirely in train or entirely in test.
+
+To *prove* this matters, the pipeline runs the benchmark twice: the correct
+grouped way, and the naive random way. The gap between them — the **optimism
+gap** — is a flagship result of the paper (random splitting inflates R2 by up
+to ~0.13 on this data).
+
+---
+
+## Headline results (full tuned run)
+
+| Target | Best model | R2 (honest, GroupKFold) |
 |---|---|---|
-| Compressive strength (fc) | Mahjoubi V1, fc sheet — 626 records, 8 flagged excluded to 618 | Tier B: Marani-651 (common-feature) · Tier C: 11 KUCSC-MSU mixes |
-| Flexural strength (ff) | Mahjoubi V1, ff sheet — 317 records, 1 flagged excluded to 316 | Tier B-FS: screened Malik compilation · Tier C: 11 KUCSC-MSU mixes |
+| fc (compressive) | CatBoost | 0.91 |
+| ff (flexural) | Stacking ensemble | 0.81 |
 
-Ten algorithms: Ridge, Elastic Net, SVR, RandomForest, Extra Trees, XGBoost,
-LightGBM, CatBoost, MLP, and a stacking ensemble (XGB+LGBM+CatBoost+RF bases,
-elastic-net meta-learner fitted on out-of-fold predictions only).
+**Uncertainty intervals** hold their 90% guarantee **in-domain** (cross-
+validation coverage 92.7% / 91.8%; real MSU lab data 90.9%) and measurably
+**under-cover on external literature datasets** (Marani 70.5%, Malik 57.0%) —
+a genuine, reported distribution-shift finding, not a bug.
 
-## Leakage-safe protocol
-
-- GroupKFold cross-validation. **Group = mixture identity**, assigned by
-  exact match on the 21 composition columns (GROUPING_SPEC, ratified). Same
-  mixture at a different curing age or specimen size stays in one group;
-  grouping is deterministic, never similarity-based, and the data file is
-  never modified.
-- Nested CV: inner loop tunes hyperparameters, outer loop estimates
-  generalisation; preprocessing fitted inside training folds only.
-- Parallel naive random split reported as the **optimism gap**.
-- Tier B uses the 12-variable common-feature configuration (no imputation of
-  columns Marani never measured).
-- Size-feature ablation (FULL vs NO_SIZE) as a second, feature-level leakage
-  check.
-- Conformal prediction intervals (split conformal via MAPIE, Mondrian by
-  fly-ash band, 90% nominal), calibrated independently per target.
-
-## Data integrity
-
-All input files are verified against `DATA_SOURCES.md` (SHA-256) before
-loading — see `scripts/verify_data.py`. Raw data files are **immutable**:
-never edit, never re-save; all transformations happen at pipeline runtime.
-Raw data is never committed to this repository.
-
-## Setup & run
-
-```
-conda activate rpc_ml_2026
-pip install -r requirements.txt
-
-python run.py --target both              # fc and ff, leakage-safe baseline
-python run.py --target fc --random-arm   # add the naive arm (optimism gap)
-python run.py --target both --tune --size-ablation   # M2: tuning + ablation
-```
-
-Each invocation writes a self-contained, timestamped folder
-`runs/<timestamp>_<targets>/`:
-
-| File | Contents |
-|---|---|
-| `cv_metrics.csv` | per-fold R2/RMSE/MAE, one row per algorithm x fold (FAILED rows explicit) |
-| `cv_summary.csv` | leaderboard: mean +/- sample-SD (ddof=1) across folds |
-| `fold_assignments.csv` | row_id to group_id to outer fold (audit trail) |
-| `environment.txt` | pip freeze + seed (reproducibility snapshot) |
-| `run_config.json` | exact settings + verified input hashes |
-
-## Verification (run before every push)
-
-```
-python sanity_checks.py --data data/raw/Mahjoubi2021_V1_labeled.xlsx \
-    --folds runs/<folder>/fold_assignments.csv \
-    --metrics runs/<folder>/cv_metrics.csv
-```
-Expected: `RESULT: ALL GREEN`. A FAIL means do not push.
-
-## Delivery milestones (IMPLEMENTATION_BRIEF)
-
-- **M1** (done) real-data baseline benchmark (both targets), ratified
-  grouping, sanity checks green, per-fold outputs
-- **M2** all 10 algorithms incl. stacking, nested 5/3 CV, random arm, size
-  ablation
-- **M3** conformal intervals (split conformal, Mondrian FA bands, coverage)
-- **M4** frozen Tier B / Tier C predictions + intervals; prediction tool
+---
 
 ## Repository layout
 
 ```
-DATA_SOURCES.md      file names + SHA-256 hashes (verification reference)
-config.yaml          protocol constants (seed, folds, alpha, calibration)
-requirements.txt     pinned environment
-sanity_checks.py     pre-push leakage & integrity audit
-data/raw/            input .xlsx files (gitignored, immutable)
-scripts/             pipeline modules (verify_data, data_prep, models, evaluate)
-runs/                one folder per run — the auditable results record
-notebooks/           exploration only
-papers/              manuscript-related material
-run.py               entry point
+RPC-ML-2026/
+├── run.py                     # main entry point — runs the whole pipeline
+├── sanity_checks.py           # independent leakage/coverage audit (run before every push)
+├── config.yaml                # all protocol constants (seed, folds, alpha, calibration)
+├── requirements.txt           # exact package versions (pinned, reproducible)
+├── DATA_SOURCES.md            # SHA-256 hashes of every raw data file (integrity check)
+│
+├── data/
+│   └── raw/                   # the input .xlsx files — NEVER committed, immutable
+│
+├── scripts/
+│   ├── verify_data.py         # SHA-256 check: refuses to run on a modified data file
+│   ├── data_prep.py           # load sheets, drop flagged rows, build mixture groups, feature sets
+│   ├── models.py              # the 10 algorithms + hyperparameter search spaces
+│   ├── evaluate.py            # GroupKFold benchmark, nested tuning, random arm, per-fold metrics
+│   ├── conformal.py           # split-conformal prediction intervals (+ Mondrian by fly-ash band)
+│   ├── predict_tiers.py       # refit best model, predict + intervals across all test tiers
+│   ├── visualize.py           # generates all figures from the run CSVs
+│   ├── shap_analysis.py       # SHAP feature-importance (which inputs drive predictions)
+│   └── build_excel_summary.py # simplified, formula-linked results workbook
+│
+└── runs/                      # one self-contained, timestamped folder per run (the results record)
+    └── <date>_<targets>/
+        ├── cv_metrics.csv            # per-fold R2/RMSE/MAE, every algorithm
+        ├── cv_summary.csv            # leaderboard: mean +/- SD across folds
+        ├── fold_assignments.csv      # which mixture went in which fold (audit trail)
+        ├── predictions_intervals.csv # per-row predictions + 90% intervals, all tiers
+        ├── coverage_summary.csv      # empirical coverage per tier
+        ├── feature_importance_*.csv  # SHAP values
+        ├── environment.txt           # pip freeze + seed (reproducibility snapshot)
+        ├── run_config.json           # exact settings + input file hashes + git commit
+        ├── results_summary.xlsx      # human-readable summary workbook
+        └── figures/                  # all PNGs (leaderboard, optimism gap, coverage, parity, SHAP...)
 ```
+
+---
+
+## The 10 algorithms
+
+Simple to complex: **Ridge**, **Elastic Net** (linear baselines), **SVR**
+(kernel), **Random Forest**, **Extra Trees** (tree ensembles), **XGBoost**,
+**LightGBM**, **CatBoost** (gradient boosting), **MLP** (small neural net),
+and a **Stacking ensemble** (XGB + LightGBM + CatBoost + RF combined by an
+elastic-net meta-learner, trained on out-of-fold predictions only).
+
+---
+
+## The evaluation tiers
+
+| Tier | Data | What it answers |
+|---|---|---|
+| **CV (in-domain)** | Held-out folds of the training data | Does the model work on data like its training set? |
+| **Tier B** | Marani-651 (different literature dataset, fc only) | Does it transfer to another compilation? |
+| **Tier B-FS** | Malik-301 (external flexural, ff only; 66 OOD rows kept separate) | Does flexural transfer hold? |
+| **Tier C** | 11 real KUCSC-MSU lab mixes | Does it work on brand-new physical experiments? |
+
+---
+
+## How to run it
+
+### One-time setup
+```bash
+conda activate rpc_ml_2026
+pip install -r requirements.txt
+```
+Place the raw data files in `data/raw/` (they are gitignored and must match
+the hashes in `DATA_SOURCES.md`).
+
+### Run the pipeline
+```bash
+# Full tuned run with everything (the main deliverable):
+python run.py --target both --tune --random-arm --size-ablation --conformal
+
+# Faster baseline (no tuning), single target:
+python run.py --target fc
+```
+Flags: `--tune` (nested hyperparameter tuning), `--random-arm` (adds the naive
+split for the optimism gap), `--size-ablation` (with/without specimen-size
+features), `--conformal` (adds prediction intervals + figures + SHAP + Excel).
+
+Every run creates a new `runs/<timestamp>_<targets>/` folder — nothing is ever
+overwritten.
+
+### Audit the run (always do this before committing)
+```bash
+python sanity_checks.py --data data/raw/Mahjoubi2021_V1_labeled.xlsx \
+    --folds runs/<folder>/fold_assignments.csv \
+    --metrics runs/<folder>/cv_metrics.csv \
+    --intervals runs/<folder>/predictions_intervals.csv
+```
+This independently re-checks for leakage and coverage. In-domain tiers (CV,
+Tier C) are held to a strict 90% coverage window; external tiers are reported
+as expected-outside-window (distribution shift).
+
+---
+
+## Design principles (why the code looks the way it does)
+
+- **Reproducible.** Fixed random seed (42) -> identical results every run. Each
+  run records its exact package versions, input-file hashes, and git commit.
+- **Auditable.** Every headline number traces to a committed CSV in a run
+  folder. Nothing is reported "on trust" — the sanity checker recomputes it.
+- **Honest about failure.** If an algorithm fails, it writes an explicit
+  FAILED row — never a silent gap. Not-yet-built steps write DNF rows.
+- **Data is immutable.** Raw files are never edited or committed; all
+  transformations happen in code at runtime.
+- **Separation of concerns.** Each script does one job; `run.py` orchestrates.
+  Adding an algorithm touches only `models.py`; changing the grouping rule
+  touches only one function.
+
+---
+
+## Data integrity & governance
+
+Raw data files are verified against `DATA_SOURCES.md` (SHA-256) before every
+run and are never committed to the repository. The grouping rule (one group =
+one unique mixture, by exact match on composition columns) is ratified in
+`GROUPING_SPEC`. Assumptions (e.g. Malik flexural age = 28 days) are flagged
+in the data, never applied silently.
+
+---
+
+## Status
+
+- **M1** — real-data baseline benchmark [done]
+- **M2** — 10 algorithms, nested tuning, random arm, size ablation [done]
+- **M3** — split-conformal intervals across all tiers (Mondrian, finite-sample corrected) [done]
+- **M4** — figures, SHAP, simplified Excel [done]
+
+Target submission: 22 August 2026.
