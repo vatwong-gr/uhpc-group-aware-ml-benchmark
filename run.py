@@ -185,6 +185,29 @@ def main():
               f"({len(intervals)} rows) + coverage_summary.csv")
         print(cov.to_string(index=False))
 
+        # ---- M4: figures + SHAP + simplified Excel (from the CSVs) ---------
+        try:
+            from scripts.visualize import generate_all
+            figs = generate_all(out_dir, targets=tuple(targets))
+            print(f"[run] figures: {len(figs)} PNGs -> {out_dir/'figures'}")
+        except Exception as e:
+            print(f"[run] figures step failed (non-fatal): {type(e).__name__}: {e}")
+
+        try:
+            from scripts.shap_analysis import run_shap
+            for target in targets:
+                run_shap(out_dir, target, chosen[target], seed=CONFIG["seed"])
+            print(f"[run] SHAP: importance CSVs + plots written")
+        except Exception as e:
+            print(f"[run] SHAP step failed (non-fatal): {type(e).__name__}: {e}")
+
+        try:
+            from scripts.build_excel_summary import build as build_xlsx
+            xp = build_xlsx(out_dir)
+            print(f"[run] Excel summary -> {xp}")
+        except Exception as e:
+            print(f"[run] Excel step failed (non-fatal): {type(e).__name__}: {e}")
+
     # M4 file 4: environment snapshot (reproducibility record)
     freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"],
                             capture_output=True, text=True).stdout
