@@ -224,3 +224,37 @@ def conformal_mondrian(estimator, X_train, y_train, groups_train, fa_train,
     cov = _empirical_coverage(y_eval, lo, hi) if y_eval is not None else np.nan
     width = float(np.mean(hi - lo))
     return ConformalResult(out, cov, width, len(out))
+
+
+def conformal_cv_tier(prebuilt_pipeline, X, y, groups, fa, row_ids, *, target,
+                      n_splits=5, alpha=0.10, seed=42, fa_edges=(15.0, 30.0)):
+    """
+    CV-tier conformal: the IN-DOMAIN coverage baseline (professor 2026-07-29).
+
+    Splits the training data into GroupKFold outer folds. For each fold, the
+    other folds form the train+calibration pool (group-safe split within
+    them, handled by conformal_mondrian), and the held-out fold receives
+    Mondrian split-conformal intervals. Concatenated across folds, this
+    gives one out-of-fold interval per training row -- the honest in-domain
+    coverage that Tier C should corroborate and Tier B should degrade from.
+
+    prebuilt_pipeline: an UNFITTED pipeline already matched to X's columns
+    (conformal_mondrian clones it per fold, so one instance is safe to pass).
+    Returns a tidy DataFrame with tier="CV_indomain".
+    """
+    from sklearn.model_selection import GroupKFold
+    groups = np.asarray(groups)
+    gkf = GroupKFold(n_splits=n_splits)
+    frames = []
+    for fold, (fit_idx, held_idx) in enumerate(gkf.split(X, y, groups)):
+        res = conformal_mondrian(
+            prebuilt_pipeline,
+            X.iloc[fit_idx], y.iloc[fit_idx], groups[fit_idx], np.asarray(fa)[fit_idx],
+            X.iloc[held_idx], y.iloc[held_idx], np.asarray(row_ids)[held_idx],
+            np.asarray(fa)[held_idx],
+            target=target, tier="CV_indomain", alpha=alpha,
+            calib_size=0.25, seed=seed, fa_edges=fa_edges)
+        r = res.predictions
+        r["outer_fold"] = fold
+        frames.append(r)
+    return pd.concat(frames, ignore_index=True)

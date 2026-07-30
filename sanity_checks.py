@@ -122,11 +122,25 @@ def check_intervals(intervals_path: str | None) -> None:
                   f"(coverage {cov_ood:.1%} - diagnostic only, no pass/fail, never pooled)")
     else:
         headline = iv
+    # The [0.85, 0.95] gate applies ONLY to in-domain tiers where split
+    # conformal's guarantee is expected to hold: the CV tier and Tier C
+    # (MSU experimental). External-transfer tiers (Tier B Marani, Tier B-FS
+    # Malik) are EXPECTED to fall outside the window under distribution
+    # shift -- that under-coverage is a reported finding, not a failure
+    # (ratified 2026-07-29). They are reported as INFO, no pass/fail.
+    def _is_gated(tier_name: str) -> bool:
+        return tier_name.startswith("TierC") or tier_name.startswith("CV")
+
     for (tgt, tier), grp in headline.groupby(["target", "tier"]):
         cov = ((grp.y_true >= grp.lo) & (grp.y_true <= grp.hi)).mean()
-        ok = COVERAGE_LO <= cov <= COVERAGE_HI
-        report(f"coverage in [{COVERAGE_LO}, {COVERAGE_HI}] ({tgt}/{tier})", ok,
-               f"empirical {cov:.1%} on n={len(grp)}")
+        if _is_gated(tier):
+            ok = COVERAGE_LO <= cov <= COVERAGE_HI
+            report(f"coverage in [{COVERAGE_LO}, {COVERAGE_HI}] ({tgt}/{tier})", ok,
+                   f"empirical {cov:.1%} on n={len(grp)}")
+        else:
+            print(f"[INFO] external tier {tgt}/{tier}: coverage {cov:.1%} on "
+                  f"n={len(grp)} - expected outside window (distribution shift), "
+                  f"no pass/fail")
     sane = (iv.lo <= iv.hi).all()
     report("intervals well-formed (lo <= hi)", bool(sane))
 

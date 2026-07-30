@@ -229,6 +229,19 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
     df = pd.read_excel(DATA_DIR / TIERBFS_FILE, sheet_name="TierBFS_external_test")
     assert len(df) == 301, f"Expected 301 Tier B-FS rows, found {len(df)}"
 
+    # FIX (professor 2026-07-29): drop byte-identical duplicate rows, then
+    # give every row a GUARANTEED-UNIQUE row_id. Malik's 'mixid' has ~59
+    # blank values and short labels reused across papers, so it is not a
+    # safe unique key. We drop exact full-row duplicates first, then build
+    # row_id as "<mixid-or-noid>__<sequential index>" so downstream merges
+    # and the audit's row_id-uniqueness expectation always hold.
+    n_before = len(df)
+    df = df.drop_duplicates().reset_index(drop=True)
+    n_dropped = n_before - len(df)
+    if n_dropped:
+        print(f"[data_prep] TierB-FS: dropped {n_dropped} byte-identical "
+              f"duplicate row(s) -> {len(df)} rows")
+
     out = df.rename(columns=MALIK_TO_V1).copy()
     out["coarse_agg_kg_m3"] = 0.0
     out["sand_merged_kg_m3"] = out["sand_kg_m3"].fillna(0)
@@ -238,8 +251,12 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
     out["curing_days"] = 28.0
     out["curing_age_assumed"] = True
     out["strength"] = df["ff_mpa"]
-    out["row_id"] = df["mixid"]
+    # unique, stable row_id (mixid may be blank / non-unique)
+    base = df["mixid"].fillna("noid").astype(str).str.strip().replace("", "noid")
+    out["row_id"] = [f"{b}__{i:04d}" for i, b in enumerate(base)]
+    out["orig_mixid"] = df["mixid"]               # keep original for traceability
     out["fa_mass"] = out["fly_ash_kg_m3"]          # for FA-band conformal
     for c in ("final_role", "in_domain_ff", "curing_flag", "ff_source"):
         out[c] = df[c]
+    assert out["row_id"].is_unique, "TierB-FS row_id not unique after fix"
     return out

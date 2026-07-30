@@ -76,6 +76,16 @@ def predict_all_tiers(model_factory, df_train, target, *, alpha=0.10,
 
     frames = []
 
+    # ---- CV tier (in-domain baseline, FULL features) ----------------------
+    from scripts.conformal import conformal_cv_tier
+    row_ids_train = (df_train["row_id"].to_numpy() if "row_id" in df_train.columns
+                     else np.arange(len(df_train)))
+    cv_res = conformal_cv_tier(
+        model_factory(numsF, catsF), XtrFULL, ytr, groups_train, fa_train,
+        row_ids_train, target=target, n_splits=5, alpha=alpha, seed=seed,
+        fa_edges=fa_edges)
+    frames.append(cv_res)
+
     # ---- Tier B (fc only): Marani-651, COMMON12 ---------------------------
     if target == "fc":
         mar = load_marani(verify=False)
