@@ -134,8 +134,14 @@ def check_intervals(intervals_path: str | None) -> None:
     for (tgt, tier), grp in headline.groupby(["target", "tier"]):
         cov = ((grp.y_true >= grp.lo) & (grp.y_true <= grp.hi)).mean()
         if _is_gated(tier):
-            ok = COVERAGE_LO <= cov <= COVERAGE_HI
-            report(f"coverage in [{COVERAGE_LO}, {COVERAGE_HI}] ({tgt}/{tier})", ok,
+            # One-sided gate (professor 2026-07-31, Q1): require coverage
+            # >= COVERAGE_LO only. Over-coverage is the SAFE direction, and
+            # for small-n tiers (e.g. Tier C, n=11) the only reachable values
+            # near target are 90.9% or 100% -- a two-sided upper bound would
+            # wrongly fail a perfectly-safe 100%. In-domain under-coverage is
+            # still caught by the lower bound.
+            ok = cov >= COVERAGE_LO
+            report(f"coverage >= {COVERAGE_LO} ({tgt}/{tier})", ok,
                    f"empirical {cov:.1%} on n={len(grp)}")
         else:
             print(f"[INFO] external tier {tgt}/{tier}: coverage {cov:.1%} on "
