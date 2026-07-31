@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-07-31_142807",
+  "targets": [
+    "fc",
+    "ff"
+  ],
+  "tune": true,
+  "random_arm": true,
+  "size_configs": [
+    "FULL",
+    "NO_SIZE"
+  ],
+  "git": {
+    "commit": "74927ea04fc10cfc499d7749585757e696fed70a",
+    "dirty": false,
+    "branch": "main"
+  },
+  "config_yaml": {
+    "seed": 42,
+    "data": {
+      "dir": "data/raw",
+      "v1_file": "Mahjoubi2021_V1_labeled.xlsx",
+      "marani_file": "Marani810_testready_v1schema.xlsx",
+      "msu_file": "MSU_RPC_2026_v1schema.xlsx",
+      "group_col": "group_id"
+    },
+    "cv": {
+      "outer_folds": 5,
+      "inner_folds": 3,
+      "random_arm": true
+    },
+    "conformal": {
+      "alpha": 0.1,
+      "calib_size": 0.25,
+      "calib_split_seed": 42,
+      "method": "split",
+      "mondrian_by": "fly_ash_bands",
+      "fa_edges": [
+        15.0,
+        30.0
+      ]
+    },
+    "metrics": {
+      "per_fold": true,
+      "std_ddof": 1
+    },
+    "size_ablation": {
+      "configs": [
+        "FULL",
+        "NO_SIZE"
+      ]
+    },
+    "msu": {
+      "cement_grade_sensitivity": [
+        42.5,
+        52.5
+      ],
+      "report_subsets_separately": true
+    }
+  },
+  "verified_input_hashes": {
+    "Mahjoubi2021_V1_labeled.xlsx": "ba4a649a76104cc9126f63e773e88e1561ffd820d894df74acab14926bd3d5d3"
+  }
+}

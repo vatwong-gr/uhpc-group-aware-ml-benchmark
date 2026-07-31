@@ -1,0 +1,9 @@
+target,tier,n,coverage,mean_width
+fc,CV_indomain,618,0.9272,47.127
+fc,TierB_Marani,651,0.7051,63.589
+fc,TierC_MSU_grade42.5,11,1.0,66.877
+fc,TierC_MSU_grade52.5,11,1.0,66.877
+ff,CV_indomain,316,0.9177,11.629
+ff,TierBFS_Malik,235,0.5702,12.754
+ff,TierC_MSU_grade42.5,11,0.9091,12.849
+ff,TierC_MSU_grade52.5,11,0.9091,12.849
