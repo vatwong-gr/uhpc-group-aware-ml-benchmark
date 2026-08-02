@@ -26,16 +26,61 @@ import matplotlib
 matplotlib.use("Agg")            # headless: never needs a display
 import matplotlib.pyplot as plt
 
-# A restrained, consistent palette (colour-blind safe-ish; distinct in grey).
-C_GROUP = "#1f4e78"   # deep blue  -> honest / group
-C_RANDOM = "#c55a11"  # orange     -> leaky / random
-C_ACCENT = "#2e7d32"  # green      -> targets / good
-C_NEUTRAL = "#7f7f7f"
+# ---------------------------------------------------------------------------
+# PALETTE -- Okabe & Ito (2008) colour-blind-safe qualitative palette, the
+# international de-facto standard for accessible scientific figures. Every
+# colour in every figure is drawn from this single dict, so if the team later
+# supplies a FIGURE_STYLE file we swap ONE block and all figures update.
+# Reference: Okabe & Ito, "Color Universal Design" (2008).
+# ---------------------------------------------------------------------------
+OKABE_ITO = {
+    "black":       "#000000",
+    "orange":      "#E69F00",
+    "sky_blue":    "#56B4E9",
+    "bluish_green":"#009E73",
+    "yellow":      "#F0E442",
+    "blue":        "#0072B2",
+    "vermillion":  "#D55E00",
+    "reddish_purple":"#CC79A7",
+    "grey":        "#999999",
+}
+
+# Semantic role -> palette colour (used consistently across all figures).
+C_GROUP   = OKABE_ITO["blue"]          # honest / GroupKFold
+C_RANDOM  = OKABE_ITO["vermillion"]    # leaky / random split
+C_ACCENT  = OKABE_ITO["bluish_green"]  # targets / good / in-band
+C_WARN    = OKABE_ITO["orange"]        # external / caution
+C_OOD     = OKABE_ITO["reddish_purple"]# out-of-distribution
+C_NEUTRAL = OKABE_ITO["grey"]          # references, gridlines, secondary
+C_INDOMAIN = OKABE_ITO["blue"]         # in-domain markers
+C_TIER = {                              # per-tier colour for multi-tier plots
+    "CV_indomain":  OKABE_ITO["blue"],
+    "TierB_Marani": OKABE_ITO["orange"],
+    "TierBFS_Malik":OKABE_ITO["orange"],
+    "TierC_MSU":    OKABE_ITO["bluish_green"],
+}
+
 TARGET_LABEL = {"fc": "Compressive strength (fc)", "ff": "Flexural strength (ff)"}
 UNIT = "MPa"
 
+# Output format(s). The journal needs VECTOR figures, so PDF is the default.
+# PNG can be added for quick preview; the manuscript uses the PDF.
+SAVE_FORMATS = ("pdf",)
+
 ALGO_ORDER = ["Ridge", "ElasticNet", "SVR", "MLP", "RandomForest", "ExtraTrees",
               "XGBoost", "LightGBM", "CatBoost", "Stack"]
+
+# Consistent, publication-friendly rcParams (vector-clean, embedded fonts).
+plt.rcParams.update({
+    "figure.dpi": 150,
+    "savefig.dpi": 300,
+    "pdf.fonttype": 42,      # embed TrueType (editable text in the vector PDF)
+    "ps.fonttype": 42,
+    "font.size": 10,
+    "axes.titlesize": 11,
+    "axes.labelsize": 10,
+    "legend.fontsize": 8,
+})
 
 
 def _style(ax):
@@ -45,10 +90,20 @@ def _style(ax):
 
 
 def _save(fig, path):
+    """
+    Save a figure as VECTOR PDF (and any other format in SAVE_FORMATS).
+    The caller passes a path with any extension; we write <stem>.<fmt> for
+    each configured format. Returns the primary (first-format) path.
+    """
     fig.tight_layout()
-    fig.savefig(path, dpi=200, bbox_inches="tight")
+    path = Path(path)
+    written = []
+    for fmt in SAVE_FORMATS:
+        p = path.with_suffix(f".{fmt}")
+        fig.savefig(p, format=fmt, bbox_inches="tight")
+        written.append(p)
     plt.close(fig)
-    return path
+    return written[0]
 
 
 # ---------------------------------------------------------------- 1. leaderboard
@@ -125,28 +180,79 @@ def fig_size_ablation(summary, target, out_dir):
     return _save(fig, out_dir / f"size_ablation_{target}.png")
 
 
-# ---------------------------------------------------------------- 4. parity
-def fig_parity(intervals, target, out_dir):
-    d = intervals[(intervals.target == target)].dropna(subset=["y_true"]).copy()
-    if "final_role" in d.columns:
-        d = d[d.final_role.fillna("h") != "OOD_diagnostic"]
-    tiers = [t for t in d.tier.unique()]
-    fig, ax = plt.subplots(figsize=(5.6, 5.4))
-    colors = plt.cm.viridis(np.linspace(0.1, 0.85, len(tiers)))
-    for t, c in zip(tiers, colors):
-        s = d[d.tier == t]
-        ax.scatter(s.y_true, s.y_pred, s=18, alpha=0.6, color=c,
-                   label=f"{t} (n={len(s)})", edgecolors="none")
-    lo = float(min(d.y_true.min(), d.y_pred.min()))
-    hi = float(max(d.y_true.max(), d.y_pred.max()))
-    ax.plot([lo, hi], [lo, hi], "--", color=C_NEUTRAL, lw=1, label="perfect")
-    ax.set_xlabel(f"Measured {target} ({UNIT})")
-    ax.set_ylabel(f"Predicted {target} ({UNIT})")
-    ax.set_title(f"{TARGET_LABEL[target]} — predicted vs measured (external tiers)")
-    ax.legend(frameon=False, fontsize=7.5, loc="upper left")
+# ---------------------------------------------------------------- 4. parity (3-panel)
+def _metrics(y_true, y_pred):
+    y_true, y_pred = np.asarray(y_true, float), np.asarray(y_pred, float)
+    err = y_pred - y_true
+    rmse = float(np.sqrt(np.mean(err ** 2)))
+    mae = float(np.mean(np.abs(err)))
+    ss_res = float(np.sum(err ** 2))
+    ss_tot = float(np.sum((y_true - y_true.mean()) ** 2))
+    r2 = 1 - ss_res / ss_tot if ss_tot > 0 else float("nan")
+    return rmse, mae, r2
+
+
+def _parity_panel(ax, s, title, envelope=0.10):
+    """One parity panel: x=y line, +/-envelope band, filled(in)/hollow(out)
+    markers, and an in-panel stats box (RMSE/MAE/R2)."""
+    y_true = s.y_true.to_numpy(float); y_pred = s.y_pred.to_numpy(float)
+    lo = float(min(y_true.min(), y_pred.min()))
+    hi = float(max(y_true.max(), y_pred.max()))
+    pad = 0.05 * (hi - lo if hi > lo else 1.0)
+    lo -= pad; hi += pad
+    xs = np.array([lo, hi])
+    # +/-10% error envelope around the x=y line
+    ax.fill_between(xs, xs * (1 - envelope), xs * (1 + envelope),
+                    color=C_NEUTRAL, alpha=0.12, lw=0,
+                    label=f"±{int(envelope*100)}% envelope")
+    ax.plot(xs, xs, "--", color=C_NEUTRAL, lw=1, label="1:1")
+    # filled = inside envelope, hollow = outside (a quick visual of accuracy)
+    within = np.abs(y_pred - y_true) <= envelope * np.abs(y_true)
+    ax.scatter(y_true[within], y_pred[within], s=22, alpha=0.75,
+               color=C_GROUP, edgecolors="none", label="within ±10%")
+    ax.scatter(y_true[~within], y_pred[~within], s=26, alpha=0.85,
+               facecolors="none", edgecolors=C_WARN, linewidths=1.1,
+               label="outside ±10%")
+    rmse, mae, r2 = _metrics(y_true, y_pred)
+    ax.text(0.04, 0.96,
+            f"n = {len(s)}\nRMSE = {rmse:.2f}\nMAE = {mae:.2f}\nR² = {r2:.3f}",
+            transform=ax.transAxes, va="top", ha="left", fontsize=8,
+            bbox=dict(boxstyle="round,pad=0.4", fc="white", ec=C_NEUTRAL, alpha=0.9))
+    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_aspect("equal", adjustable="box")
+    ax.set_title(title, fontsize=10)
     _style(ax)
-    return _save(fig, out_dir / f"parity_{target}.png")
+
+
+# tier -> panel title; the 3 panels the spec asks for (CV / Tier B / Tier C).
+def _parity_tier_map(target):
+    if target == "fc":
+        return [("CV_indomain", "CV (in-domain)"),
+                ("TierB_Marani", "Tier B (Marani-651)"),
+                ("TierC_MSU_grade42.5", "Tier C (MSU, n=11)")]
+    # ff has no Marani tier; Tier B-FS (Malik headline) takes the middle panel
+    return [("CV_indomain", "CV (in-domain)"),
+            ("TierBFS_Malik", "Tier B-FS (Malik headline)"),
+            ("TierC_MSU_grade42.5", "Tier C (MSU, n=11)")]
+
+
+def fig_parity(intervals, target, out_dir):
+    d = intervals[intervals.target == target].dropna(subset=["y_true"]).copy()
+    if "final_role" in d.columns:  # headline only, OOD excluded from parity
+        d = d[d.final_role.fillna("h") != "OOD_diagnostic"]
+    panels = _parity_tier_map(target)
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.6))
+    for ax, (tier, title) in zip(axes, panels):
+        s = d[d.tier == tier]
+        if len(s) == 0:
+            ax.set_visible(False); continue
+        _parity_panel(ax, s, title)
+        ax.set_xlabel(f"Measured {target} ({UNIT})")
+    axes[0].set_ylabel(f"Predicted {target} ({UNIT})")
+    axes[-1].legend(frameon=False, fontsize=7.5, loc="lower right")
+    fig.suptitle(f"{TARGET_LABEL[target]} — parity across tiers", y=1.02, fontsize=12)
+    name = "parity" if target == "fc" else "parity_fs"
+    return _save(fig, out_dir / f"{name}_{target}.png")
 
 
 # ---------------------------------------------------------------- 5. coverage
@@ -203,6 +309,177 @@ def fig_interval_width(intervals, target, out_dir):
 
 
 # ---------------------------------------------------------------- driver
+# ---------------------------------------------------------------- F-INTERVALS
+def fig_intervals(intervals, target, out_dir, tier="TierB_Marani", alpha=0.10):
+    """
+    F-INTERVALS: sorted predictions with their conformal band on an external
+    tier. x = record rank (sorted by predicted), y = strength; shaded band =
+    [lo, hi]; dots = measured; coverage + mean width in the subtitle.
+    """
+    d = intervals[(intervals.target == target) & (intervals.tier == tier)].copy()
+    d = d.dropna(subset=["y_true"])
+    if "final_role" in d.columns:
+        d = d[d.final_role.fillna("h") != "OOD_diagnostic"]
+    if len(d) == 0:
+        return None
+    d = d.sort_values("y_pred").reset_index(drop=True)
+    x = np.arange(len(d))
+    cov = float(((d.y_true >= d.lo) & (d.y_true <= d.hi)).mean())
+    width = float((d.hi - d.lo).mean())
+    inside = (d.y_true >= d.lo) & (d.y_true <= d.hi)
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.6))
+    ax.fill_between(x, d.lo, d.hi, color=C_GROUP, alpha=0.18,
+                    label=f"{int((1-alpha)*100)}% conformal band")
+    ax.plot(x, d.y_pred, color=C_GROUP, lw=1.1, label="prediction")
+    ax.scatter(x[inside], d.y_true[inside], s=14, color=C_ACCENT,
+               label="measured (inside)", zorder=3)
+    ax.scatter(x[~inside], d.y_true[~inside], s=16, color=C_RANDOM,
+               label="measured (outside)", zorder=3)
+    ax.set_xlabel("record (sorted by predicted strength)")
+    ax.set_ylabel(f"{target} ({UNIT})")
+    ax.set_title(f"{TARGET_LABEL[target]} — conformal intervals on {tier}\n"
+                 f"empirical coverage {cov:.1%}  ·  mean width {width:.1f} {UNIT}  ·  n={len(d)}",
+                 fontsize=10)
+    ax.legend(frameon=False, fontsize=7.5, loc="upper left", ncol=2)
+    _style(ax)
+    return _save(fig, out_dir / f"intervals_{target}.png")
+
+
+# ---------------------------------------------------------------- F-MSU
+def fig_msu(intervals, target, out_dir):
+    """
+    F-MSU: the 11 MSU Tier-C mixes with their conformal intervals as whiskers,
+    ±10% envelope, and in-domain (M001-M006) vs RPC-CA (M007-M011) marked by
+    filled vs hollow markers. Small-N by design.
+    """
+    d = intervals[(intervals.target == target) &
+                  (intervals.tier == "TierC_MSU_grade42.5")].dropna(subset=["y_true"]).copy()
+    if len(d) == 0:
+        return None
+    d = d.reset_index(drop=True)
+    # in-domain vs RPC-CA via subset_tag if present, else by row order (first 6)
+    if "subset_tag" in d.columns and d["subset_tag"].notna().any():
+        in_dom = d["subset_tag"].astype(str).str.contains("in_domain")
+    else:
+        in_dom = pd.Series([i < 6 for i in range(len(d))])
+
+    y_true = d.y_true.to_numpy(float); y_pred = d.y_pred.to_numpy(float)
+    lo = float(min(y_true.min(), (d.lo).min())); hi = float(max(y_true.max(), (d.hi).max()))
+    pad = 0.06 * (hi - lo if hi > lo else 1); lo -= pad; hi += pad
+    xs = np.array([lo, hi])
+
+    fig, ax = plt.subplots(figsize=(5.8, 5.6))
+    ax.fill_between(xs, xs*0.9, xs*1.1, color=C_NEUTRAL, alpha=0.12, lw=0, label="±10% envelope")
+    ax.plot(xs, xs, "--", color=C_NEUTRAL, lw=1, label="1:1")
+    # interval whiskers (vertical: predicted ± band around measured x)
+    for i in range(len(d)):
+        ax.plot([y_true[i], y_true[i]], [d.lo[i], d.hi[i]], color=C_NEUTRAL, lw=0.9, zorder=1)
+    ax.scatter(y_true[in_dom.values], y_pred[in_dom.values], s=55, color=C_GROUP,
+               edgecolors="black", linewidths=0.5, label="in-domain (M001–M006)", zorder=3)
+    ax.scatter(y_true[~in_dom.values], y_pred[~in_dom.values], s=55, facecolors="none",
+               edgecolors=C_WARN, linewidths=1.4, label="RPC-CA (M007–M011)", zorder=3)
+    k = int(((d.y_true >= d.lo) & (d.y_true <= d.hi)).sum())
+    ax.text(0.04, 0.96, f"{k} of {len(d)} inside intervals",
+            transform=ax.transAxes, va="top", fontsize=8.5,
+            bbox=dict(boxstyle="round,pad=0.4", fc="white", ec=C_NEUTRAL, alpha=0.9))
+    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi); ax.set_aspect("equal", adjustable="box")
+    ax.set_xlabel(f"Measured {target} ({UNIT})"); ax.set_ylabel(f"Predicted {target} ({UNIT})")
+    ax.set_title(f"{TARGET_LABEL[target]} — MSU experimental anchors (Tier C)", fontsize=10)
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
+    _style(ax)
+    return _save(fig, out_dir / f"msu_{target}.png")
+
+
+# ---------------------------------------------------------------- F-OOD
+def fig_ood(intervals, target, out_dir, boundary=41.5):
+    """
+    F-OOD (ff only): interval width vs true ff, in-domain headline vs
+    OOD-diagnostic by colour+shape, with a dashed line at the V1-FS boundary.
+    Shows that intervals widen / behave differently out of distribution.
+    """
+    d = intervals[(intervals.target == target) &
+                  (intervals.tier == "TierBFS_Malik")].dropna(subset=["y_true"]).copy()
+    if len(d) == 0 or "final_role" not in d.columns:
+        return None
+    d["width"] = d.hi - d.lo
+    head = d[d.final_role == "in_domain_headline"]
+    ood = d[d.final_role == "OOD_diagnostic"]
+    fig, ax = plt.subplots(figsize=(6.5, 4.5))
+    ax.scatter(head.y_true, head.width, s=20, color=C_INDOMAIN, alpha=0.7,
+               label=f"in-domain headline (n={len(head)})")
+    ax.scatter(ood.y_true, ood.width, s=30, marker="^", color=C_OOD, alpha=0.8,
+               label=f"OOD diagnostic (n={len(ood)})")
+    ax.axvline(boundary, ls="--", color=C_NEUTRAL, lw=1.1,
+               label=f"V1-FS boundary ({boundary} {UNIT})")
+    ax.set_xlabel(f"Measured flexural strength ({UNIT})")
+    ax.set_ylabel(f"interval width ({UNIT})")
+    ax.set_title(f"{TARGET_LABEL[target]} — interval width in vs out of distribution", fontsize=10)
+    ax.legend(frameon=False, fontsize=7.5, loc="upper right")
+    _style(ax)
+    return _save(fig, out_dir / f"ood_{target}.png")
+
+
+# ---------------------------------------------------------------- F-SHAP (2-panel)
+def fig_shap_2panel(run_dir, out_dir, top_n=12):
+    """
+    F-SHAP: single 2-panel figure, (a) fc and (b) ff, each a horizontal bar of
+    mean|SHAP| from feature_importance_<target>.csv. Numbers quoted directly
+    from the CSV (professor's item 6). Returns None if a CSV is missing.
+    """
+    run_dir = Path(run_dir)
+    csvs = {t: run_dir / f"feature_importance_{t}.csv" for t in ("fc", "ff")}
+    if not all(p.exists() for p in csvs.values()):
+        return None
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+    for ax, (t, p), lab in zip(axes, csvs.items(), ("(a)", "(b)")):
+        imp = pd.read_csv(p).sort_values("mean_abs_shap", ascending=False).head(top_n)
+        imp = imp.iloc[::-1]
+        feats = [f.replace("num__", "").replace("cat__", "") for f in imp.feature]
+        ax.barh(feats, imp.mean_abs_shap, color=C_GROUP, alpha=0.85)
+        ax.set_xlabel(f"mean |SHAP| ({UNIT})")
+        ax.set_title(f"{lab} {TARGET_LABEL[t]}", fontsize=10)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="x", alpha=0.15)
+    fig.suptitle("Feature importance (CatBoost, mean |SHAP|)", y=1.02, fontsize=12)
+    return _save(fig, out_dir / "shap_2panel.png")
+
+
+# ---------------------------------------------------------------- F-SENS-MOR
+def fig_sens_mor(run_dir, out_dir):
+    """
+    F-SENS-MOR (Suppl. S5): grouped bars comparing the ff model on the strict
+    MOR-55 subset vs the full 301 Tier B-FS set, across RMSE / R² / coverage.
+    Reads sensitivity_mor55.csv (built by sensitivity_mor.py). Returns None if
+    that file is absent.
+    """
+    run_dir = Path(run_dir)
+    p = run_dir / "sensitivity_mor55.csv"
+    if not p.exists():
+        return None
+    d = pd.read_csv(p).set_index("group")
+    order = [g for g in ("full_301", "MOR_only", "peak_only") if g in d.index]
+    d = d.loc[order]
+    metrics = [("rmse", f"RMSE ({UNIT})"), ("r2", "R²"), ("coverage", "coverage")]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 4))
+    colors = [C_GROUP, C_WARN, C_ACCENT][:len(order)]
+    for ax, (m, lab) in zip(axes, metrics):
+        ax.bar(order, d[m].to_numpy(), color=colors, alpha=0.85)
+        ax.set_title(lab, fontsize=10)
+        ax.tick_params(axis="x", labelrotation=20, labelsize=8)
+        for i, v in enumerate(d[m].to_numpy()):
+            ax.text(i, v, f"{v:.2f}", ha="center",
+                    va="bottom" if v >= 0 else "top", fontsize=8)
+        if m == "coverage":
+            ax.axhline(0.90, ls="--", color=C_NEUTRAL, lw=1)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", alpha=0.15)
+    # n annotation
+    ns = ", ".join(f"{g}: n={int(d.loc[g,'n'])}" for g in order)
+    fig.suptitle(f"Flexural model — MOR sensitivity  ({ns})", y=1.03, fontsize=11)
+    return _save(fig, out_dir / "sens_mor_ff.png")
+
+
 def generate_all(run_dir, targets=("fc", "ff")):
     """Read the run folder's CSVs and emit every figure into run_dir/figures/."""
     run_dir = Path(run_dir)
@@ -224,7 +501,17 @@ def generate_all(run_dir, targets=("fc", "ff")):
             made.append(fig_parity(intervals, target, out_dir))
             made.append(fig_coverage(intervals, target, out_dir))
             made.append(fig_interval_width(intervals, target, out_dir))
-    return made
+            made.append(fig_msu(intervals, target, out_dir))
+            # F-INTERVALS: fc on Tier B (Marani); ff on Tier B-FS (Malik)
+            itier = "TierB_Marani" if target == "fc" else "TierBFS_Malik"
+            made.append(fig_intervals(intervals, target, out_dir, tier=itier))
+            if target == "ff":                       # F-OOD is ff-only
+                made.append(fig_ood(intervals, target, out_dir))
+    # F-SHAP 2-panel (both targets in one figure)
+    made.append(fig_shap_2panel(run_dir, out_dir))
+    # F-SENS-MOR (supplementary; needs sensitivity_mor55.csv)
+    made.append(fig_sens_mor(run_dir, out_dir))
+    return [m for m in made if m is not None]
 
 
 if __name__ == "__main__":

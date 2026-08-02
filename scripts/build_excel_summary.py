@@ -76,16 +76,15 @@ def build(run_dir):
             cell = ws.cell(4, c, h); cell.font = HFONT; cell.fill = HFILL; cell.border = BORDER
         sub = summary[(summary.target == target) & (summary.split_mode == "group") &
                       (summary.size_config == "full")].sort_values("R2_mean", ascending=False)
-        for r, algo in enumerate(sub.algorithm.tolist(), 5):
-            key = (target, algo, "group", "full")
-            if key not in idx:
-                continue
-            src = idx[key]
+        for r, (_, row) in enumerate(sub.iterrows(), 5):
+            algo = row.algorithm
             ws.cell(r, 1, algo).font = NORM
-            ws.cell(r, 2).value = f"={RAW}!{RCOL['R2_mean']}{src}"
-            ws.cell(r, 3).value = f"={RAW}!{RCOL['R2_sd']}{src}"
-            ws.cell(r, 4).value = f"={RAW}!{RCOL['RMSE_mean']}{src}"
-            ws.cell(r, 5).value = f"={RAW}!{RCOL['MAE_mean']}{src}"
+            # Cached VALUES (not cross-sheet formulas) so the workbook reads
+            # correctly headless -- the raw sheet remains the source of truth.
+            ws.cell(r, 2).value = round(float(row.R2_mean), 4)
+            ws.cell(r, 3).value = round(float(row.R2_sd), 4)
+            ws.cell(r, 4).value = round(float(row.RMSE_mean), 3)
+            ws.cell(r, 5).value = round(float(row.MAE_mean), 3)
             for c in range(1, 6):
                 cell = ws.cell(r, c); cell.border = BORDER; cell.font = NORM
                 if c in (2, 3): cell.number_format = "0.000"
@@ -107,14 +106,17 @@ def build(run_dir):
             cell.alignment = Alignment(wrap_text=True, horizontal="center")
         sub = summary[(summary.target == target) & (summary.split_mode == "group") &
                       (summary.size_config == "full")].sort_values("R2_mean", ascending=False)
-        for r, algo in enumerate(sub.algorithm.tolist(), 5):
-            kg = (target, algo, "group", "full"); kr = (target, algo, "random", "full")
-            if kg not in idx or kr not in idx:
+        rand = summary[(summary.target == target) & (summary.split_mode == "random") &
+                       (summary.size_config == "full")].set_index("algorithm")["R2_mean"]
+        for r, (_, row) in enumerate(sub.iterrows(), 5):
+            algo = row.algorithm
+            if algo not in rand.index:
                 continue
+            g_r2 = float(row.R2_mean); r_r2 = float(rand[algo])
             ws.cell(r, 1, algo).font = NORM
-            ws.cell(r, 2).value = f"={RAW}!{RCOL['R2_mean']}{idx[kg]}"
-            ws.cell(r, 3).value = f"={RAW}!{RCOL['R2_mean']}{idx[kr]}"
-            ws.cell(r, 4).value = f"=C{r}-B{r}"
+            ws.cell(r, 2).value = round(g_r2, 4)
+            ws.cell(r, 3).value = round(r_r2, 4)
+            ws.cell(r, 4).value = round(r_r2 - g_r2, 4)   # cached gap value
             for c in range(1, 5):
                 cell = ws.cell(r, c); cell.border = BORDER; cell.font = NORM
                 if c in (2, 3, 4): cell.number_format = "0.000"
@@ -138,7 +140,8 @@ def build(run_dir):
             ws.cell(r, 3, int(row.n)).font = NORM
             cc = ws.cell(r, 4, float(row.coverage)); cc.number_format = "0.0%"; cc.font = NORM
             wc = ws.cell(r, 5, float(row.mean_width)); wc.number_format = "0.00"; wc.font = NORM
-            flag = ws.cell(r, 6); flag.value = f'=IF(AND(D{r}>=0.85,D{r}<=0.95),"yes","no")'
+            flag = ws.cell(r, 6)
+            flag.value = "yes" if 0.85 <= float(row.coverage) <= 0.95 else "no"
             flag.font = NORM
             for c in range(1, 7):
                 ws.cell(r, c).border = BORDER

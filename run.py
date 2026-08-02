@@ -185,14 +185,8 @@ def main():
               f"({len(intervals)} rows) + coverage_summary.csv")
         print(cov.to_string(index=False))
 
-        # ---- M4: figures + SHAP + simplified Excel (from the CSVs) ---------
-        try:
-            from scripts.visualize import generate_all
-            figs = generate_all(out_dir, targets=tuple(targets))
-            print(f"[run] figures: {len(figs)} PNGs -> {out_dir/'figures'}")
-        except Exception as e:
-            print(f"[run] figures step failed (non-fatal): {type(e).__name__}: {e}")
-
+        # ---- M4 data outputs that figures depend on (run BEFORE figures) ---
+        # SHAP importance CSVs (feed the F-SHAP 2-panel figure)
         try:
             from scripts.shap_analysis import run_shap
             for target in targets:
@@ -200,6 +194,25 @@ def main():
             print(f"[run] SHAP: importance CSVs + plots written")
         except Exception as e:
             print(f"[run] SHAP step failed (non-fatal): {type(e).__name__}: {e}")
+
+        # MOR-55 sensitivity CSV (feeds F-SENS-MOR); ff only, needs Tier B-FS
+        try:
+            if "ff" in targets:
+                from scripts.sensitivity_mor import build_sensitivity_mor
+                smor = build_sensitivity_mor(out_dir)
+                print(f"[run] MOR sensitivity -> sensitivity_mor55.csv "
+                      f"({len(smor)} groups)")
+        except Exception as e:
+            print(f"[run] MOR sensitivity step failed (non-fatal): "
+                  f"{type(e).__name__}: {e}")
+
+        # ---- M4 figures (vector PDF) + simplified Excel (from the CSVs) -----
+        try:
+            from scripts.visualize import generate_all
+            figs = generate_all(out_dir, targets=tuple(targets))
+            print(f"[run] figures: {len(figs)} vector PDFs -> {out_dir/'figures'}")
+        except Exception as e:
+            print(f"[run] figures step failed (non-fatal): {type(e).__name__}: {e}")
 
         try:
             from scripts.build_excel_summary import build as build_xlsx

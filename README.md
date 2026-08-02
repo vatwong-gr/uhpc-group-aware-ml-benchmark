@@ -78,8 +78,10 @@ RPC-ML-2026/
 │   ├── evaluate.py            # GroupKFold benchmark, nested tuning, random arm, per-fold metrics
 │   ├── conformal.py           # split-conformal prediction intervals (+ Mondrian by fly-ash band)
 │   ├── predict_tiers.py       # refit best model, predict + intervals across all test tiers
-│   ├── visualize.py           # generates all figures from the run CSVs
+│   ├── visualize.py           # generates all 19 figures (vector PDF) from the run CSVs
+│   ├── make_figure.py         # regenerate any single figure by name (per-figure CLI)
 │   ├── shap_analysis.py       # SHAP feature-importance (which inputs drive predictions)
+│   ├── sensitivity_mor.py     # MOR-55 vs full-301 flexural sensitivity (-> sensitivity_mor55.csv)
 │   └── build_excel_summary.py # simplified, formula-linked results workbook
 │
 └── runs/                      # one self-contained, timestamped folder per run (the results record)
@@ -89,14 +91,39 @@ RPC-ML-2026/
         ├── fold_assignments.csv      # which mixture went in which fold (audit trail)
         ├── predictions_intervals.csv # per-row predictions + 90% intervals, all tiers
         ├── coverage_summary.csv      # empirical coverage per tier
-        ├── feature_importance_*.csv  # SHAP values
+        ├── feature_importance_*.csv  # SHAP values (quoted directly in the manuscript)
+        ├── sensitivity_mor55.csv      # MOR-55 vs full-301 flexural sensitivity
         ├── environment.txt           # pip freeze + seed (reproducibility snapshot)
         ├── run_config.json           # exact settings + input file hashes + git commit
-        ├── results_summary.xlsx      # human-readable summary workbook
-        └── figures/                  # all PNGs (leaderboard, optimism gap, coverage, parity, SHAP...)
+        ├── results_summary.xlsx      # human-readable summary workbook (cached values)
+        └── figures/                  # all figures as vector PDF (see "Figures" below)
 ```
 
 ---
+
+## Figures
+
+All figures are **vector PDF** (journal requirement) using the **Okabe-Ito**
+colour-blind-safe palette (one central palette in `visualize.py`; swap one
+block if a house style is supplied). Every figure is generated from the
+committed run CSVs, so it is reproducible from the run folder alone.
+
+| Figure | What it shows |
+|---|---|
+| leaderboard_{fc,ff} | ranked R2 with error bars (GroupKFold) |
+| optimism_gap_{fc,ff} | dumbbell: honest vs leaky R2 (flagship) |
+| size_ablation_{fc,ff} | full vs no-size features (leakage check) |
+| parity_fc / parity_fs_ff | 3-panel parity (CV / external / Tier C) with stats box, +/-10% envelope, filled/hollow markers |
+| coverage_{fc,ff} | empirical coverage per tier vs 90% target |
+| interval_width_{fc,ff} | interval-width distribution per tier |
+| intervals_{fc,ff} | sorted predictions with conformal band + coverage/width |
+| msu_{fc,ff} | 11 MSU anchors with interval whiskers, in-domain vs RPC-CA |
+| ood_ff | interval width in- vs out-of-distribution (Tier B-FS) |
+| shap_2panel | (a) fc and (b) ff feature importance, one figure |
+| sens_mor_ff | MOR-55 vs full-301 flexural sensitivity (Suppl. S5) |
+
+Regenerate all figures: `python scripts/visualize.py runs/<folder>`
+Regenerate one figure:   `python scripts/make_figure.py runs/<folder> <name>`
 
 ## The 10 algorithms
 
@@ -139,7 +166,7 @@ python run.py --target fc
 ```
 Flags: `--tune` (nested hyperparameter tuning), `--random-arm` (adds the naive
 split for the optimism gap), `--size-ablation` (with/without specimen-size
-features), `--conformal` (adds prediction intervals + figures + SHAP + Excel).
+features), `--conformal` (adds prediction intervals, then auto-generates SHAP, the MOR sensitivity CSV, all vector-PDF figures, and the cached-value Excel).
 
 Every run creates a new `runs/<timestamp>_<targets>/` folder — nothing is ever
 overwritten.
