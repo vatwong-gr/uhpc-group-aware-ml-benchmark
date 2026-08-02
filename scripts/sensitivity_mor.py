@@ -15,9 +15,17 @@ a pure re-slicing of existing predictions, so it is reproducible from the
 run folder alone.
 """
 
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+
+# Allow running either as a module (python -m scripts.sensitivity_mor) or as a
+# standalone script (python scripts/sensitivity_mor.py) from the repo root:
+# ensure the repo root is on sys.path so `scripts.*` imports resolve.
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from scripts.data_prep import load_tier_bfs
 
