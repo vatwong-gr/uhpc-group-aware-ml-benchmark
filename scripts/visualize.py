@@ -147,7 +147,8 @@ def fig_optimism_gap(summary, target, out_dir):
                label="Random split (leaky)")
     for i, a in enumerate(algos):
         gap = r[a] - g[a]
-        ax.text(max(g[a], r[a]) + 0.008, i, f"+{gap:.3f}", va="center",
+        # sign-correct label: "+0.048" / "-0.001" (never "+-0.001")
+        ax.text(max(g[a], r[a]) + 0.008, i, f"{gap:+.3f}", va="center",
                 fontsize=8, color=C_RANDOM)
     ax.set_yticks(y); ax.set_yticklabels(algos)
     ax.set_xlabel("R²  (full features)")
@@ -332,9 +333,13 @@ def fig_intervals(intervals, target, out_dir, tier="TierB_Marani", alpha=0.10):
     ax.fill_between(x, d.lo, d.hi, color=C_GROUP, alpha=0.18,
                     label=f"{int((1-alpha)*100)}% conformal band")
     ax.plot(x, d.y_pred, color=C_GROUP, lw=1.1, label="prediction")
-    ax.scatter(x[inside], d.y_true[inside], s=14, color=C_ACCENT,
+    # Differentiate inside vs outside by SHAPE as well as colour, so the plot
+    # is readable in grayscale / for colour-blind readers: filled circle =
+    # inside band, open triangle = outside band.
+    ax.scatter(x[inside], d.y_true[inside], s=16, marker="o", color=C_ACCENT,
                label="measured (inside)", zorder=3)
-    ax.scatter(x[~inside], d.y_true[~inside], s=16, color=C_RANDOM,
+    ax.scatter(x[~inside], d.y_true[~inside], s=24, marker="^",
+               facecolors="none", edgecolors=C_RANDOM, linewidths=1.0,
                label="measured (outside)", zorder=3)
     ax.set_xlabel("record (sorted by predicted strength)")
     ax.set_ylabel(f"{target} ({UNIT})")
@@ -414,6 +419,9 @@ def fig_ood(intervals, target, out_dir, boundary=41.5):
                label=f"V1-FS boundary ({boundary} {UNIT})")
     ax.set_xlabel(f"Measured flexural strength ({UNIT})")
     ax.set_ylabel(f"interval width ({UNIT})")
+    # Fix: widths are ~constant near 12.75, which matplotlib renders with an
+    # ugly scientific offset (1e-11+1.275e1). Force plain tick labels.
+    ax.ticklabel_format(axis="y", useOffset=False, style="plain")
     ax.set_title(f"{TARGET_LABEL[target]} — interval width in vs out of distribution", fontsize=10)
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
     _style(ax)
