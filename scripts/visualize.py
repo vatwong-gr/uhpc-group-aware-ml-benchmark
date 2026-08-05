@@ -25,6 +25,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")            # headless: never needs a display
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator, FormatStrFormatter
 
 # ---------------------------------------------------------------------------
 # PALETTE -- Okabe & Ito (2008) colour-blind-safe qualitative palette, the
@@ -81,6 +82,45 @@ plt.rcParams.update({
     "axes.labelsize": 10,
     "legend.fontsize": 8,
 })
+
+# ---------------------------------------------------------------------------
+# Journal-style axis labels. Single source of truth: raw column / quantity
+# name -> the label the manuscript uses. Applied via axis_label() so wording
+# and maths formatting stay consistent everywhere (professor 2026-08, 2a).
+# ---------------------------------------------------------------------------
+LABELS = {
+    "fc":            r"$f_c$ (MPa)",
+    "ff":            r"$f_f$ (MPa)",
+    "pred_fc":       r"Predicted $f_c$ (MPa)",
+    "meas_fc":       r"Measured $f_c$ (MPa)",
+    "pred_ff":       r"Predicted $f_f$ (MPa)",
+    "meas_ff":       r"Measured $f_f$ (MPa)",
+    "cement_kg_m3":         r"Cement (kg/m$^3$)",
+    "water_kg_m3":          r"Water (kg/m$^3$)",
+    "silica_fume_kg_m3":    r"Silica fume (kg/m$^3$)",
+    "fly_ash_kg_m3":        r"Fly ash (kg/m$^3$)",
+    "sand_kg_m3":           r"Sand (kg/m$^3$)",
+    "steel_fiber_pct":      r"Steel fibre (vol%)",
+    "curing_days":          r"Curing age (days)",
+    "max_agg_size_mm":      r"Max aggregate size (mm)",
+    "r2":            r"$R^2$",
+    "rmse":          r"RMSE (MPa)",
+    "mae":           r"MAE (MPa)",
+    "coverage":      "Empirical coverage",
+    "width":         "Interval width (MPa)",
+    "shap":          "mean |SHAP| (MPa)",
+}
+
+
+def axis_label(key, default=None):
+    """Journal-style label for a raw key, else a sensible default."""
+    return LABELS.get(key, default if default is not None else key)
+
+
+def panel_letter(ax, letter):
+    """Bold (a)/(b)/(c) panel tag, top-left of an axis (professor 2026-08, 2b)."""
+    ax.text(0.02, 0.98, f"({letter})", transform=ax.transAxes,
+            fontsize=11, fontweight="bold", va="top", ha="left")
 
 
 def _style(ax):
@@ -215,9 +255,9 @@ def _parity_panel(ax, s, title, envelope=0.10):
                facecolors="none", edgecolors=C_WARN, linewidths=1.1,
                label="outside ±10%")
     rmse, mae, r2 = _metrics(y_true, y_pred)
-    ax.text(0.04, 0.96,
+    ax.text(0.96, 0.96,
             f"n = {len(s)}\nRMSE = {rmse:.2f}\nMAE = {mae:.2f}\nR² = {r2:.3f}",
-            transform=ax.transAxes, va="top", ha="left", fontsize=8,
+            transform=ax.transAxes, va="top", ha="right", fontsize=8,
             bbox=dict(boxstyle="round,pad=0.4", fc="white", ec=C_NEUTRAL, alpha=0.9))
     ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_aspect("equal", adjustable="box")
@@ -243,13 +283,14 @@ def fig_parity(intervals, target, out_dir):
         d = d[d.final_role.fillna("h") != "OOD_diagnostic"]
     panels = _parity_tier_map(target)
     fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.6))
-    for ax, (tier, title) in zip(axes, panels):
+    for i, (ax, (tier, title)) in enumerate(zip(axes, panels)):
         s = d[d.tier == tier]
         if len(s) == 0:
             ax.set_visible(False); continue
         _parity_panel(ax, s, title)
-        ax.set_xlabel(f"Measured {target} ({UNIT})")
-    axes[0].set_ylabel(f"Predicted {target} ({UNIT})")
+        ax.set_xlabel(axis_label(f"meas_{target}"))
+        panel_letter(ax, "abc"[i])
+    axes[0].set_ylabel(axis_label(f"pred_{target}"))
     axes[-1].legend(frameon=False, fontsize=7.5, loc="lower right")
     fig.suptitle(f"{TARGET_LABEL[target]} — parity across tiers", y=1.02, fontsize=12)
     name = "parity" if target == "fc" else "parity_fs"
@@ -277,12 +318,13 @@ def fig_coverage(intervals, target, out_dir, alpha=0.10):
     ax.axvline(1 - alpha, color=C_GROUP, ls="--", lw=1.2, label=f"target {1-alpha:.0%}")
     ax.axvspan(0.85, 0.95, color=C_ACCENT, alpha=0.08)
     ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=8)
-    ax.set_xlim(0, 1.02); ax.set_xlabel("empirical coverage")
+    ax.set_xlim(0, 1.02); ax.set_xlabel(axis_label("coverage"))
     for yi, (lab, cov, n, _) in zip(y, rows):
         ax.text(cov + 0.01, yi, f"{cov:.0%} (n={n})", va="center", fontsize=7.5)
     ax.set_title(f"{TARGET_LABEL[target]} — conformal coverage vs {1-alpha:.0%} target\n"
                  f"(grey = OOD diagnostic, no guarantee; green band = acceptance)")
     ax.legend(frameon=False, fontsize=8, loc="lower right")
+    panel_letter(ax, "a" if target == "fc" else "b")
     _style(ax)
     return _save(fig, out_dir / f"coverage_{target}.png")
 
@@ -302,9 +344,10 @@ def fig_interval_width(intervals, target, out_dir):
         patch.set(facecolor=C_GROUP, alpha=0.5)
     ax.set_xticks(range(1, len(tiers) + 1))
     ax.set_xticklabels(tiers, rotation=25, ha="right", fontsize=8)
-    ax.set_ylabel(f"interval width ({UNIT})")
+    ax.set_ylabel(axis_label("width"))
     ax.set_title(f"{TARGET_LABEL[target]} — prediction-interval width by tier\n"
                  f"(wider = model is less certain there)")
+    panel_letter(ax, "a" if target == "fc" else "b")
     _style(ax)
     return _save(fig, out_dir / f"interval_width_{target}.png")
 
@@ -418,10 +461,16 @@ def fig_ood(intervals, target, out_dir, boundary=41.5):
     ax.axvline(boundary, ls="--", color=C_NEUTRAL, lw=1.1,
                label=f"V1-FS boundary ({boundary} {UNIT})")
     ax.set_xlabel(f"Measured flexural strength ({UNIT})")
-    ax.set_ylabel(f"interval width ({UNIT})")
-    # Fix: widths are ~constant near 12.75, which matplotlib renders with an
-    # ugly scientific offset (1e-11+1.275e1). Force plain tick labels.
-    ax.ticklabel_format(axis="y", useOffset=False, style="plain")
+    ax.set_ylabel(f"Interval width ({UNIT})")
+    # The interval width is essentially constant (~12.75 MPa for every point),
+    # so the data range is ~1e-11 and matplotlib's autoscaler degenerates
+    # (offset / 15-digit ticks). Pin the axis to a meaningful MPa window with
+    # clean 1.0 steps -- the points then sit as one flat line at ~12.8, which
+    # IS the figure's message: width does not adapt in vs out of distribution
+    # (professor 2026-08, Fig 12).
+    ax.set_ylim(10, 15)
+    ax.yaxis.set_major_locator(MultipleLocator(1.0))
+    ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
     ax.set_title(f"{TARGET_LABEL[target]} — interval width in vs out of distribution", fontsize=10)
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
     _style(ax)
@@ -440,15 +489,16 @@ def fig_shap_2panel(run_dir, out_dir, top_n=12):
     if not all(p.exists() for p in csvs.values()):
         return None
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    for ax, (t, p), lab in zip(axes, csvs.items(), ("(a)", "(b)")):
+    for i, (ax, (t, p)) in enumerate(zip(axes, csvs.items())):
         imp = pd.read_csv(p).sort_values("mean_abs_shap", ascending=False).head(top_n)
         imp = imp.iloc[::-1]
         feats = [f.replace("num__", "").replace("cat__", "") for f in imp.feature]
         ax.barh(feats, imp.mean_abs_shap, color=C_GROUP, alpha=0.85)
-        ax.set_xlabel(f"mean |SHAP| ({UNIT})")
-        ax.set_title(f"{lab} {TARGET_LABEL[t]}", fontsize=10)
+        ax.set_xlabel(axis_label("shap"))
+        ax.set_title(TARGET_LABEL[t], fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="x", alpha=0.15)
+        panel_letter(ax, "ab"[i])
     fig.suptitle("Feature importance (CatBoost, mean |SHAP|)", y=1.02, fontsize=12)
     return _save(fig, out_dir / "shap_2panel.png")
 
