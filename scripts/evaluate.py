@@ -36,10 +36,24 @@ def _outer_splitter(split_mode: str, n_splits: int, seed: int):
     raise ValueError(f"split_mode must be 'group' or 'random', got {split_mode!r}")
 
 
+def _collect_predictions(out, X, y_te, pred, test_idx, target, split_mode,
+                         size_config, algorithm, fold):
+    """Append per-row out-of-fold predictions so results trace back to rows."""
+    y_true = np.asarray(y_te)
+    pred = np.asarray(pred)
+    for j, idx in enumerate(test_idx):
+        out.append({
+            "target": target, "split_mode": split_mode,
+            "size_config": size_config, "algorithm": algorithm,
+            "outer_fold": fold, "row_id": X.index[idx],
+            "y_true": float(y_true[j]), "y_pred": float(pred[j]),
+        })
+
+
 def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
                   size_config="FULL", n_splits=5, tune=False, inner_splits=3,
                   seed=42, numeric_cols=None, categorical_cols=None,
-                  include_stacking=False):
+                  include_stacking=False, predictions_out=None):
     """
     Run every algorithm through the outer CV under one split mode.
 
@@ -52,6 +66,11 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
 
     algorithms: {name: (pipeline, search_space)} from models.get_algorithms.
     Returns (per_fold_df, fold_assignments_df).
+
+    predictions_out: optional list. If given, per-row out-of-fold predictions
+    are appended to it as dicts (row_id, outer_fold, algorithm, split_mode,
+    y_true, y_pred) so a leaderboard cell can be traced back to the rows that
+    produced it. Left as None the function behaves exactly as before.
 
     per_fold_df columns: target, algorithm, split_mode, size_config,
       outer_fold, status, n_test, R2, RMSE, MAE, best_params, error
@@ -113,6 +132,9 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
                     "RMSE": float(np.sqrt(mean_squared_error(y_te, pred))),
                     "MAE": mean_absolute_error(y_te, pred),
                 })
+                if predictions_out is not None:
+                    _collect_predictions(predictions_out, X, y_te, pred, te,
+                                         target, split_mode, size_config, name, k)
             except Exception as e:  # LOUD failure -- explicit row, big banner
                 msg = f"{type(e).__name__}: {e}"
                 print("!" * 70)
@@ -168,6 +190,9 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
                             "R2": r2_score(y_te, pred),
                             "RMSE": float(np.sqrt(mean_squared_error(y_te, pred))),
                             "MAE": mean_absolute_error(y_te, pred)})
+                if predictions_out is not None:
+                    _collect_predictions(predictions_out, X, y_te, pred, te,
+                                         target, split_mode, size_config, "Stack", k)
             except Exception as e:
                 msg = f"{type(e).__name__}: {e}"
                 print("!" * 70)
