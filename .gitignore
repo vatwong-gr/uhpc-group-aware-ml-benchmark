@@ -16,3 +16,5 @@ venv/
 .DS_Store
 Thumbs.db
 
+# Scratch / ad-hoc verification, not part of the pipeline
+99_Scratch/
