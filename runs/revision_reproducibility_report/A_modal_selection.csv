@@ -1,0 +1,21 @@
+target,algorithm,modal_params,chosen_in_folds,tied
+fc,CatBoost,"{""depth"": 6, ""l2_leaf_reg"": 1, ""learning_rate"": 0.1}",2/5,False
+fc,ElasticNet,"{""alpha"": 0.01, ""l1_ratio"": 0.8}",2/5,False
+fc,ExtraTrees,"{""max_depth"": 20, ""min_samples_leaf"": 1}",4/5,False
+fc,LightGBM,"{""learning_rate"": 0.1, ""max_depth"": 5, ""num_leaves"": 15, ""reg_lambda"": 5.0}",3/5,False
+fc,MLP,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64]}",2/5,False
+fc,RandomForest,"{""max_depth"": 20, ""min_samples_leaf"": 1}",4/5,False
+fc,Ridge,"{""alpha"": 1.0}",3/5,False
+fc,SVR,"{""C"": 100, ""epsilon"": 2.0, ""gamma"": ""scale""}",5/5,False
+fc,Stack,meta=ElasticNet(default); bases fixed,5/5,False
+fc,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3, ""reg_lambda"": 5.0, ""subsample"": 0.8}",1/5,True
+ff,CatBoost,"{""depth"": 4, ""l2_leaf_reg"": 1, ""learning_rate"": 0.1}",2/5,False
+ff,ElasticNet,"{""alpha"": 0.01, ""l1_ratio"": 0.2}",3/5,False
+ff,ExtraTrees,"{""max_depth"": 10, ""min_samples_leaf"": 2}",2/5,False
+ff,LightGBM,"{""learning_rate"": 0.1, ""max_depth"": 5, ""num_leaves"": 15, ""reg_lambda"": 0.0}",2/5,False
+ff,MLP,"{""alpha"": 0.01, ""hidden_layer_sizes"": [64]}",2/5,False
+ff,RandomForest,"{""max_depth"": 20, ""min_samples_leaf"": 1}",2/5,True
+ff,Ridge,"{""alpha"": 1.0}",4/5,False
+ff,SVR,"{""C"": 100, ""epsilon"": 2.0, ""gamma"": ""scale""}",4/5,False
+ff,Stack,meta=ElasticNet(default); bases fixed,5/5,False
+ff,XGBoost,"{""learning_rate"": 0.1, ""max_depth"": 3, ""reg_lambda"": 1.0, ""subsample"": 0.8}",3/5,False

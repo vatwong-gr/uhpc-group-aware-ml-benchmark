@@ -1,0 +1,45 @@
+{
+  "created": "2026-10-10T17:13:04",
+  "purpose": "ML01 revision: reproducibility details (A), input features (B), conformal model parameters (task 3)",
+  "official_run": "runs/2026-07-31_142807_fc-ff",
+  "tuning": {
+    "strategy": "exhaustive grid search (GridSearchCV)",
+    "inner_cv": "GroupKFold(3) on the same mixture groups",
+    "outer_cv": "GroupKFold(5)",
+    "scoring": "RMSE",
+    "refit": "best setting refit on the full outer-training fold"
+  },
+  "seeds": {
+    "config_seed": 42,
+    "model_random_state": "set to the config seed for every model that has one",
+    "outer_and_inner_GroupKFold": "no shuffling, so no seed",
+    "random_split_arm": "KFold(shuffle=True, random_state=42)",
+    "conformal_calibration_split": "seed 42"
+  },
+  "input_counts": {
+    "fc": {
+      "raw": 24,
+      "numeric": 21,
+      "categorical": 3,
+      "encoded": 28
+    },
+    "ff": {
+      "raw": 24,
+      "numeric": 21,
+      "categorical": 3,
+      "encoded": 28
+    }
+  },
+  "cement_strength_grade_is_an_input": true,
+  "scripts_building_models_with_make_model_factory": {
+    "run.py": true,
+    "scripts/shap_analysis.py": true
+  },
+  "git": {
+    "commit": "5418077a11af89737b6f13ea1e40194f1334e52d",
+    "branch": "ml01-revision",
+    "dirty": false,
+    "uncommitted": []
+  },
+  "python": "3.12.13"
+}

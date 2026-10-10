@@ -1,0 +1,42 @@
+{
+  "created": "2026-10-10T17:14:17",
+  "purpose": "Reviewer comment 4: conformal sensitivity to tuned CatBoost",
+  "official_run": "runs\\2026-07-31_142807_fc-ff",
+  "seed": 42,
+  "alpha": 0.1,
+  "calib_size": 0.25,
+  "fa_edges": [
+    15.0,
+    30.0
+  ],
+  "mondrian": true,
+  "only_change": "CatBoost hyperparameters",
+  "tuned_catboost": {
+    "fc": {
+      "params": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 1,
+        "iterations": 500
+      },
+      "chosen_in_folds": "2/5"
+    },
+    "ff": {
+      "params": {
+        "depth": 4,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 1,
+        "iterations": 500
+      },
+      "chosen_in_folds": "2/5"
+    }
+  },
+  "tuned_values_applied_to": "every tier, including the COMMON12 model used for Tier B Marani and Tier B-FS Malik",
+  "git": {
+    "commit": "5418077a11af89737b6f13ea1e40194f1334e52d",
+    "branch": "ml01-revision",
+    "dirty": false,
+    "uncommitted": []
+  },
+  "python": "3.12.13"
+}

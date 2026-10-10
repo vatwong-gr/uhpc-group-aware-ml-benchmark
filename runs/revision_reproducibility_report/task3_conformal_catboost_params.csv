@@ -1,0 +1,6 @@
+parameter,used_by_conformal_and_external_tiers
+iterations,500
+depth,not set (CatBoost library default)
+learning_rate,not set (CatBoost library default)
+l2_leaf_reg,not set (CatBoost library default)
+random_state,42

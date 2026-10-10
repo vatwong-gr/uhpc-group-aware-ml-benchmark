@@ -1,0 +1,14 @@
+target,var_1,var_2,spearman_rho
+fc,ps_fiber_dia_um,ps_fiber_len_mm,1.0
+fc,ps_fiber_pct,ps_fiber_len_mm,0.958
+fc,ps_fiber_pct,ps_fiber_dia_um,0.958
+fc,steel_fiber_dia_mm,steel_fiber_len_mm,0.945
+fc,steel_fiber_pct,steel_fiber_len_mm,0.815
+fc,superplasticizer_kg_m3,cement_class_code,-0.747
+fc,steel_fiber_pct,steel_fiber_dia_mm,0.734
+fc,coarse_agg_kg_m3,max_agg_size_mm,0.72
+fc,nano_silica_kg_m3,superplasticizer_kg_m3,0.679
+fc,max_agg_size_mm,water_kg_m3,-0.679
+fc,nano_silica_kg_m3,cement_class_code,-0.663
+fc,sand_kg_m3,coarse_agg_kg_m3,-0.61
+fc,coarse_agg_kg_m3,spec_width_mm,0.602

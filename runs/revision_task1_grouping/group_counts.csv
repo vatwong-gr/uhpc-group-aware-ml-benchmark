@@ -1,0 +1,7 @@
+target,key,n_groups,largest_group,n_rows
+fc,exact,199,12,618
+fc,K1,125,27,618
+fc,K2,181,12,618
+ff,exact,137,12,316
+ff,K1,84,27,316
+ff,K2,131,12,316

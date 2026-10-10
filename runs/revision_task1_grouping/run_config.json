@@ -1,0 +1,61 @@
+{
+  "created": "2026-10-10T17:21:03",
+  "purpose": "Reviewer comment 3: grouping sensitivity",
+  "seed": 42,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "tuned": true,
+  "features": "FULL",
+  "algorithms": [
+    "CatBoost",
+    "XGBoost",
+    "ExtraTrees"
+  ],
+  "keys": [
+    "exact",
+    "K1",
+    "K2"
+  ],
+  "K1_columns": [
+    "cement_kg_m3",
+    "silica_fume_kg_m3",
+    "fly_ash_kg_m3",
+    "slag_kg_m3",
+    "nano_silica_kg_m3",
+    "limestone_kg_m3",
+    "quartz_powder_kg_m3",
+    "water_kg_m3"
+  ],
+  "K2_rounding": {
+    "cement_kg_m3": 10.0,
+    "fly_ash_kg_m3": 10.0,
+    "slag_kg_m3": 10.0,
+    "silica_fume_kg_m3": 10.0,
+    "nano_silica_kg_m3": 10.0,
+    "limestone_kg_m3": 10.0,
+    "sand_kg_m3": 10.0,
+    "coarse_agg_kg_m3": 10.0,
+    "quartz_powder_kg_m3": 10.0,
+    "water_kg_m3": 10.0,
+    "superplasticizer_kg_m3": 10.0,
+    "ps_fiber_pct": 0.5,
+    "steel_fiber_pct": 0.5,
+    "ps_fiber_len_mm": 1.0,
+    "steel_fiber_len_mm": 1.0,
+    "steel_fiber_dia_mm": 0.05,
+    "ps_fiber_dia_um": 1.0,
+    "max_agg_size_mm": 1.0,
+    "cement_strength_mpa": null,
+    "cement_type_code": null,
+    "cement_class_code": null
+  },
+  "K2_rounding_method": "round half up",
+  "inner_folds_use_same_key": true,
+  "git": {
+    "commit": "5418077a11af89737b6f13ea1e40194f1334e52d",
+    "branch": "ml01-revision",
+    "dirty": false,
+    "uncommitted": []
+  },
+  "python": "3.12.13"
+}

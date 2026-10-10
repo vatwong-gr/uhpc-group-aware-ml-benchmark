@@ -1,0 +1,10 @@
+algorithm,search_space,grid_size,inner_fits_per_outer_fold,total_fits_per_target,model_random_state,note
+Ridge,"{""alpha"": [0.1, 1.0, 10.0, 100.0]}",4,12,65,,exhaustive grid search
+ElasticNet,"{""alpha"": [0.01, 0.1, 1.0, 10.0], ""l1_ratio"": [0.2, 0.5, 0.8]}",12,36,185,,exhaustive grid search
+SVR,"{""C"": [1, 10, 100], ""epsilon"": [0.5, 1.0, 2.0], ""gamma"": [""scale"", 0.01]}",18,54,275,n/a (deterministic),exhaustive grid search
+RandomForest,"{""max_depth"": [null, 10, 20], ""min_samples_leaf"": [1, 2, 5]}",9,27,140,42,exhaustive grid search
+ExtraTrees,"{""max_depth"": [null, 10, 20], ""min_samples_leaf"": [1, 2, 5]}",9,27,140,42,exhaustive grid search
+MLP,"{""hidden_layer_sizes"": [[64], [64, 32], [128, 64]], ""alpha"": [0.0001, 0.001, 0.01]}",9,27,140,42,exhaustive grid search
+XGBoost,"{""max_depth"": [3, 5, 7], ""learning_rate"": [0.03, 0.1], ""subsample"": [0.8, 1.0], ""reg_lambda"": [1.0, 5.0]}",24,72,365,42,exhaustive grid search
+LightGBM,"{""max_depth"": [3, 5, -1], ""learning_rate"": [0.03, 0.1], ""num_leaves"": [15, 31], ""reg_lambda"": [0.0, 5.0]}",24,72,365,42,exhaustive grid search
+CatBoost,"{""depth"": [4, 6, 8], ""learning_rate"": [0.03, 0.1], ""l2_leaf_reg"": [1, 5]}",12,36,185,42,exhaustive grid search

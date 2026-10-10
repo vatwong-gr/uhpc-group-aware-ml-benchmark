@@ -1,0 +1,101 @@
+target,algorithm,outer_fold,best_params
+fc,CatBoost,0,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+fc,CatBoost,1,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+fc,CatBoost,2,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+fc,CatBoost,3,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}"
+fc,CatBoost,4,"{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+fc,ElasticNet,0,"{'model__alpha': 0.01, 'model__l1_ratio': 0.5}"
+fc,ElasticNet,1,"{'model__alpha': 0.01, 'model__l1_ratio': 0.8}"
+fc,ElasticNet,2,"{'model__alpha': 0.01, 'model__l1_ratio': 0.8}"
+fc,ElasticNet,3,"{'model__alpha': 0.01, 'model__l1_ratio': 0.2}"
+fc,ElasticNet,4,"{'model__alpha': 0.1, 'model__l1_ratio': 0.8}"
+fc,ExtraTrees,0,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,ExtraTrees,1,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,ExtraTrees,2,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,ExtraTrees,3,"{'model__max_depth': None, 'model__min_samples_leaf': 1}"
+fc,ExtraTrees,4,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,LightGBM,0,"{'model__learning_rate': 0.1, 'model__max_depth': -1, 'model__num_leaves': 15, 'model__reg_lambda': 5.0}"
+fc,LightGBM,1,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 5.0}"
+fc,LightGBM,2,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 5.0}"
+fc,LightGBM,3,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 5.0}"
+fc,LightGBM,4,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}"
+fc,MLP,0,"{'model__alpha': 0.0001, 'model__hidden_layer_sizes': (64, 32)}"
+fc,MLP,1,"{'model__alpha': 0.001, 'model__hidden_layer_sizes': (64,)}"
+fc,MLP,2,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64,)}"
+fc,MLP,3,"{'model__alpha': 0.001, 'model__hidden_layer_sizes': (64, 32)}"
+fc,MLP,4,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64,)}"
+fc,RandomForest,0,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,RandomForest,1,"{'model__max_depth': None, 'model__min_samples_leaf': 1}"
+fc,RandomForest,2,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,RandomForest,3,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,RandomForest,4,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+fc,Ridge,0,{'model__alpha': 1.0}
+fc,Ridge,1,{'model__alpha': 1.0}
+fc,Ridge,2,{'model__alpha': 1.0}
+fc,Ridge,3,{'model__alpha': 10.0}
+fc,Ridge,4,{'model__alpha': 10.0}
+fc,SVR,0,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+fc,SVR,1,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+fc,SVR,2,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+fc,SVR,3,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+fc,SVR,4,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+fc,Stack,0,meta=ElasticNet(default); bases fixed
+fc,Stack,1,meta=ElasticNet(default); bases fixed
+fc,Stack,2,meta=ElasticNet(default); bases fixed
+fc,Stack,3,meta=ElasticNet(default); bases fixed
+fc,Stack,4,meta=ElasticNet(default); bases fixed
+fc,XGBoost,0,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 5.0, 'model__subsample': 0.8}"
+fc,XGBoost,1,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 1.0}"
+fc,XGBoost,2,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}"
+fc,XGBoost,3,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__reg_lambda': 1.0, 'model__subsample': 1.0}"
+fc,XGBoost,4,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 5.0, 'model__subsample': 1.0}"
+ff,CatBoost,0,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+ff,CatBoost,1,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+ff,CatBoost,2,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}"
+ff,CatBoost,3,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}"
+ff,CatBoost,4,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}"
+ff,ElasticNet,0,"{'model__alpha': 0.01, 'model__l1_ratio': 0.2}"
+ff,ElasticNet,1,"{'model__alpha': 0.01, 'model__l1_ratio': 0.2}"
+ff,ElasticNet,2,"{'model__alpha': 0.01, 'model__l1_ratio': 0.8}"
+ff,ElasticNet,3,"{'model__alpha': 0.01, 'model__l1_ratio': 0.8}"
+ff,ElasticNet,4,"{'model__alpha': 0.01, 'model__l1_ratio': 0.2}"
+ff,ExtraTrees,0,"{'model__max_depth': None, 'model__min_samples_leaf': 1}"
+ff,ExtraTrees,1,"{'model__max_depth': 10, 'model__min_samples_leaf': 1}"
+ff,ExtraTrees,2,"{'model__max_depth': 10, 'model__min_samples_leaf': 2}"
+ff,ExtraTrees,3,"{'model__max_depth': 10, 'model__min_samples_leaf': 2}"
+ff,ExtraTrees,4,"{'model__max_depth': None, 'model__min_samples_leaf': 2}"
+ff,LightGBM,0,"{'model__learning_rate': 0.1, 'model__max_depth': -1, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}"
+ff,LightGBM,1,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}"
+ff,LightGBM,2,"{'model__learning_rate': 0.03, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}"
+ff,LightGBM,3,"{'model__learning_rate': 0.03, 'model__max_depth': -1, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}"
+ff,LightGBM,4,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__num_leaves': 15, 'model__reg_lambda': 0.0}"
+ff,MLP,0,"{'model__alpha': 0.0001, 'model__hidden_layer_sizes': (64, 32)}"
+ff,MLP,1,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64, 32)}"
+ff,MLP,2,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64,)}"
+ff,MLP,3,"{'model__alpha': 0.001, 'model__hidden_layer_sizes': (64,)}"
+ff,MLP,4,"{'model__alpha': 0.01, 'model__hidden_layer_sizes': (64,)}"
+ff,RandomForest,0,"{'model__max_depth': None, 'model__min_samples_leaf': 1}"
+ff,RandomForest,1,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+ff,RandomForest,2,"{'model__max_depth': 10, 'model__min_samples_leaf': 1}"
+ff,RandomForest,3,"{'model__max_depth': 10, 'model__min_samples_leaf': 1}"
+ff,RandomForest,4,"{'model__max_depth': 20, 'model__min_samples_leaf': 1}"
+ff,Ridge,0,{'model__alpha': 1.0}
+ff,Ridge,1,{'model__alpha': 1.0}
+ff,Ridge,2,{'model__alpha': 1.0}
+ff,Ridge,3,{'model__alpha': 0.1}
+ff,Ridge,4,{'model__alpha': 1.0}
+ff,SVR,0,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+ff,SVR,1,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+ff,SVR,2,"{'model__C': 100, 'model__epsilon': 1.0, 'model__gamma': 'scale'}"
+ff,SVR,3,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+ff,SVR,4,"{'model__C': 100, 'model__epsilon': 2.0, 'model__gamma': 'scale'}"
+ff,Stack,0,meta=ElasticNet(default); bases fixed
+ff,Stack,1,meta=ElasticNet(default); bases fixed
+ff,Stack,2,meta=ElasticNet(default); bases fixed
+ff,Stack,3,meta=ElasticNet(default); bases fixed
+ff,Stack,4,meta=ElasticNet(default); bases fixed
+ff,XGBoost,0,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}"
+ff,XGBoost,1,"{'model__learning_rate': 0.03, 'model__max_depth': 7, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}"
+ff,XGBoost,2,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}"
+ff,XGBoost,3,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}"
+ff,XGBoost,4,"{'model__learning_rate': 0.03, 'model__max_depth': 7, 'model__reg_lambda': 1.0, 'model__subsample': 1.0}"
