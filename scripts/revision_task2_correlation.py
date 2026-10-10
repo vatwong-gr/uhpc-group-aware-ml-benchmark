@@ -7,8 +7,11 @@ and the list of pairs with |rho| > 0.6. Uses the flag-cleaned training rows
     python -m scripts.revision_task2_correlation runs/<new_folder>
 """
 
+import json
+import platform
 import sys
 import warnings
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -17,10 +20,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-try:
-    from scripts import data_prep as dp
-except ImportError:
-    import data_prep as dp
+from scripts import data_prep as dp
+from scripts.revision_provenance import require_clean
 
 THRESHOLD = 0.6
 
@@ -67,11 +68,26 @@ def correlation_for(target, out_dir):
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else "runs/revision_task2_correlation")
-    out.mkdir(parents=True, exist_ok=True)
+    allow_dirty = "--allow-dirty" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--allow-dirty"]
+    out = Path(args[0] if args else "runs/revision_task2_correlation")
+    git = require_clean(allow_dirty)
+    out.mkdir(parents=True, exist_ok=False)
+    summary = {}
     for target in ("fc", "ff"):
         n, constant, pairs = correlation_for(target, out)
+        summary[target] = {"rows": n, "constant_columns_excluded": constant,
+                           "pairs_above_threshold": len(pairs)}
         print(f"\n{target}: {n} rows; constant columns excluded: {constant or 'none'}")
         print(f"pairs with |rho| > {THRESHOLD}: {len(pairs)}")
         if len(pairs):
             print(pairs.drop(columns="target").to_string(index=False))
+    run_config = {
+        "created": datetime.now().isoformat(timespec="seconds"),
+        "purpose": "Reviewer comment 10: Spearman correlation of FULL inputs",
+        "method": "Spearman, flag-cleaned training rows, 24 FULL inputs",
+        "threshold_abs_rho": THRESHOLD, "summary": summary,
+        "git": git, "python": platform.python_version(),
+    }
+    (out / "run_config.json").write_text(json.dumps(run_config, indent=2))
+    print(f"\nWrote outputs to {out}/")

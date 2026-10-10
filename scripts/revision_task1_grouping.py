@@ -18,7 +18,6 @@ official run. Writes to a new folder; the official run is never touched.
 import argparse
 import json
 import platform
-import subprocess
 import warnings
 from datetime import datetime
 from pathlib import Path
@@ -27,6 +26,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from scripts.revision_provenance import require_clean, check_environment
 from scripts.data_prep import load_training, get_groups, build_X_y, COMP_COLS
 from scripts.evaluate import run_benchmark, summarise
 from scripts.models import get_algorithms
@@ -112,46 +112,14 @@ def group_ids(df, target, key):
     return frame.groupby(cols, sort=False).ngroup().to_numpy()
 
 
-def check_environment(official_dir, out_dir):
-    """Record package versions and stop if scikit-learn differs from the
-    official run: GroupKFold assigns groups to folds differently across
-    versions, which would change the folds and make the comparison invalid."""
-    import sklearn
-    lines = [f"python: {platform.python_version()}", f"platform: {platform.platform()}"]
-    for mod in ("sklearn", "numpy", "pandas", "catboost", "xgboost", "mapie"):
-        try:
-            lines.append(f"{mod}: {__import__(mod).__version__}")
-        except Exception:
-            lines.append(f"{mod}: not installed")
-    (Path(out_dir) / "environment.txt").write_text("\n".join(lines) + "\n")
-
-    env = Path(official_dir) / "environment.txt"
-    if env.exists():
-        official = next((l.split("==")[1].strip() for l in env.read_text().splitlines()
-                         if l.lower().startswith("scikit-learn==")), None)
-        if official and official != sklearn.__version__:
-            raise RuntimeError(f"scikit-learn {sklearn.__version__} is installed but the "
-                               f"official run used {official}; fold assignments would "
-                               f"differ. Activate the rpc_ml_2026 environment.")
-
-
-def git_state():
-    try:
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
-                                text=True).stdout.strip()
-        dirty = bool(subprocess.run(["git", "status", "--porcelain"],
-                                    capture_output=True, text=True).stdout.strip())
-        return {"commit": commit, "dirty": dirty}
-    except Exception as e:
-        return {"error": str(e)}
-
-
 def main():
     warnings.filterwarnings("ignore")
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--keys", default="exact,K1,K2")
     ap.add_argument("--official", default="runs/2026-07-31_142807_fc-ff")
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="run even with uncommitted code (recorded as dirty)")
     ap.add_argument("--algorithms", default=",".join(ALGORITHMS))
     args = ap.parse_args()
 
@@ -160,6 +128,7 @@ def main():
     keys = [k.strip() for k in args.keys.split(",")]
     wanted = [a.strip() for a in args.algorithms.split(",")]
     out = Path(args.out)
+    git = require_clean(args.allow_dirty)
     out.mkdir(parents=True, exist_ok=False)   # never write into an existing folder
     check_environment(args.official, out)
 
@@ -249,7 +218,7 @@ def main():
         "K2_rounding": {k: v for k, v in K2_RULES.items()},
         "K2_rounding_method": "round half up",
         "inner_folds_use_same_key": True,
-        "git": git_state(),
+        "git": git,
         "python": platform.python_version(),
     }
     (out / "run_config.json").write_text(json.dumps(run_config, indent=2))
