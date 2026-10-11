@@ -4,8 +4,8 @@ predict_tiers.py  (M3/M4 -- external-tier predictions + intervals)
 The model used here is CatBoost with library defaults (500 iterations), selected
 as the single algorithm with the lowest group-wise CV RMSE, excluding Stack.
 For a target, this:
-  1. refits it on the FULL training data ( tune -> refit
-     -> conformal -> export),
+  1. fits it on the 75% proper-training groups and calibrates the intervals
+     on the held-out 25% (split group-wise; see conformal.py),
   2. produces point predictions + split-conformal intervals for each
      external tier, and
   3. returns tidy rows for the M4 predictions_intervals.csv contract:
