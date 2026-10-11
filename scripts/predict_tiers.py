@@ -1,8 +1,10 @@
 """
 predict_tiers.py  (M3/M4 -- external-tier predictions + intervals)
 ------------------------------------------------------------------
-Given the chosen (tuned) estimator for a target, this:
-  1. refits it on the FULL training data (professor's chain: tune -> refit
+The model used here is CatBoost with library defaults (500 iterations), selected
+as the single algorithm with the lowest group-wise CV RMSE, excluding Stack.
+For a target, this:
+  1. refits it on the FULL training data ( tune -> refit
      -> conformal -> export),
   2. produces point predictions + split-conformal intervals for each
      external tier, and
