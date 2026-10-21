@@ -1,0 +1,75 @@
+{
+  "created": "2026-10-21T23:31:46",
+  "purpose": "R2 protocol (f) step 1: the 15 input matrices, no model fitted",
+  "protocol_sha256": "28a0c5e30a7556ef9df11a44c9a17a38262d9fabdcb4ea30760a4585014022df",
+  "patch_sha256": "376d64f991aeb4681b964f5744ea6bddeb88deb076a55ec86550de2c8d335314",
+  "corrections": "C0, C1, C4, C5 at load time (data_prep.R2_CORRECTIONS = True)",
+  "rows_removed": {
+    "V1_fc": [
+      "V1_CS_0173",
+      "V1_CS_0174",
+      "V1_CS_0175",
+      "V1_CS_0176",
+      "V1_CS_0177"
+    ],
+    "V1_ff": [],
+    "TierB_Marani": [],
+    "TierBFS_Malik_C4": [
+      "0.1SF + W0.23 + PE__0227",
+      "0.2SF + W0.23 + PE__0228",
+      "0.3SF + W0.23 + PE__0229",
+      "0.4SF + W0.23 + PE__0230",
+      "0.4SF + PE__0231",
+      "0.4SF + W0.19 + PE__0232",
+      "0.4SF + W0.17 + PE__0233",
+      "0.4SF + W0.15 + PE__0234"
+    ],
+    "TierBFS_Malik": [
+      "A20S25P1.2__0107",
+      "B20S25P1.2__0110",
+      "C20S25P1.2__0113"
+    ],
+    "TierC_MSU_fc": [],
+    "TierC_MSU_ff": []
+  },
+  "rows_per_file": {
+    "V1_fc_FULL": 613,
+    "V1_fc_COMMON12": 613,
+    "V1_ff_FULL": 316,
+    "V1_ff_COMMON12": 316,
+    "TierB_Marani_fc_COMMON12": 651,
+    "TierBFS_Malik_ff_COMMON12_indomain": 224,
+    "TierBFS_Malik_ff_COMMON12_OOD": 66,
+    "TierC_MSU_fc_grade42.5_FULL": 11,
+    "TierC_MSU_fc_grade42.5_COMMON12": 11,
+    "TierC_MSU_fc_grade52.5_FULL": 11,
+    "TierC_MSU_fc_grade52.5_COMMON12": 11,
+    "TierC_MSU_ff_grade42.5_FULL": 11,
+    "TierC_MSU_ff_grade42.5_COMMON12": 11,
+    "TierC_MSU_ff_grade52.5_FULL": 11,
+    "TierC_MSU_ff_grade52.5_COMMON12": 11
+  },
+  "nan_cells_per_file": {
+    "V1_fc_FULL": 0,
+    "V1_fc_COMMON12": 0,
+    "V1_ff_FULL": 0,
+    "V1_ff_COMMON12": 0,
+    "TierB_Marani_fc_COMMON12": 0,
+    "TierBFS_Malik_ff_COMMON12_indomain": 0,
+    "TierBFS_Malik_ff_COMMON12_OOD": 0,
+    "TierC_MSU_fc_grade42.5_FULL": 0,
+    "TierC_MSU_fc_grade42.5_COMMON12": 0,
+    "TierC_MSU_fc_grade52.5_FULL": 0,
+    "TierC_MSU_fc_grade52.5_COMMON12": 0,
+    "TierC_MSU_ff_grade42.5_FULL": 0,
+    "TierC_MSU_ff_grade42.5_COMMON12": 0,
+    "TierC_MSU_ff_grade52.5_FULL": 0,
+    "TierC_MSU_ff_grade52.5_COMMON12": 0
+  },
+  "git": {
+    "commit": "84ba16db0f4ddc697b1457912d89ffacc1844e65",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
