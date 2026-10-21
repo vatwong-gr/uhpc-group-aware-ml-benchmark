@@ -34,6 +34,40 @@ MARANI_FILE = "Marani810_testready_v1schema.xlsx"
 MSU_FILE = "MSU_RPC_2026_v1schema.xlsx"
 TIERBFS_FILE = "TierBFS_external_test_cmd60.xlsx"
 
+# ---- R2 data corrections (KUCSC pre-run, CMD-300) ---------------------------
+# Register: 06_Collaboration/DATA_CORRECTIONS_R2.md (KUCSC repo). Applied at load
+# time only; the data files are never modified. R2_CORRECTIONS = False gives the
+# data as published (R1 behaviour) for the sensitivity runs.
+R2_CORRECTIONS = True
+STEEL_KG_PER_VOLPCT = 78.5                 # C0: 7850 kg/m3 / 100 -> kg/m3 per 1 vol% steel
+C1_FROM, C1_TO = 8.0, 8 * 2400 / 7800      # C1: mass % of concrete (2400) -> vol % of steel (7800)
+C1_EXPECTED = {"fc": 41, "ff": 29}         # C1: rows with steel_fiber_pct == 8.0 (data_flag ok)
+C2_ROWS = ["V1_CS_0173", "V1_CS_0174", "V1_CS_0175", "V1_CS_0176", "V1_CS_0177"]  # C2 = C5 cut of V1 fc
+C4_PAPER, C4_EXPECTED = "Ref-98", 8        # C4 (CMD-298): every Ref-98 row of Tier B-FS
+C5_THRESHOLD = 3000.0                      # C5 (CMD-298): mass without fibre > 3000 kg/m3 -> excluded
+C5_EXPECTED = {"V1_fc": 5, "V1_ff": 0, "TierB_Marani": 0, "TierBFS_Malik": 3,
+               "TierC_MSU_fc": 0, "TierC_MSU_ff": 0}
+# C5 mass columns: every kg/m3 input of the file, fibre excluded (V1/Marani/MSU
+# sand + coarse; Malik 'sand' is already the merged aggregate).
+C5_MASS_COLS = ["cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3",
+                "nano_silica_kg_m3", "limestone_kg_m3", "sand_kg_m3", "coarse_agg_kg_m3",
+                "quartz_powder_kg_m3", "water_kg_m3", "superplasticizer_kg_m3"]
+R2_DROPPED = {}                            # row_ids removed by C4 / C5 in the last load, per set
+
+
+def _c5_mass_rule(df, name):
+    """C5 (DATA_CORRECTIONS_R2, [PI-NUMBER-CMD298-4]): drop rows whose mass
+    without fibre exceeds C5_THRESHOLD kg/m3. C2 is one case of this rule."""
+    cols = [c for c in C5_MASS_COLS if c in df.columns]
+    mass = df[cols].apply(pd.to_numeric, errors="coerce").fillna(0).sum(axis=1)
+    keep = mass <= C5_THRESHOLD
+    R2_DROPPED[name] = df.loc[~keep, "row_id"].astype(str).tolist()
+    if C5_THRESHOLD == 3000.0:
+        assert len(R2_DROPPED[name]) == C5_EXPECTED[name], (name, R2_DROPPED[name])
+    print(f"[data_prep] R2 C5 {name}: {int((~keep).sum())} row(s) with mass w/o fibre "
+          f"> {C5_THRESHOLD:g} kg/m3 excluded")
+    return df[keep].copy()
+
 # Malik (Tier B-FS) column name -> V1 schema name. Malik is a reduced-schema
 # external ff test (same COMMON12-style mix vars as Marani).
 MALIK_TO_V1 = {
@@ -115,6 +149,19 @@ def load_training(target: str, verify: bool = True) -> pd.DataFrame:
         print(f"[data_prep]   flag breakdown: "
               f"{ {k: int(v) for k, v in flags.items() if k != 'ok'} }")
 
+    if R2_CORRECTIONS:
+        # C1 (DATA_CORRECTIONS_R2, [PI-NUMBER-CMD297-1]): fibre 8.0 recorded as
+        # mass % of concrete -> 8 x 2400 / 7800 vol % of steel (fc 41, ff 29 rows)
+        hit = df["steel_fiber_pct"] == C1_FROM
+        assert int(hit.sum()) == C1_EXPECTED[target], (target, int(hit.sum()))
+        df.loc[hit, "steel_fiber_pct"] = C1_TO
+        print(f"[data_prep] R2 C1 {target}: {int(hit.sum())} row(s) steel_fiber_pct "
+              f"{C1_FROM:g} -> {C1_TO:.6f}")
+        # C5 (includes C2, [PI-NUMBER-CMD297-2] / [PI-NUMBER-CMD298-4])
+        df = _c5_mass_rule(df, f"V1_{target}")
+        if target == "fc" and C5_THRESHOLD == 3000.0:
+            assert R2_DROPPED["V1_fc"] == C2_ROWS, R2_DROPPED["V1_fc"]
+
     df = _add_merged_aggregate(df)
     for col in CATEGORICAL_FEATURES:  # RULE_3
         df[col] = df[col].astype("category")
@@ -137,7 +184,9 @@ COMP_COLS = [
 ]
 
 # Acceptance numbers from GROUPING_SPEC section e (post flag-drop):
-EXPECTED_GROUPS = {"fc": 199, "ff": 137}
+# R2 (DATA_CORRECTIONS_R2): fc 199 -> 198 after C2/C5 (5 rows = 1 mixture); ff unchanged
+EXPECTED_GROUPS = {"fc": 198, "ff": 137}
+EXPECTED_GROUPS_PUBLISHED = {"fc": 199, "ff": 137}   # data as published (R2_CORRECTIONS = False)
 EXPECTED_MAX_FAMILY = 12
 
 
@@ -157,10 +206,11 @@ def get_groups(df: pd.DataFrame, target: str) -> pd.Series:
 
     n_groups = group_id.nunique()
     max_family = group_id.value_counts().max()
-    if target in EXPECTED_GROUPS and n_groups != EXPECTED_GROUPS[target]:
+    expected = EXPECTED_GROUPS if R2_CORRECTIONS else EXPECTED_GROUPS_PUBLISHED
+    if target in expected and n_groups != expected[target]:
         raise AssertionError(
             f"{target}: {n_groups} groups found, spec expects "
-            f"{EXPECTED_GROUPS[target]} -- investigate before proceeding."
+            f"{expected[target]} -- investigate before proceeding."
         )
     if max_family != EXPECTED_MAX_FAMILY:
         raise AssertionError(
@@ -189,6 +239,8 @@ def load_marani(verify: bool = True) -> pd.DataFrame:
         verify_required([MARANI_FILE], data_dir=DATA_DIR)
     df = pd.read_excel(DATA_DIR / MARANI_FILE, sheet_name="Marani651_testready")
     assert len(df) == 651, f"Expected 651 Marani rows, found {len(df)}"
+    if R2_CORRECTIONS:
+        df = _c5_mass_rule(df, "TierB_Marani")   # C5: 0 rows at 3000 (DATA_CORRECTIONS_R2)
     df = _add_merged_aggregate(df)
     return df
 
@@ -206,6 +258,11 @@ def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
     sheet = TARGETS[target]["sheet"]
     df = pd.read_excel(DATA_DIR / MSU_FILE, sheet_name=sheet)
     assert len(df) == 11, f"Expected 11 MSU rows, found {len(df)}"
+    if R2_CORRECTIONS:
+        df = df.copy()
+        df["row_id"] = df["mix_id"]                  # for the C5 drop record only
+        df = _c5_mass_rule(df, f"TierC_MSU_{target}")  # C5: 0 rows at 3000
+        df = df.drop(columns="row_id")
     df = _add_merged_aggregate(df)
     for col in CATEGORICAL_FEATURES:
         df[col] = df[col].astype("category")
@@ -243,6 +300,12 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
               f"duplicate row(s) -> {len(df)} rows")
 
     out = df.rename(columns=MALIK_TO_V1).copy()
+    if R2_CORRECTIONS:
+        # C0 (DATA_CORRECTIONS_R2, [PI-NUMBER-CMD296-1]): Malik fiber_kg is kg/m3,
+        # not vol % -> steel_fiber_pct = fiber_kg / 78.5; blank fibre -> 0.
+        # (C3, [PI-NUMBER-CMD297-4]: superplasticizer kept as in the file.)
+        out["steel_fiber_pct"] = (pd.to_numeric(df["fiber_kg"], errors="coerce")
+                                  .fillna(0) / STEEL_KG_PER_VOLPCT)
     out["coarse_agg_kg_m3"] = 0.0
     out["sand_merged_kg_m3"] = out["sand_kg_m3"].fillna(0)
     # DOCUMENTED ASSUMPTION (Malik READ_ME): the Malik flexural block has NO
@@ -259,4 +322,16 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
     for c in ("final_role", "in_domain_ff", "curing_flag", "ff_source"):
         out[c] = df[c]
     assert out["row_id"].is_unique, "TierB-FS row_id not unique after fix"
+    if R2_CORRECTIONS:
+        # C4 (CMD-298, [PI-NUMBER-CMD298-2]): exclude every Ref-98 row (8 in-domain
+        # rows; their twins in the Malik original record PE fibre). row_id is
+        # built BEFORE the cut so the ids stay those of the full 301-row file.
+        c4 = df["paper_ffill"].astype(str).str.startswith(C4_PAPER).to_numpy()
+        assert int(c4.sum()) == C4_EXPECTED, int(c4.sum())
+        R2_DROPPED["TierBFS_Malik_C4"] = out.loc[c4, "row_id"].tolist()
+        out = out[~c4].copy()
+        print(f"[data_prep] R2 C4 TierB-FS: {int(c4.sum())} Ref-98 row(s) excluded")
+        # C5 (CMD-298, [PI-NUMBER-CMD298-4]): 3 in-domain rows at 3000 kg/m3
+        # (coarse_agg_kg_m3 is the 0.0 set above, so the mass = Malik's 10 kg/m3 inputs)
+        out = _c5_mass_rule(out, "TierBFS_Malik").reset_index(drop=True)
     return out
