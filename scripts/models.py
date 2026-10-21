@@ -31,6 +31,10 @@ from sklearn.neural_network import MLPRegressor
 
 RANDOM_STATE = 42
 
+# R2 protocol (b): XGBoost with subsample < 1 grows different trees for
+# different thread counts, so its threads are pinned for reproducibility.
+XGB_N_JOBS = 4
+
 
 def make_preprocessor(numeric_cols, categorical_cols, scale_numeric):
     """
@@ -112,7 +116,7 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE):
         from xgboost import XGBRegressor
         algos["XGBoost"] = (
             Pipeline([("prep", raw()), ("model", XGBRegressor(
-                n_estimators=500, random_state=random_state, n_jobs=-1,
+                n_estimators=500, random_state=random_state, n_jobs=XGB_N_JOBS,
                 verbosity=0))]),
             {"model__max_depth": [3, 5, 7],
              "model__learning_rate": [0.03, 0.1],
@@ -180,7 +184,7 @@ def make_stacking(numeric_cols, categorical_cols, cv_indices,
 
     bases = [
         ("xgb", XGBRegressor(n_estimators=300, max_depth=5, learning_rate=0.05,
-                             random_state=random_state, n_jobs=-1, verbosity=0)),
+                             random_state=random_state, n_jobs=XGB_N_JOBS, verbosity=0)),
         ("lgbm", LGBMRegressor(n_estimators=300, max_depth=5, learning_rate=0.05,
                                random_state=random_state, n_jobs=-1, verbosity=-1)),
         ("cat", CatBoostRegressor(iterations=300, depth=5, learning_rate=0.05,
