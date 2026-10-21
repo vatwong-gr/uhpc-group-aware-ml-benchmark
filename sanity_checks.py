@@ -12,12 +12,18 @@ Usage:
 
 File formats expected = the M4 output contract in IMPLEMENTATION_BRIEF_FOR_DHRUV.md.
 The dataset file is opened READ-ONLY and never modified.
+
+Two layers (R2): the raw-file check confirms the Excel file is untouched;
+the corrected-data check runs the pipeline's own loaders (data_prep), so the
+row and group counts include the load-time corrections C0, C1, C4 and C5.
 """
 
 import argparse
 import sys
 
 import pandas as pd
+
+from scripts import data_prep as dp
 
 # The 21 composition columns that define mixture identity (GROUPING_SPEC).
 COMP_COLS = [
@@ -29,7 +35,20 @@ COMP_COLS = [
     "steel_fiber_pct", "steel_fiber_dia_mm", "steel_fiber_len_mm",
 ]
 SHEETS = {"fc": "Compressive strength", "ff": "Flexural strength"}
-EXPECTED_OK = {"fc": 618, "ff": 316}
+EXPECTED_OK = {"fc": 618, "ff": 316}   # raw file, data_flag == ok
+
+# Corrected data as returned by data_prep (R2 load-time corrections).
+EXPECTED_CORRECTED = {
+    "V1 fc rows": 613,                # 618 - 5 removed by C5 (V1_CS_0173..0177)
+    "V1 ff rows": 316,                # C1 changes 29 values, removes no rows
+    "V1 fc groups": 198,              # 199 - 1 mixture removed by C5
+    "V1 ff groups": 137,              # unchanged
+    "Tier B Marani rows": 651,        # C5 removes no rows
+    "Tier B-FS in-domain rows": 224,  # 235 - 8 (C4, Ref-98) - 3 (C5)
+    "Tier B-FS OOD rows": 66,         # unchanged
+    "Tier C MSU fc rows": 11,         # unchanged
+    "Tier C MSU ff rows": 11,         # unchanged
+}
 VALID_TARGETS = set(SHEETS)
 COVERAGE_LO, COVERAGE_HI = 0.85, 0.95
 
@@ -59,8 +78,42 @@ def load_sheets(data_path: str) -> dict:
 def check_row_counts(sheets: dict) -> None:
     for tgt, df in sheets.items():
         n = len(df)
-        report(f"row count ({tgt})", n == EXPECTED_OK[tgt],
+        report(f"raw row count ({tgt})", n == EXPECTED_OK[tgt],
                f'ok rows = {n}, expected {EXPECTED_OK[tgt]}')
+
+
+def comp_key(df: pd.DataFrame) -> list:
+    return list(map(tuple, df[COMP_COLS].round(6).to_numpy()))
+
+
+def load_corrected() -> dict:
+    """V1 training sets and tiers through data_prep, as the pipeline loads them."""
+    v1 = {}
+    for tgt in SHEETS:
+        df = dp.load_training(tgt)
+        df["_comp_key"] = comp_key(df)   # built from corrected values (C1)
+        v1[tgt] = df
+    malik = dp.load_tier_bfs()
+    return {"v1": v1, "marani": dp.load_marani(), "malik": malik,
+            "msu_fc": dp.load_msu("fc"), "msu_ff": dp.load_msu("ff")}
+
+
+def check_corrected_counts(data: dict) -> None:
+    v1, malik = data["v1"], data["malik"]
+    got = {
+        "V1 fc rows": len(v1["fc"]),
+        "V1 ff rows": len(v1["ff"]),
+        # counted from the composition key, independently of data_prep.get_groups
+        "V1 fc groups": pd.Series(v1["fc"]["_comp_key"]).nunique(),
+        "V1 ff groups": pd.Series(v1["ff"]["_comp_key"]).nunique(),
+        "Tier B Marani rows": len(data["marani"]),
+        "Tier B-FS in-domain rows": int((malik["final_role"] == "in_domain_headline").sum()),
+        "Tier B-FS OOD rows": int((malik["final_role"] == "OOD_diagnostic").sum()),
+        "Tier C MSU fc rows": len(data["msu_fc"]),
+        "Tier C MSU ff rows": len(data["msu_ff"]),
+    }
+    for name, expected in EXPECTED_CORRECTED.items():
+        report(f"corrected {name}", got[name] == expected, f"{got[name]}, expected {expected}")
 
 
 def check_folds(sheets: dict, folds_path: str | None) -> None:
@@ -82,7 +135,7 @@ def check_folds(sheets: dict, folds_path: str | None) -> None:
         merged = sub.merge(df[["row_id", "_comp_key"]], on="row_id", how="left")
         missing = merged["_comp_key"].isna().sum()
         report(f"fold rows exist in data ({tgt})", missing == 0,
-               f"{missing} row_ids not found among ok rows" if missing else f"{len(sub)} rows matched")
+               f"{missing} row_ids not found in corrected data" if missing else f"{len(sub)} rows matched")
         # 1) a declared group must sit in exactly one fold (=> never train AND val)
         g2f = merged.groupby("group_id")["outer_fold"].nunique()
         split_groups = g2f[g2f > 1]
@@ -172,9 +225,11 @@ def main() -> int:
     ap.add_argument("--metrics", default=None, help="results/cv_metrics.csv")
     args = ap.parse_args()
 
-    sheets = load_sheets(args.data)
+    sheets = load_sheets(args.data)          # raw file, read-only
     check_row_counts(sheets)
-    check_folds(sheets, args.folds)
+    corrected = load_corrected()             # as the pipeline sees it
+    check_corrected_counts(corrected)
+    check_folds(corrected["v1"], args.folds)
     check_intervals(args.intervals)
     check_metrics(args.metrics)
 
