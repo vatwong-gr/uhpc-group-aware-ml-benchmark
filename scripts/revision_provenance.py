@@ -38,18 +38,31 @@ def require_clean(allow_dirty=False):
     return state
 
 
-def check_environment(official_dir, out_dir):
-    """Record package versions and stop if scikit-learn differs from the
-    official run: GroupKFold assigns groups to folds differently across
-    versions, which would change the folds and make the comparison invalid."""
-    import sklearn
-    lines = [f"python: {platform.python_version()}", f"platform: {platform.platform()}"]
-    for mod in ("sklearn", "numpy", "pandas", "catboost", "xgboost", "mapie"):
+def record_environment(out_dir):
+    """Write environment.txt: Python, platform, CPU threads, key package
+    versions and the full pip freeze (R2 protocol e)."""
+    import os
+    import sys
+    lines = [f"python: {platform.python_version()}", f"platform: {platform.platform()}",
+             f"cpu_threads: {os.cpu_count()}"]
+    for mod in ("sklearn", "numpy", "pandas", "xgboost", "lightgbm", "catboost",
+                "mapie", "shap"):
         try:
             lines.append(f"{mod}: {__import__(mod).__version__}")
         except Exception:
             lines.append(f"{mod}: not installed")
+    freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"],
+                            capture_output=True, text=True).stdout
+    lines += ["", "--- pip freeze ---", freeze.strip()]
     (Path(out_dir) / "environment.txt").write_text("\n".join(lines) + "\n")
+
+
+def check_environment(official_dir, out_dir):
+    """Record the environment and stop if scikit-learn differs from the
+    official run: GroupKFold assigns groups to folds differently across
+    versions, which would change the folds and make the comparison invalid."""
+    import sklearn
+    record_environment(out_dir)
 
     env = Path(official_dir) / "environment.txt"
     if env.exists():
