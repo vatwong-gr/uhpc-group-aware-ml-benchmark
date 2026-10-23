@@ -23,6 +23,7 @@ Rules implemented here:
     or AI-computed grouping is permitted.
 """
 
+import hashlib
 from pathlib import Path
 import pandas as pd
 
@@ -53,6 +54,12 @@ C5_MASS_COLS = ["cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m
                 "nano_silica_kg_m3", "limestone_kg_m3", "sand_kg_m3", "coarse_agg_kg_m3",
                 "quartz_powder_kg_m3", "water_kg_m3", "superplasticizer_kg_m3"]
 R2_DROPPED = {}                            # row_ids removed by C4 / C5 in the last load, per set
+# C6 (Tier C targets only): mean of all specimens tested at 28 days, half-up to
+# 2 decimals, no specimen excluded (KUCSC, from Dr Krit's specimen-level data).
+C6_FILE = "tierC_targets_C6.csv"
+C6_SHA256 = "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+C6_RULE = ("Tier C target = mean of all specimens tested at 28 days, rounded half-up "
+           "to 2 decimals, no specimen excluded (column mean_mpa_C6)")
 
 
 def _c5_mass_rule(df, name):
@@ -245,6 +252,20 @@ def load_marani(verify: bool = True) -> pd.DataFrame:
     return df
 
 
+def _c6_tier_c_targets(df: pd.DataFrame, target: str) -> pd.DataFrame:
+    """C6: replace the Tier C target by the specimen mean in the C6 file."""
+    path = DATA_DIR / C6_FILE
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert sha == C6_SHA256, f"{C6_FILE}: SHA-256 {sha[:12]}... is not the registered file"
+    c6 = pd.read_csv(path)
+    means = c6[c6["property"] == target].set_index("row_id")["mean_mpa_C6"]
+    assert set(means.index) == set(df["mix_id"]), f"{C6_FILE} does not cover the 11 MSU mixes"
+    df = df.copy()
+    df[TARGETS[target]["target_col"]] = df["mix_id"].map(means).astype(float)
+    print(f"[data_prep] R2 C6 TierC_MSU_{target}: 11 targets set to the 28-day specimen means")
+    return df
+
+
 def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
     """
     Tier C experimental set (11 mixes) for either target.
@@ -263,6 +284,7 @@ def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
         df["row_id"] = df["mix_id"]                  # for the C5 drop record only
         df = _c5_mass_rule(df, f"TierC_MSU_{target}")  # C5: 0 rows at 3000
         df = df.drop(columns="row_id")
+        df = _c6_tier_c_targets(df, target)            # C6: targets only
     df = _add_merged_aggregate(df)
     for col in CATEGORICAL_FEATURES:
         df[col] = df[col].astype("category")
