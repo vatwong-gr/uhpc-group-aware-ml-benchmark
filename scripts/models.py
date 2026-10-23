@@ -22,6 +22,7 @@ they're absent (algorithms silently skipped with a printed notice).
 
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
+from sklearn.compose import TransformedTargetRegressor
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.linear_model import Ridge, ElasticNet
 from sklearn.svm import SVR
@@ -55,6 +56,11 @@ def make_preprocessor(numeric_cols, categorical_cols, scale_numeric):
     )
 
 
+def _standardised_target(regressor):
+    """Fit on the standardised target; predictions come back in MPa."""
+    return TransformedTargetRegressor(regressor=regressor, transformer=StandardScaler())
+
+
 def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE):
     """
     Returns {name: (pipeline, search_space)} for all available algorithms
@@ -81,11 +87,13 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE):
     )
 
     # Kernel method -- C spans tolerance to fitting hard; epsilon ~ MPa noise scale
+    # SVR and MLP (R2 protocol c1): the target is standardised inside the
+    # pipeline, so C and epsilon act in units of the target SD.
     algos["SVR"] = (
-        Pipeline([("prep", scaled()), ("model", SVR(kernel="rbf"))]),
-        {"model__C": [1, 10, 100],
-         "model__epsilon": [0.5, 1.0, 2.0],
-         "model__gamma": ["scale", 0.01]},
+        Pipeline([("prep", scaled()), ("model", _standardised_target(SVR(kernel="rbf")))]),
+        {"model__regressor__C": [0.1, 1, 10, 100, 1000],
+         "model__regressor__epsilon": [0.01, 0.05, 0.1, 0.2, 0.5],
+         "model__regressor__gamma": ["scale", 0.01, 0.1]},
     )
 
     # Tree ensembles -- depth/leaf limits guard against memorising small data
@@ -104,10 +112,11 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE):
 
     # Neural baseline -- small nets only; ~600 rows cannot feed a big MLP
     algos["MLP"] = (
-        Pipeline([("prep", scaled()), ("model", MLPRegressor(
-            max_iter=4000, early_stopping=True, random_state=random_state))]),
-        {"model__hidden_layer_sizes": [(64,), (64, 32), (128, 64)],
-         "model__alpha": [1e-4, 1e-3, 1e-2]},
+        Pipeline([("prep", scaled()), ("model", _standardised_target(MLPRegressor(
+            max_iter=4000, early_stopping=True, random_state=random_state)))]),
+        {"model__regressor__hidden_layer_sizes": [(64,), (128,), (64, 64), (128, 64)],
+         "model__regressor__alpha": [1e-4, 1e-3, 1e-2, 1e-1],
+         "model__regressor__learning_rate_init": [1e-3, 1e-2]},
     )
 
     # Gradient boosting trio -- shallow trees + low learning rate suit small
