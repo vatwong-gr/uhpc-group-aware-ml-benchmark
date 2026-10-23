@@ -182,9 +182,9 @@ def fig_optimism_gap(summary, target, out_dir):
     for i, a in enumerate(algos):
         ax.plot([g[a], r[a]], [i, i], color=C_NEUTRAL, lw=1.4, zorder=1)
     ax.scatter([g[a] for a in algos], y, color=C_GROUP, s=55, zorder=2,
-               label="GroupKFold (honest)")
+               label="GroupKFold")
     ax.scatter([r[a] for a in algos], y, color=C_RANDOM, s=55, zorder=2,
-               label="Random split (leaky)")
+               label="Random split")
     for i, a in enumerate(algos):
         gap = r[a] - g[a]
         # sign-correct label: "+0.048" / "-0.001" (never "+-0.001")
@@ -192,7 +192,7 @@ def fig_optimism_gap(summary, target, out_dir):
                 fontsize=8, color=C_RANDOM)
     ax.set_yticks(y); ax.set_yticklabels(algos)
     ax.set_xlabel("R²  (full features)")
-    ax.set_title(f"{TARGET_LABEL[target]} — optimism gap: random splitting inflates R²")
+    ax.set_title(f"{TARGET_LABEL[target]} — optimism gap: random-split minus GroupKFold R²")
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     _style(ax)
     return _save(fig, out_dir / f"optimism_gap_{target}.png")
@@ -273,7 +273,7 @@ def _parity_tier_map(target):
                 ("TierC_MSU_grade42.5", "Tier C (MSU, n=11)")]
     # ff has no Marani tier; Tier B-FS (Malik headline) takes the middle panel
     return [("CV_indomain", "CV (in-domain)"),
-            ("TierBFS_Malik", "Tier B-FS (Malik headline)"),
+            ("TierBFS_Malik", "Tier B-FS (Malik, headline subset)"),
             ("TierC_MSU_grade42.5", "Tier C (MSU, n=11)")]
 
 
@@ -308,7 +308,7 @@ def fig_coverage(intervals, target, out_dir, alpha=0.10):
             if len(sub) == 0:
                 continue
             cov = ((sub.y_true >= sub.lo) & (sub.y_true <= sub.hi)).mean()
-            rows.append((f"{tier}{' [OOD]' if ood_flag else ''}", cov, len(sub), ood_flag))
+            rows.append((f"{tier}{' [diagnostic]' if ood_flag else ''}", cov, len(sub), ood_flag))
     rows.sort(key=lambda r: r[1])
     labels = [r[0] for r in rows]; covs = [r[1] for r in rows]
     cols = [C_NEUTRAL if r[3] else (C_ACCENT if 0.85 <= r[1] <= 0.95 else C_RANDOM) for r in rows]
@@ -322,7 +322,7 @@ def fig_coverage(intervals, target, out_dir, alpha=0.10):
     for yi, (lab, cov, n, _) in zip(y, rows):
         ax.text(cov + 0.01, yi, f"{cov:.0%} (n={n})", va="center", fontsize=7.5)
     ax.set_title(f"{TARGET_LABEL[target]} — conformal coverage vs {1-alpha:.0%} target\n"
-                 f"(grey = OOD diagnostic, no guarantee; green band = acceptance)")
+                 f"(grey = diagnostic subset, no guarantee; green band = acceptance)")
     ax.legend(frameon=False, fontsize=8, loc="lower right")
     panel_letter(ax, "a" if target == "fc" else "b")
     _style(ax)
@@ -424,7 +424,7 @@ def fig_msu(intervals, target, out_dir):
     for i in range(len(d)):
         ax.plot([y_true[i], y_true[i]], [d.lo[i], d.hi[i]], color=C_NEUTRAL, lw=0.9, zorder=1)
     ax.scatter(y_true[in_dom.values], y_pred[in_dom.values], s=55, color=C_GROUP,
-               edgecolors="black", linewidths=0.5, label="in-domain (M001–M006)", zorder=3)
+               edgecolors="black", linewidths=0.5, label="fine-aggregate (M001–M006)", zorder=3)
     ax.scatter(y_true[~in_dom.values], y_pred[~in_dom.values], s=55, facecolors="none",
                edgecolors=C_WARN, linewidths=1.4, label="RPC-CA (M007–M011)", zorder=3)
     k = int(((d.y_true >= d.lo) & (d.y_true <= d.hi)).sum())
@@ -455,9 +455,9 @@ def fig_ood(intervals, target, out_dir, boundary=41.5):
     ood = d[d.final_role == "OOD_diagnostic"]
     fig, ax = plt.subplots(figsize=(6.5, 4.5))
     ax.scatter(head.y_true, head.width, s=20, color=C_INDOMAIN, alpha=0.7,
-               label=f"in-domain headline (n={len(head)})")
+               label=f"headline subset (n={len(head)})")
     ax.scatter(ood.y_true, ood.width, s=30, marker="^", color=C_OOD, alpha=0.8,
-               label=f"OOD diagnostic (n={len(ood)})")
+               label=f"diagnostic subset (n={len(ood)})")
     ax.axvline(boundary, ls="--", color=C_NEUTRAL, lw=1.1,
                label=f"V1-FS boundary ({boundary} {UNIT})")
     ax.set_xlabel(f"Measured flexural strength ({UNIT})")
@@ -471,7 +471,7 @@ def fig_ood(intervals, target, out_dir, boundary=41.5):
     ax.set_ylim(10, 15)
     ax.yaxis.set_major_locator(MultipleLocator(1.0))
     ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
-    ax.set_title(f"{TARGET_LABEL[target]} — interval width in vs out of distribution", fontsize=10)
+    ax.set_title(f"{TARGET_LABEL[target]} — interval width headline vs diagnostic subset", fontsize=10)
     ax.legend(frameon=False, fontsize=7.5, loc="upper right")
     _style(ax)
     return _save(fig, out_dir / f"ood_{target}.png")
