@@ -61,7 +61,7 @@ def _standardised_target(regressor):
     return TransformedTargetRegressor(regressor=regressor, transformer=StandardScaler())
 
 
-def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE):
+def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE, grids=None):
     """
     Returns {name: (pipeline, search_space)} for all available algorithms
     except the stacking ensemble (built separately -- see make_stacking()
@@ -69,6 +69,8 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE):
     subset, which only the evaluation loop knows).
     Search-space keys are addressed as 'model__<param>' (sklearn pipeline
     convention: step name + double underscore + parameter).
+    grids: optional {name: search_space} replacing the default spaces, e.g. the
+    grids extended by the R2 grid-edge rule.
     """
     scaled = lambda: make_preprocessor(numeric_cols, categorical_cols, True)
     raw = lambda: make_preprocessor(numeric_cols, categorical_cols, False)
@@ -162,6 +164,8 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE):
     except ImportError:
         print("  [models] catboost not installed -- skipping CatBoost")
 
+    for name, space in (grids or {}).items():
+        algos[name] = (algos[name][0], space)
     return algos
 
 
