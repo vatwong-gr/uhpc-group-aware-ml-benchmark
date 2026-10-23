@@ -1,0 +1,10 @@
+{
+  "created": "2026-10-23T22:29:22",
+  "purpose": "R2 6g: COMMON12 input ranges per loader, after C0-C6",
+  "git": {
+    "commit": "5c60a644dcfd32e930de7a80df85c8036f38b79a",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
