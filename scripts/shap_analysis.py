@@ -45,19 +45,22 @@ def _feature_names(pipeline):
 
 
 def run_shap(run_dir, target, best_algo, *, config="FULL", seed=42,
-             max_background=200):
+             max_background=200, pipeline=None):
     """
     Fit best_algo on the full training data for `target`, compute SHAP
     values, and write the importance CSV + two plots into run_dir/figures/.
     Returns the ranked importance DataFrame.
+    pipeline: an already fitted pipeline to explain (R2: CatBoost tuned on the
+    full training set). If None, best_algo is built with library defaults (R1).
     """
     run_dir = Path(run_dir)
     fig_dir = run_dir / "figures"; fig_dir.mkdir(exist_ok=True)
 
     df = load_training(target, verify=False)
     X, y, nums, cats = build_X_y(df, target, config)
-    pipeline = make_model_factory(best_algo, random_state=seed)(nums, cats)
-    pipeline.fit(X, y)
+    if pipeline is None:
+        pipeline = make_model_factory(best_algo, random_state=seed)(nums, cats)
+        pipeline.fit(X, y)
 
     prep = pipeline.named_steps["prep"]
     model = pipeline.named_steps["model"]
