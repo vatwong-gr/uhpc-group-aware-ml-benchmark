@@ -507,7 +507,7 @@ def fig_shap_2panel(run_dir, out_dir, top_n=12):
 def fig_sens_mor(run_dir, out_dir):
     """
     F-SENS-MOR (Suppl. S5): grouped bars comparing the ff model on the strict
-    MOR-55 subset vs the full 301 Tier B-FS set, across RMSE / R² / coverage.
+    MOR-55 subset vs the full Tier B-FS set, across RMSE / R² / coverage.
     Reads sensitivity_mor55.csv (built by sensitivity_mor.py). Returns None if
     that file is absent.
     """
@@ -516,7 +516,7 @@ def fig_sens_mor(run_dir, out_dir):
     if not p.exists():
         return None
     d = pd.read_csv(p).set_index("group")
-    order = [g for g in ("full_301", "MOR_only", "peak_only") if g in d.index]
+    order = [g for g in ("all", "MOR_only", "peak_only") if g in d.index]
     d = d.loc[order]
     metrics = [("rmse", f"RMSE ({UNIT})"), ("r2", "R²"), ("coverage", "coverage")]
     fig, axes = plt.subplots(1, 3, figsize=(11, 4))

@@ -47,7 +47,8 @@ def _metrics_and_coverage(g):
 def build_sensitivity_mor(run_dir):
     """
     Generate sensitivity_mor55.csv in run_dir. Returns the DataFrame.
-    Groups: 'MOR_only' (ff_source == MOR), 'peak_only', and 'full_301'.
+    Groups: 'MOR_only' (ff_source == MOR), 'peak_only', and 'all' (every
+    Tier B-FS row; 290 after the R2 corrections C4 and C5).
     """
     run_dir = Path(run_dir)
     preds = pd.read_csv(run_dir / "predictions_intervals.csv")
@@ -60,8 +61,8 @@ def build_sensitivity_mor(run_dir):
     src_col = "ff_source" if "ff_source" in bfs.columns else "ff_source_malik"
 
     rows = []
-    # full set (all 301 with a measured value)
-    r = _metrics_and_coverage(bfs); r["group"] = "full_301"; rows.append(r)
+    # full set (every Tier B-FS row with a measured value)
+    r = _metrics_and_coverage(bfs); r["group"] = "all"; rows.append(r)
     # MOR-only
     mor = bfs[bfs[src_col] == "MOR"]
     if len(mor):
