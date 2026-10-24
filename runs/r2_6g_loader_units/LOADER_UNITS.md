@@ -49,6 +49,9 @@ Ranges after C0-C6: `common12_ranges.csv` in this folder (`scripts/r2_loader_ran
 ## Result of the check
 
 - No other column is mapped without a unit conversion. After C0-C6 every COMMON12 input lies in a range consistent with its unit in all six sets (`common12_ranges.csv`).
-- Two Tier B-FS inputs lie above the V1 training range. These are extrapolations, not unit errors:
+- Tier B-FS lies outside the V1 flexural training range on nine of the twelve COMMON12 inputs
+  (all except nano-silica, limestone and curing age; `common12_ranges.csv`). These are
+  extrapolations, not unit errors. The largest excursions:
+  - steel fibre up to 7.95 % by volume (V1 max 3.0 after C1);
   - superplasticiser up to 104.7 kg/m3 (V1 max 52), kept as in the file under C3;
-  - steel fibre up to 7.95 % by volume (V1 max 3.0 after C1).
+  - merged aggregate down to 385 kg/m3 (V1 min 816).
