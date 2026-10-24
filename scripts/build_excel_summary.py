@@ -136,7 +136,8 @@ def build(run_dir):
             cell = ws.cell(4, c, h); cell.font = HFONT; cell.fill = HFILL; cell.border = BORDER
         for r, row in enumerate(coverage.itertuples(index=False), 5):
             ws.cell(r, 1, row.target).font = NORM
-            ws.cell(r, 2, row.tier).font = NORM
+            label = f"{row.tier} / {row.subset}" if hasattr(row, "subset") else row.tier
+            ws.cell(r, 2, label).font = NORM
             ws.cell(r, 3, int(row.n)).font = NORM
             cc = ws.cell(r, 4, float(row.coverage)); cc.number_format = "0.0%"; cc.font = NORM
             wc = ws.cell(r, 5, float(row.mean_width)); wc.number_format = "0.00"; wc.font = NORM
@@ -145,7 +146,7 @@ def build(run_dir):
             flag.font = NORM
             for c in range(1, 7):
                 ws.cell(r, c).border = BORDER
-        for c, w in enumerate([8, 22, 6, 11, 12, 12], 1):
+        for c, w in enumerate([8, 44, 6, 11, 12, 12], 1):
             ws.column_dimensions[get_column_letter(c)].width = w
         ws.freeze_panes = "A5"
 
