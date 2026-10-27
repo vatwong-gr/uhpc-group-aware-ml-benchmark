@@ -1,0 +1,97 @@
+target,size_config,split_mode,algorithm,seconds
+fc,FULL,group,Ridge,8.6
+fc,FULL,group,ElasticNet,0.7
+fc,FULL,group,SVR,5.8
+fc,FULL,group,RandomForest,16.7
+fc,FULL,group,ExtraTrees,13.3
+fc,FULL,group,MLP,14.8
+fc,FULL,group,XGBoost,11.0
+fc,FULL,group,LightGBM,43.9
+fc,FULL,group,CatBoost,44.5
+fc,FULL,group,Stack,11.6
+fc,FULL,random,Ridge,0.4
+fc,FULL,random,ElasticNet,0.8
+fc,FULL,random,SVR,7.6
+fc,FULL,random,RandomForest,19.6
+fc,FULL,random,ExtraTrees,15.7
+fc,FULL,random,MLP,15.4
+fc,FULL,random,XGBoost,17.8
+fc,FULL,random,LightGBM,61.5
+fc,FULL,random,CatBoost,58.3
+fc,FULL,random,Stack,14.1
+fc,NO_SIZE,group,Ridge,0.4
+fc,NO_SIZE,group,ElasticNet,1.1
+fc,NO_SIZE,group,SVR,7.5
+fc,NO_SIZE,group,RandomForest,21.9
+fc,NO_SIZE,group,ExtraTrees,16.2
+fc,NO_SIZE,group,MLP,16.4
+fc,NO_SIZE,group,XGBoost,10.2
+fc,NO_SIZE,group,LightGBM,58.0
+fc,NO_SIZE,group,CatBoost,39.9
+fc,NO_SIZE,group,Stack,11.4
+fc,NO_SIZE,random,Ridge,0.4
+fc,NO_SIZE,random,ElasticNet,0.9
+fc,NO_SIZE,random,SVR,8.4
+fc,NO_SIZE,random,RandomForest,18.2
+fc,NO_SIZE,random,ExtraTrees,14.8
+fc,NO_SIZE,random,MLP,14.4
+fc,NO_SIZE,random,XGBoost,10.8
+fc,NO_SIZE,random,LightGBM,60.2
+fc,NO_SIZE,random,CatBoost,59.2
+fc,NO_SIZE,random,Stack,12.8
+ff,FULL,group,Ridge,0.4
+ff,FULL,group,ElasticNet,0.7
+ff,FULL,group,SVR,5.1
+ff,FULL,group,RandomForest,17.4
+ff,FULL,group,ExtraTrees,12.9
+ff,FULL,group,MLP,15.3
+ff,FULL,group,XGBoost,10.2
+ff,FULL,group,LightGBM,41.4
+ff,FULL,group,CatBoost,42.4
+ff,FULL,group,Stack,13.0
+ff,FULL,random,Ridge,0.4
+ff,FULL,random,ElasticNet,0.8
+ff,FULL,random,SVR,5.0
+ff,FULL,random,RandomForest,17.5
+ff,FULL,random,ExtraTrees,12.7
+ff,FULL,random,MLP,13.9
+ff,FULL,random,XGBoost,9.9
+ff,FULL,random,LightGBM,37.4
+ff,FULL,random,CatBoost,42.7
+ff,FULL,random,Stack,11.3
+ff,NO_SIZE,group,Ridge,0.4
+ff,NO_SIZE,group,ElasticNet,0.8
+ff,NO_SIZE,group,SVR,5.0
+ff,NO_SIZE,group,RandomForest,16.6
+ff,NO_SIZE,group,ExtraTrees,12.3
+ff,NO_SIZE,group,MLP,12.6
+ff,NO_SIZE,group,XGBoost,9.5
+ff,NO_SIZE,group,LightGBM,38.0
+ff,NO_SIZE,group,CatBoost,42.2
+ff,NO_SIZE,group,Stack,11.3
+ff,NO_SIZE,random,Ridge,0.4
+ff,NO_SIZE,random,ElasticNet,0.7
+ff,NO_SIZE,random,SVR,4.9
+ff,NO_SIZE,random,RandomForest,16.9
+ff,NO_SIZE,random,ExtraTrees,13.0
+ff,NO_SIZE,random,MLP,11.8
+ff,NO_SIZE,random,XGBoost,9.7
+ff,NO_SIZE,random,LightGBM,41.3
+ff,NO_SIZE,random,CatBoost,42.6
+ff,NO_SIZE,random,Stack,12.1
+fc,FULL,group,MLP (extended grid),20.5
+fc,FULL,group,SVR (extended grid),9.9
+fc,FULL,random,MLP (extended grid),18.6
+fc,FULL,random,SVR (extended grid),10.7
+fc,NO_SIZE,group,MLP (extended grid),19.6
+fc,NO_SIZE,group,SVR (extended grid),9.2
+fc,NO_SIZE,random,MLP (extended grid),18.9
+fc,NO_SIZE,random,SVR (extended grid),9.9
+ff,FULL,group,MLP (extended grid),17.2
+ff,FULL,group,SVR (extended grid),6.4
+ff,FULL,random,MLP (extended grid),16.7
+ff,FULL,random,SVR (extended grid),6.5
+ff,NO_SIZE,group,MLP (extended grid),15.2
+ff,NO_SIZE,group,SVR (extended grid),6.5
+ff,NO_SIZE,random,MLP (extended grid),14.1
+ff,NO_SIZE,random,SVR (extended grid),7.0
