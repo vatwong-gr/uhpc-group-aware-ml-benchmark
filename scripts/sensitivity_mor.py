@@ -1,15 +1,15 @@
 """
-sensitivity_mor.py  (M4 supplementary -- MOR-55 vs full-301 sensitivity)
+sensitivity_mor.py  (M4 supplementary -- MOR-55 vs all-rows sensitivity)
 ------------------------------------------------------------------------
 Supplementary robustness check requested in the Q12 checklist (F-SENS-MOR,
 Supplementary S5): does the flexural (ff) model behave differently on the
 55 rows whose flexural value was measured by the strict Modulus-of-Rupture
-(MOR) standard, versus all 301 Tier B-FS records (which mix MOR with the
+(MOR) standard, versus all Tier B-FS records (290 after C4/C5) (which mix MOR with the
 looser 'peak' readings)?
 
 This reads the committed ff Tier B-FS predictions and joins the Malik
 `ff_source` flag (MOR vs peak) by row_id, then computes metrics + coverage
-for two groups: MOR-only (n=55) and full (n=301, in-domain headline). Writes
+for two groups: MOR-only (n=55) and all (every Tier B-FS row). Writes
 `sensitivity_mor55.csv` into the run folder. No model is retrained -- this is
 a pure re-slicing of existing predictions, so it is reproducible from the
 run folder alone.
