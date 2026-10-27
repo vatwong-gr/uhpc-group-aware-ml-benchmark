@@ -1,0 +1,78 @@
+{
+  "created": "2026-10-28T00:53:46",
+  "purpose": "R2 Part 5.2: conformal with XGBoost / ExtraTrees base models, and the R1 default path on corrected data",
+  "tuned_bases": [
+    "XGBoost",
+    "ExtraTrees"
+  ],
+  "grids": {
+    "XGBoost": {
+      "model__max_depth": [
+        3,
+        5,
+        7
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__subsample": [
+        0.8,
+        1.0
+      ],
+      "model__reg_lambda": [
+        1.0,
+        5.0
+      ]
+    },
+    "ExtraTrees": {
+      "model__max_depth": [
+        null,
+        10,
+        20
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  "grids_source": {
+    "file": "runs\\r2_part4\\run_config.json",
+    "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+    "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410"
+  },
+  "tuned_conformal": {
+    "tuning": "inner GroupKFold(3) on the 75 % proper-training part only",
+    "mondrian": false,
+    "alpha": 0.1
+  },
+  "r1_path": {
+    "base": "CatBoost",
+    "hyperparameters": "library defaults (make_model_factory)",
+    "code": "scripts/predict_tiers.py, unchanged",
+    "mondrian": true,
+    "fa_edges": [
+      15.0,
+      30.0
+    ],
+    "calib_size": 0.25
+  },
+  "corrections": {
+    "C0_C1_C4_C5": "load time (data_prep.R2_CORRECTIONS = True)",
+    "C6": {
+      "file": "tierC_targets_C6.csv",
+      "sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    }
+  },
+  "seed": 42,
+  "cpu_threads": 16,
+  "minutes_total": 1.4,
+  "git": {
+    "commit": "f171a1b91d1b6e83980dc82f445991137d27d4a6",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}

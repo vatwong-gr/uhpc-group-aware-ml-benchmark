@@ -1,0 +1,15 @@
+target,model,outer_fold,best_params,n_proper,n_calib,q
+fc,CV_FULL,0.0,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 5.0, 'model__subsample': 1.0}",355,135,21.797787475585935
+fc,CV_FULL,1.0,"{'model__learning_rate': 0.1, 'model__max_depth': 5, 'model__reg_lambda': 5.0, 'model__subsample': 1.0}",352,138,24.60808715820312
+fc,CV_FULL,2.0,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",351,139,16.758364257812502
+fc,CV_FULL,3.0,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 5.0, 'model__subsample': 0.8}",358,133,18.322055358886715
+fc,CV_FULL,4.0,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",355,136,21.859020385742184
+fc,external_COMMON12,,"{'model__learning_rate': 0.03, 'model__max_depth': 7, 'model__reg_lambda': 5.0, 'model__subsample': 0.8}",452,161,19.785469360351556
+fc,external_FULL,,"{'model__learning_rate': 0.03, 'model__max_depth': 7, 'model__reg_lambda': 5.0, 'model__subsample': 0.8}",452,161,16.88120056152343
+ff,CV_FULL,0.0,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 5.0, 'model__subsample': 0.8}",179,73,6.821908187866214
+ff,CV_FULL,1.0,"{'model__learning_rate': 0.03, 'model__max_depth': 5, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",188,65,6.345812613828127
+ff,CV_FULL,2.0,"{'model__learning_rate': 0.03, 'model__max_depth': 3, 'model__reg_lambda': 5.0, 'model__subsample': 0.8}",186,67,5.952481086118166
+ff,CV_FULL,3.0,"{'model__learning_rate': 0.03, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",176,77,6.861347075737303
+ff,CV_FULL,4.0,"{'model__learning_rate': 0.03, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",188,65,6.158175048828124
+ff,external_COMMON12,,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",235,81,8.841161118974611
+ff,external_FULL,,"{'model__learning_rate': 0.1, 'model__max_depth': 3, 'model__reg_lambda': 1.0, 'model__subsample': 0.8}",235,81,6.520243377685546
