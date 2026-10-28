@@ -1,0 +1,11 @@
+target,model,outer_fold,best_params,n_proper,n_calib,q
+fc,CV_COMMON12,0,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",355,135,21.924242173096545
+fc,CV_COMMON12,1,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",352,138,20.65587607159199
+fc,CV_COMMON12,2,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",351,139,16.77631226503801
+fc,CV_COMMON12,3,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",358,133,17.512279198104835
+fc,CV_COMMON12,4,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",355,136,21.36937094859144
+ff,CV_COMMON12,0,"{'model__depth': 6, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",179,73,5.8906895804675745
+ff,CV_COMMON12,1,"{'model__depth': 4, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.1}",188,65,5.931530741250036
+ff,CV_COMMON12,2,"{'model__depth': 6, 'model__l2_leaf_reg': 5, 'model__learning_rate': 0.1}",186,67,6.82852764473343
+ff,CV_COMMON12,3,"{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",176,77,6.546524748644103
+ff,CV_COMMON12,4,"{'model__depth': 8, 'model__l2_leaf_reg': 1, 'model__learning_rate': 0.03}",188,65,7.119033219914936

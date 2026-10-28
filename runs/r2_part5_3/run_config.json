@@ -1,0 +1,63 @@
+{
+  "created": "2026-10-28T17:42:02",
+  "purpose": "R2 Part 5.3: in-domain CV tier of the COMMON12 model (reference for Tiers B and B-FS)",
+  "base": "CatBoost",
+  "features": [
+    "cement_kg_m3",
+    "fly_ash_kg_m3",
+    "slag_kg_m3",
+    "silica_fume_kg_m3",
+    "nano_silica_kg_m3",
+    "limestone_kg_m3",
+    "quartz_powder_kg_m3",
+    "sand_merged_kg_m3",
+    "water_kg_m3",
+    "superplasticizer_kg_m3",
+    "steel_fiber_pct",
+    "curing_days"
+  ],
+  "grid": {
+    "model__depth": [
+      4,
+      6,
+      8
+    ],
+    "model__learning_rate": [
+      0.03,
+      0.1
+    ],
+    "model__l2_leaf_reg": [
+      1,
+      5
+    ]
+  },
+  "grids_source": {
+    "file": "runs\\r2_part4\\run_config.json",
+    "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+    "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410"
+  },
+  "conformal": {
+    "tuning": "inner GroupKFold(3) on the 75 % proper-training part of each outer fold",
+    "outer": "GroupKFold(5)",
+    "mondrian": false,
+    "alpha": 0.1
+  },
+  "metrics": "per-fold mean and SD (ddof 1) and pooled over all out-of-fold rows",
+  "reference": "Part 4 CV_indomain (FULL), summarised with the same function",
+  "corrections": {
+    "C0_C1_C4_C5": "load time (data_prep.R2_CORRECTIONS = True)",
+    "C6": {
+      "file": "tierC_targets_C6.csv",
+      "sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    }
+  },
+  "seed": 42,
+  "cpu_threads": 16,
+  "minutes_total": 1.1,
+  "git": {
+    "commit": "4df67ebc4a3b835f78925b08e5740cdd0d771ee0",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
