@@ -38,19 +38,20 @@ def training(mats, target, config):
     return X, y, groups, ids
 
 
-def cv_tier(mats, target, base):
+def cv_tier(mats, target, base, seed=RC.SEED):
     X, y, groups, ids = training(mats, target, "FULL")
     pipe, space = base_for(base, X)
-    rows, fits = RC.cv_tier(pipe, space, X, y, groups, ids, target=target)
+    rows, fits = RC.cv_tier(pipe, space, X, y, groups, ids, target=target, seed=seed)
     return rows, [{"target": target, "model": "CV_FULL", **f} for f in fits]
 
 
-def external_tiers(mats, target, base):
-    """Tier B / B-FS from the COMMON12 model and Tier C from the FULL model."""
+def external_tiers(mats, target, base, seed=RC.SEED):
+    """Tier B / B-FS from the COMMON12 model and Tier C from the FULL model.
+    seed sets the 75/25 calibration split of both models (default 42, as Part 4)."""
     rows, fits = [], []
 
     X, y, groups, _ = training(mats, target, "COMMON12")
-    model, q, info = RC.calibrated_model(*base_for(base, X), X, y, groups)
+    model, q, info = RC.calibrated_model(*base_for(base, X), X, y, groups, seed=seed)
     fits.append({"target": target, "model": "external_COMMON12", **info})
     if target == "fc":
         Xe, ye, ids = split_xy(mats["TierB_Marani_fc_COMMON12"], "fc")
@@ -66,7 +67,7 @@ def external_tiers(mats, target, base):
             rows.append(r)
 
     X, y, groups, _ = training(mats, target, "FULL")
-    model, q, info = RC.calibrated_model(*base_for(base, X), X, y, groups)
+    model, q, info = RC.calibrated_model(*base_for(base, X), X, y, groups, seed=seed)
     fits.append({"target": target, "model": "external_FULL", **info})
     subset = dp.load_msu(target).set_index("mix_id")["subset_tag"]
     for grade in GRADES:

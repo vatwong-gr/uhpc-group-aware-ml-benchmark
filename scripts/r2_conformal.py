@@ -51,14 +51,15 @@ def intervals(model, q, X, y, row_ids, *, target, tier):
     })
 
 
-def cv_tier(pipeline, space, X, y, groups, row_ids, *, target, n_splits=5):
+def cv_tier(pipeline, space, X, y, groups, row_ids, *, target, n_splits=5, seed=SEED):
     """In-domain tier: in each outer GroupKFold fold, calibrate on the fold's
-    training rows and predict the held-out fold (one interval per row)."""
+    training rows and predict the held-out fold (one interval per row).
+    seed sets only the 75/25 calibration split; the outer folds have no seed."""
     groups, row_ids = np.asarray(groups), np.asarray(row_ids)
     frames, fits = [], []
     for fold, (fit_idx, held_idx) in enumerate(GroupKFold(n_splits=n_splits).split(X, y, groups)):
         model, q, info = calibrated_model(pipeline, space, X.iloc[fit_idx], y.iloc[fit_idx],
-                                          groups[fit_idx])
+                                          groups[fit_idx], seed=seed)
         part = intervals(model, q, X.iloc[held_idx], y.iloc[held_idx], row_ids[held_idx],
                          target=target, tier="CV_indomain")
         part["outer_fold"] = fold
