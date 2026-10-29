@@ -1,0 +1,5 @@
+setup,records_sharing,groups,identical_inputs_groups,identical_inputs_records,different_inputs_groups,different_inputs_records,different_inputs_explained_by_beyond_range
+CatBoost tuned (Part 4),167,67,40,96,27,71,17
+XGBoost tuned (5.2),182,70,36,87,34,95,17
+ExtraTrees tuned (5.2),160,64,40,96,24,64,14
+CatBoost R1 defaults (5.2),167,66,38,92,28,75,17

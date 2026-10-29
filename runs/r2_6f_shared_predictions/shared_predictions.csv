@@ -1,0 +1,677 @@
+setup,row_id,final_role,ff_source,y_true,y_pred,n_sharing,inputs_identical,inputs_that_differ,differing_inputs_beyond_v1_range
+CatBoost R1 defaults (5.2),M3__0245,in_domain_headline,peak,37.5,22.77149471709352,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost R1 defaults (5.2),M3__0246,OOD_diagnostic,peak,46.0,22.77149471709352,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost R1 defaults (5.2),M3__0247,OOD_diagnostic,peak,48.0,22.77149471709352,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost R1 defaults (5.2),M3__0248,OOD_diagnostic,peak,56.0,22.77149471709352,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost R1 defaults (5.2),M3__0249,OOD_diagnostic,peak,54.0,22.77149471709352,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost R1 defaults (5.2),C-S25-LP15__0285,in_domain_headline,MOR,14.2,15.959026934615071,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+CatBoost R1 defaults (5.2),C-S25-LP20__0286,in_domain_headline,MOR,12.0,15.959026934615071,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+CatBoost R1 defaults (5.2),C-S25-LP15__0293,OOD_diagnostic,MOR,12.0,15.959026934615071,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+CatBoost R1 defaults (5.2),C-S25-LP20__0294,OOD_diagnostic,MOR,10.8,15.959026934615071,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+CatBoost R1 defaults (5.2),noid__0179,in_domain_headline,peak,28.5,21.07157064859209,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0184,in_domain_headline,peak,24.0,21.07157064859209,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0189,in_domain_headline,peak,22.5,21.07157064859209,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0194,in_domain_headline,peak,21.3,21.07157064859209,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0163,in_domain_headline,peak,24.5,21.12696625134899,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0168,in_domain_headline,peak,22.5,21.12696625134899,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0173,in_domain_headline,peak,22.5,21.12696625134899,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0178,in_domain_headline,peak,22.2,21.12696625134899,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0195,in_domain_headline,peak,37.5,25.677184311458525,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0200,in_domain_headline,peak,31.5,25.677184311458525,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0205,in_domain_headline,peak,30.0,25.677184311458525,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0210,in_domain_headline,peak,27.0,25.677184311458525,4,False,water_kg_m3,
+CatBoost R1 defaults (5.2),M2__0240,in_domain_headline,peak,17.0,15.135833974872488,3,True,,
+CatBoost R1 defaults (5.2),M2__0242,OOD_diagnostic,peak,17.5,15.135833974872488,3,True,,
+CatBoost R1 defaults (5.2),M2__0244,OOD_diagnostic,peak,19.0,15.135833974872488,3,True,,
+CatBoost R1 defaults (5.2),M1__0239,in_domain_headline,peak,15.5,15.964338054472943,3,True,,
+CatBoost R1 defaults (5.2),M1__0241,OOD_diagnostic,peak,15.5,15.964338054472943,3,True,,
+CatBoost R1 defaults (5.2),M1__0243,OOD_diagnostic,peak,17.5,15.964338054472943,3,True,,
+CatBoost R1 defaults (5.2),SS-0.5__0081,OOD_diagnostic,peak,16.6,17.809538173469868,3,True,,
+CatBoost R1 defaults (5.2),SL-0.5__0085,OOD_diagnostic,peak,24.4,17.809538173469868,3,True,,
+CatBoost R1 defaults (5.2),HL-0.5__0089,OOD_diagnostic,peak,22.0,17.809538173469868,3,True,,
+CatBoost R1 defaults (5.2),X-B1__0115,OOD_diagnostic,peak,13.0,18.01299118586511,3,True,,
+CatBoost R1 defaults (5.2),X-B2__0116,OOD_diagnostic,peak,15.6,18.01299118586511,3,True,,
+CatBoost R1 defaults (5.2),X-B3__0117,OOD_diagnostic,peak,13.6,18.01299118586511,3,True,,
+CatBoost R1 defaults (5.2),SFQ__0003,in_domain_headline,peak,17.0,18.88305257149464,3,True,,
+CatBoost R1 defaults (5.2),SFQ__0005,OOD_diagnostic,peak,7.0,18.88305257149464,3,True,,
+CatBoost R1 defaults (5.2),SFQ__0007,OOD_diagnostic,peak,9.0,18.88305257149464,3,True,,
+CatBoost R1 defaults (5.2),SS-1.0__0082,OOD_diagnostic,peak,30.0,19.076389653138754,3,True,,
+CatBoost R1 defaults (5.2),SL-1.0__0086,OOD_diagnostic,peak,29.3,19.076389653138754,3,True,,
+CatBoost R1 defaults (5.2),HL-1.0__0090,OOD_diagnostic,peak,27.4,19.076389653138754,3,True,,
+CatBoost R1 defaults (5.2),U20S__0045,in_domain_headline,peak,25.0,19.65840103536705,3,True,,
+CatBoost R1 defaults (5.2),U20C__0049,in_domain_headline,peak,25.0,19.65840103536705,3,True,,
+CatBoost R1 defaults (5.2),U20H__0053,in_domain_headline,peak,25.0,19.65840103536705,3,True,,
+CatBoost R1 defaults (5.2),noid__0164,in_domain_headline,peak,24.5,20.87715082256638,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0169,in_domain_headline,peak,22.0,20.87715082256638,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0174,in_domain_headline,peak,22.8,20.87715082256638,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),MSF 0.5__0057,in_domain_headline,peak,7.3,20.920290238418545,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),MSF 0.75__0058,in_domain_headline,peak,7.4,20.920290238418545,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),HSF 0.5__0062,in_domain_headline,peak,10.7,20.920290238418545,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),LSF2__0097,in_domain_headline,peak,39.4,21.01328456056017,3,True,,
+CatBoost R1 defaults (5.2),SSF2__0098,in_domain_headline,peak,30.3,21.01328456056017,3,True,,
+CatBoost R1 defaults (5.2),HEF2__0099,in_domain_headline,peak,41.0,21.01328456056017,3,True,,
+CatBoost R1 defaults (5.2),noid__0183,in_domain_headline,peak,22.5,21.021217046588795,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0188,in_domain_headline,peak,22.0,21.021217046588795,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0193,in_domain_headline,peak,21.5,21.021217046588795,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0180,in_domain_headline,peak,26.5,21.067072550621848,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0185,in_domain_headline,peak,24.5,21.067072550621848,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0190,in_domain_headline,peak,22.8,21.067072550621848,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0167,in_domain_headline,peak,22.0,21.228323356157816,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0172,in_domain_headline,peak,21.5,21.228323356157816,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0177,in_domain_headline,peak,21.0,21.228323356157816,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),G-S60__0153,in_domain_headline,peak,30.5,21.33321059885203,3,True,,
+CatBoost R1 defaults (5.2),G-S60__0157,OOD_diagnostic,peak,27.8,21.33321059885203,3,True,,
+CatBoost R1 defaults (5.2),G-S60__0158,OOD_diagnostic,peak,28.5,21.33321059885203,3,True,,
+CatBoost R1 defaults (5.2),U20-1%S__0046,in_domain_headline,peak,30.0,21.54812555922758,3,True,,
+CatBoost R1 defaults (5.2),U20-1%C__0050,in_domain_headline,peak,33.0,21.54812555922758,3,True,,
+CatBoost R1 defaults (5.2),U20-1%H__0054,in_domain_headline,peak,38.0,21.54812555922758,3,True,,
+CatBoost R1 defaults (5.2),MSF 1__0059,in_domain_headline,peak,7.7,21.9982466320456,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),HSF 0.75__0063,in_domain_headline,peak,12.5,21.9982466320456,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),HSF 1__0064,in_domain_headline,peak,13.2,21.9982466320456,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),SS-1.5__0083,OOD_diagnostic,peak,32.1,22.94861873057296,3,True,,
+CatBoost R1 defaults (5.2),SL-1.5__0087,OOD_diagnostic,peak,35.3,22.94861873057296,3,True,,
+CatBoost R1 defaults (5.2),HL-1.5__0091,OOD_diagnostic,peak,33.8,22.94861873057296,3,True,,
+CatBoost R1 defaults (5.2),noid__0199,in_domain_headline,peak,32.5,25.01063625883261,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0204,in_domain_headline,peak,27.5,25.01063625883261,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0209,in_domain_headline,peak,28.0,25.01063625883261,3,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),G0__0254,in_domain_headline,peak,22.0,25.23944832047733,3,True,,
+CatBoost R1 defaults (5.2),G0__0255,OOD_diagnostic,peak,31.5,25.23944832047733,3,True,,
+CatBoost R1 defaults (5.2),G0__0256,OOD_diagnostic,peak,33.5,25.23944832047733,3,True,,
+CatBoost R1 defaults (5.2),noid__0196,in_domain_headline,peak,35.5,25.60703176056878,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0201,in_domain_headline,peak,32.0,25.60703176056878,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0206,in_domain_headline,peak,28.0,25.60703176056878,3,False,water_kg_m3,
+CatBoost R1 defaults (5.2),U20-2%S__0047,in_domain_headline,peak,40.0,26.36823661172442,3,True,,
+CatBoost R1 defaults (5.2),U20-2%C__0051,in_domain_headline,peak,41.0,26.36823661172442,3,True,,
+CatBoost R1 defaults (5.2),U20-2%H__0055,OOD_diagnostic,peak,44.0,26.36823661172442,3,True,,
+CatBoost R1 defaults (5.2),S2.0__0093,in_domain_headline,peak,9.9,27.993094707666643,3,True,,
+CatBoost R1 defaults (5.2),M2.0__0094,in_domain_headline,peak,14.8,27.993094707666643,3,True,,
+CatBoost R1 defaults (5.2),L2.0__0095,in_domain_headline,peak,18.7,27.993094707666643,3,True,,
+CatBoost R1 defaults (5.2),SS-2.5__0084,OOD_diagnostic,peak,29.0,30.79849904676152,3,True,,
+CatBoost R1 defaults (5.2),SL-2.5__0088,OOD_diagnostic,peak,40.7,30.79849904676152,3,True,,
+CatBoost R1 defaults (5.2),HL-2.5__0092,OOD_diagnostic,peak,35.5,30.79849904676152,3,True,,
+CatBoost R1 defaults (5.2),U20-3%S__0048,OOD_diagnostic,peak,43.0,32.675315841956085,3,True,,
+CatBoost R1 defaults (5.2),U20-3%C__0052,OOD_diagnostic,peak,46.0,32.675315841956085,3,True,,
+CatBoost R1 defaults (5.2),U20-3%H__0056,OOD_diagnostic,peak,54.0,32.675315841956085,3,True,,
+CatBoost R1 defaults (5.2),C-S25-LP10__0284,in_domain_headline,MOR,14.5,16.545523011879173,2,True,,
+CatBoost R1 defaults (5.2),C-S25-LP10__0292,OOD_diagnostic,MOR,13.0,16.545523011879173,2,True,,
+CatBoost R1 defaults (5.2),S100-0.5__0070,in_domain_headline,MOR,6.1,16.803557026280235,2,True,,
+CatBoost R1 defaults (5.2),H100-0.5__0075,in_domain_headline,MOR,8.7,16.803557026280235,2,True,,
+CatBoost R1 defaults (5.2),S100-1.0__0071,in_domain_headline,MOR,11.3,17.351771617423417,2,True,,
+CatBoost R1 defaults (5.2),H100-1.0__0076,in_domain_headline,MOR,14.2,17.351771617423417,2,True,,
+CatBoost R1 defaults (5.2),X-B5__0119,OOD_diagnostic,peak,19.7,17.46436557914884,2,True,,
+CatBoost R1 defaults (5.2),X-B6__0120,OOD_diagnostic,peak,19.7,17.46436557914884,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP20__0282,in_domain_headline,MOR,12.0,17.576529457435957,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP20__0290,OOD_diagnostic,MOR,11.0,17.576529457435957,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP10__0280,in_domain_headline,MOR,15.0,17.656681461910747,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP10__0288,OOD_diagnostic,MOR,13.5,17.656681461910747,2,True,,
+CatBoost R1 defaults (5.2),X-B4__0118,OOD_diagnostic,peak,13.6,17.67483855896364,2,True,,
+CatBoost R1 defaults (5.2),X-B8__0122,OOD_diagnostic,peak,13.6,17.67483855896364,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP15__0281,in_domain_headline,MOR,14.3,17.70734609092601,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP15__0289,OOD_diagnostic,MOR,12.5,17.70734609092601,2,True,,
+CatBoost R1 defaults (5.2),VMA-0__0268,in_domain_headline,peak,20.0,18.835859605305625,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost R1 defaults (5.2),VMA-0.5__0269,in_domain_headline,peak,31.0,18.835859605305625,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost R1 defaults (5.2),C-S25-LP0__0283,in_domain_headline,MOR,15.8,19.10855350502132,2,True,,
+CatBoost R1 defaults (5.2),C-S25-LP0__0291,OOD_diagnostic,MOR,14.0,19.10855350502132,2,True,,
+CatBoost R1 defaults (5.2),S100-1.5__0072,in_domain_headline,MOR,14.4,19.78521351228026,2,True,,
+CatBoost R1 defaults (5.2),H100-1.5__0077,in_domain_headline,MOR,14.6,19.78521351228026,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP0__0279,in_domain_headline,MOR,15.8,20.07094097990921,2,True,,
+CatBoost R1 defaults (5.2),C-S0-LP0__0287,OOD_diagnostic,MOR,14.0,20.07094097990921,2,True,,
+CatBoost R1 defaults (5.2),T0-N__0141,in_domain_headline,peak,18.5,20.176775525370388,2,True,,
+CatBoost R1 defaults (5.2),T0-c__0142,OOD_diagnostic,peak,18.5,20.176775525370388,2,True,,
+CatBoost R1 defaults (5.2),noid__0165,in_domain_headline,peak,23.0,20.47745339599689,2,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0170,in_domain_headline,peak,22.0,20.47745339599689,2,False,water_kg_m3,
+CatBoost R1 defaults (5.2),S10-F10__0000,in_domain_headline,MOR,18.65,21.5062286263756,2,False,fly_ash_kg_m3;slag_kg_m3;sand_merged_kg_m3;superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost R1 defaults (5.2),S10-F8-G2__0001,in_domain_headline,MOR,18.6,21.5062286263756,2,False,fly_ash_kg_m3;slag_kg_m3;sand_merged_kg_m3;superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost R1 defaults (5.2),noid__0181,in_domain_headline,peak,25.5,21.891463403469416,2,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0186,in_domain_headline,peak,21.0,21.891463403469416,2,False,water_kg_m3,
+CatBoost R1 defaults (5.2),T0-N__0143,in_domain_headline,peak,29.5,22.626556644082637,2,True,,
+CatBoost R1 defaults (5.2),T0-c__0144,OOD_diagnostic,peak,30.05,22.626556644082637,2,True,,
+CatBoost R1 defaults (5.2),Control__0237,in_domain_headline,peak,21.5,22.811007391506543,2,True,,
+CatBoost R1 defaults (5.2),Control__0238,OOD_diagnostic,peak,24.9,22.811007391506543,2,True,,
+CatBoost R1 defaults (5.2),S100-2.0__0073,in_domain_headline,MOR,17.8,22.87763413595148,2,True,,
+CatBoost R1 defaults (5.2),H100-2.0__0078,in_domain_headline,MOR,16.5,22.87763413595148,2,True,,
+CatBoost R1 defaults (5.2),G-S40__0152,in_domain_headline,peak,31.3,23.50771136137384,2,True,,
+CatBoost R1 defaults (5.2),G-S40__0156,OOD_diagnostic,peak,29.7,23.50771136137384,2,True,,
+CatBoost R1 defaults (5.2),noid__0187,in_domain_headline,peak,22.8,23.66571358447568,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0192,in_domain_headline,peak,20.2,23.66571358447568,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),SFQF__0004,in_domain_headline,peak,29.0,23.834610568405378,2,True,,
+CatBoost R1 defaults (5.2),SFQF__0006,OOD_diagnostic,peak,35.0,23.834610568405378,2,True,,
+CatBoost R1 defaults (5.2),Steel-2.0 %__0261,in_domain_headline,peak,20.3,23.885374493469627,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost R1 defaults (5.2),Ref.__0263,in_domain_headline,peak,19.7,23.885374493469627,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost R1 defaults (5.2),R0__0235,in_domain_headline,peak,24.7,23.935478238297755,2,True,,
+CatBoost R1 defaults (5.2),R0__0236,OOD_diagnostic,peak,38.2,23.935478238297755,2,True,,
+CatBoost R1 defaults (5.2),noid__0171,in_domain_headline,peak,22.3,24.02826159465186,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0176,in_domain_headline,peak,20.1,24.02826159465186,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0203,in_domain_headline,peak,26.0,24.38619404366213,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0208,in_domain_headline,peak,24.0,24.38619404366213,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),S100-2.5__0074,in_domain_headline,MOR,18.7,25.64096867892527,2,True,,
+CatBoost R1 defaults (5.2),H100-2.5__0079,in_domain_headline,MOR,15.8,25.64096867892527,2,True,,
+CatBoost R1 defaults (5.2),noid__0197,in_domain_headline,peak,35.0,26.62491257248612,2,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0202,in_domain_headline,peak,27.5,26.62491257248612,2,False,water_kg_m3,
+CatBoost R1 defaults (5.2),M8__0019,in_domain_headline,MOR,30.9,26.94236494455794,2,False,cement_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),HSF 2__0066,in_domain_headline,peak,14.0,26.94236494455794,2,False,cement_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3,sand_merged_kg_m3
+CatBoost R1 defaults (5.2),MH0__0067,OOD_diagnostic,peak,48.0,27.716824499209626,2,True,,
+CatBoost R1 defaults (5.2),MH5__0068,OOD_diagnostic,peak,46.0,27.716824499209626,2,True,,
+CatBoost R1 defaults (5.2),noid__0215,in_domain_headline,peak,32.5,27.764469925550763,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0220,in_domain_headline,peak,30.5,27.764469925550763,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),G-S20__0151,in_domain_headline,peak,30.0,28.94844288145385,2,True,,
+CatBoost R1 defaults (5.2),G-S20__0155,OOD_diagnostic,peak,28.0,28.94844288145385,2,True,,
+CatBoost R1 defaults (5.2),noid__0216,in_domain_headline,peak,32.0,29.673659351454816,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0221,in_domain_headline,peak,34.0,29.673659351454816,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0217,in_domain_headline,peak,34.0,30.38444465612206,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0222,in_domain_headline,peak,31.0,30.38444465612206,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0213,in_domain_headline,peak,34.5,30.659411477704506,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),noid__0218,in_domain_headline,peak,34.5,30.659411477704506,2,False,water_kg_m3,water_kg_m3
+CatBoost R1 defaults (5.2),G-S0__0150,in_domain_headline,peak,29.3,31.07302169074614,2,True,,
+CatBoost R1 defaults (5.2),G-S0__0154,OOD_diagnostic,peak,26.7,31.07302169074614,2,True,,
+CatBoost R1 defaults (5.2),noid__0211,OOD_diagnostic,peak,44.0,31.67729228962184,2,False,water_kg_m3,
+CatBoost R1 defaults (5.2),noid__0214,in_domain_headline,peak,34.0,31.67729228962184,2,False,water_kg_m3,
+CatBoost tuned (Part 4),M3__0245,in_domain_headline,peak,37.5,23.8196107957732,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost tuned (Part 4),M3__0246,OOD_diagnostic,peak,46.0,23.8196107957732,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost tuned (Part 4),M3__0247,OOD_diagnostic,peak,48.0,23.8196107957732,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost tuned (Part 4),M3__0248,OOD_diagnostic,peak,56.0,23.8196107957732,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost tuned (Part 4),M3__0249,OOD_diagnostic,peak,54.0,23.8196107957732,5,False,steel_fiber_pct,steel_fiber_pct
+CatBoost tuned (Part 4),noid__0179,in_domain_headline,peak,28.5,20.109077146741,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0184,in_domain_headline,peak,24.0,20.109077146741,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0189,in_domain_headline,peak,22.5,20.109077146741,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0194,in_domain_headline,peak,21.3,20.109077146741,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0163,in_domain_headline,peak,24.5,20.46422221632924,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0168,in_domain_headline,peak,22.5,20.46422221632924,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0173,in_domain_headline,peak,22.5,20.46422221632924,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0178,in_domain_headline,peak,22.2,20.46422221632924,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0195,in_domain_headline,peak,37.5,26.662168078306365,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0200,in_domain_headline,peak,31.5,26.662168078306365,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0205,in_domain_headline,peak,30.0,26.662168078306365,4,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0210,in_domain_headline,peak,27.0,26.662168078306365,4,False,water_kg_m3,
+CatBoost tuned (Part 4),M1__0239,in_domain_headline,peak,15.5,13.17930079480578,3,True,,
+CatBoost tuned (Part 4),M1__0241,OOD_diagnostic,peak,15.5,13.17930079480578,3,True,,
+CatBoost tuned (Part 4),M1__0243,OOD_diagnostic,peak,17.5,13.17930079480578,3,True,,
+CatBoost tuned (Part 4),M2__0240,in_domain_headline,peak,17.0,14.21187236437758,3,True,,
+CatBoost tuned (Part 4),M2__0242,OOD_diagnostic,peak,17.5,14.21187236437758,3,True,,
+CatBoost tuned (Part 4),M2__0244,OOD_diagnostic,peak,19.0,14.21187236437758,3,True,,
+CatBoost tuned (Part 4),SFQ__0003,in_domain_headline,peak,17.0,15.480891249607373,3,True,,
+CatBoost tuned (Part 4),SFQ__0005,OOD_diagnostic,peak,7.0,15.480891249607373,3,True,,
+CatBoost tuned (Part 4),SFQ__0007,OOD_diagnostic,peak,9.0,15.480891249607373,3,True,,
+CatBoost tuned (Part 4),SS-0.5__0081,OOD_diagnostic,peak,16.6,16.19184442187619,3,True,,
+CatBoost tuned (Part 4),SL-0.5__0085,OOD_diagnostic,peak,24.4,16.19184442187619,3,True,,
+CatBoost tuned (Part 4),HL-0.5__0089,OOD_diagnostic,peak,22.0,16.19184442187619,3,True,,
+CatBoost tuned (Part 4),X-B1__0115,OOD_diagnostic,peak,13.0,16.63365851363504,3,True,,
+CatBoost tuned (Part 4),X-B2__0116,OOD_diagnostic,peak,15.6,16.63365851363504,3,True,,
+CatBoost tuned (Part 4),X-B3__0117,OOD_diagnostic,peak,13.6,16.63365851363504,3,True,,
+CatBoost tuned (Part 4),SS-1.0__0082,OOD_diagnostic,peak,30.0,17.629485267188432,3,True,,
+CatBoost tuned (Part 4),SL-1.0__0086,OOD_diagnostic,peak,29.3,17.629485267188432,3,True,,
+CatBoost tuned (Part 4),HL-1.0__0090,OOD_diagnostic,peak,27.4,17.629485267188432,3,True,,
+CatBoost tuned (Part 4),MSF 0.5__0057,in_domain_headline,peak,7.3,18.78425470425236,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost tuned (Part 4),MSF 0.75__0058,in_domain_headline,peak,7.4,18.78425470425236,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost tuned (Part 4),HSF 0.5__0062,in_domain_headline,peak,10.7,18.78425470425236,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost tuned (Part 4),U20S__0045,in_domain_headline,peak,25.0,19.070616396864875,3,True,,
+CatBoost tuned (Part 4),U20C__0049,in_domain_headline,peak,25.0,19.070616396864875,3,True,,
+CatBoost tuned (Part 4),U20H__0053,in_domain_headline,peak,25.0,19.070616396864875,3,True,,
+CatBoost tuned (Part 4),noid__0183,in_domain_headline,peak,22.5,19.954256455052388,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0188,in_domain_headline,peak,22.0,19.954256455052388,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0193,in_domain_headline,peak,21.5,19.954256455052388,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),MSF 1__0059,in_domain_headline,peak,7.7,20.13649081131309,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost tuned (Part 4),HSF 0.75__0063,in_domain_headline,peak,12.5,20.13649081131309,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost tuned (Part 4),HSF 1__0064,in_domain_headline,peak,13.2,20.13649081131309,3,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+CatBoost tuned (Part 4),noid__0164,in_domain_headline,peak,24.5,20.174802812861632,3,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0169,in_domain_headline,peak,22.0,20.174802812861632,3,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0174,in_domain_headline,peak,22.8,20.174802812861632,3,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0167,in_domain_headline,peak,22.0,20.309401524640627,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0172,in_domain_headline,peak,21.5,20.309401524640627,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0177,in_domain_headline,peak,21.0,20.309401524640627,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),U20-1%S__0046,in_domain_headline,peak,30.0,20.320431117257154,3,True,,
+CatBoost tuned (Part 4),U20-1%C__0050,in_domain_headline,peak,33.0,20.320431117257154,3,True,,
+CatBoost tuned (Part 4),U20-1%H__0054,in_domain_headline,peak,38.0,20.320431117257154,3,True,,
+CatBoost tuned (Part 4),noid__0180,in_domain_headline,peak,26.5,20.34935076340069,3,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0185,in_domain_headline,peak,24.5,20.34935076340069,3,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0190,in_domain_headline,peak,22.8,20.34935076340069,3,False,water_kg_m3,
+CatBoost tuned (Part 4),SS-1.5__0083,OOD_diagnostic,peak,32.1,21.121612629034285,3,True,,
+CatBoost tuned (Part 4),SL-1.5__0087,OOD_diagnostic,peak,35.3,21.121612629034285,3,True,,
+CatBoost tuned (Part 4),HL-1.5__0091,OOD_diagnostic,peak,33.8,21.121612629034285,3,True,,
+CatBoost tuned (Part 4),G-S60__0153,in_domain_headline,peak,30.5,22.143744802873574,3,True,,
+CatBoost tuned (Part 4),G-S60__0157,OOD_diagnostic,peak,27.8,22.143744802873574,3,True,,
+CatBoost tuned (Part 4),G-S60__0158,OOD_diagnostic,peak,28.5,22.143744802873574,3,True,,
+CatBoost tuned (Part 4),LSF2__0097,in_domain_headline,peak,39.4,23.283315226524472,3,True,,
+CatBoost tuned (Part 4),SSF2__0098,in_domain_headline,peak,30.3,23.283315226524472,3,True,,
+CatBoost tuned (Part 4),HEF2__0099,in_domain_headline,peak,41.0,23.283315226524472,3,True,,
+CatBoost tuned (Part 4),G0__0254,in_domain_headline,peak,22.0,24.3762347011032,3,True,,
+CatBoost tuned (Part 4),G0__0255,OOD_diagnostic,peak,31.5,24.3762347011032,3,True,,
+CatBoost tuned (Part 4),G0__0256,OOD_diagnostic,peak,33.5,24.3762347011032,3,True,,
+CatBoost tuned (Part 4),noid__0199,in_domain_headline,peak,32.5,26.50734738661776,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0204,in_domain_headline,peak,27.5,26.50734738661776,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0209,in_domain_headline,peak,28.0,26.50734738661776,3,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0196,in_domain_headline,peak,35.5,26.80235398034334,3,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0201,in_domain_headline,peak,32.0,26.80235398034334,3,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0206,in_domain_headline,peak,28.0,26.80235398034334,3,False,water_kg_m3,
+CatBoost tuned (Part 4),S2.0__0093,in_domain_headline,peak,9.9,26.80365224457774,3,True,,
+CatBoost tuned (Part 4),M2.0__0094,in_domain_headline,peak,14.8,26.80365224457774,3,True,,
+CatBoost tuned (Part 4),L2.0__0095,in_domain_headline,peak,18.7,26.80365224457774,3,True,,
+CatBoost tuned (Part 4),U20-2%S__0047,in_domain_headline,peak,40.0,27.03975743103213,3,True,,
+CatBoost tuned (Part 4),U20-2%C__0051,in_domain_headline,peak,41.0,27.03975743103213,3,True,,
+CatBoost tuned (Part 4),U20-2%H__0055,OOD_diagnostic,peak,44.0,27.03975743103213,3,True,,
+CatBoost tuned (Part 4),SS-2.5__0084,OOD_diagnostic,peak,29.0,30.019006714148222,3,True,,
+CatBoost tuned (Part 4),SL-2.5__0088,OOD_diagnostic,peak,40.7,30.019006714148222,3,True,,
+CatBoost tuned (Part 4),HL-2.5__0092,OOD_diagnostic,peak,35.5,30.019006714148222,3,True,,
+CatBoost tuned (Part 4),U20-3%S__0048,OOD_diagnostic,peak,43.0,33.18681335715564,3,True,,
+CatBoost tuned (Part 4),U20-3%C__0052,OOD_diagnostic,peak,46.0,33.18681335715564,3,True,,
+CatBoost tuned (Part 4),U20-3%H__0056,OOD_diagnostic,peak,54.0,33.18681335715564,3,True,,
+CatBoost tuned (Part 4),S100-0.5__0070,in_domain_headline,MOR,6.1,15.479903236346049,2,True,,
+CatBoost tuned (Part 4),H100-0.5__0075,in_domain_headline,MOR,8.7,15.479903236346049,2,True,,
+CatBoost tuned (Part 4),X-B4__0118,OOD_diagnostic,peak,13.6,16.45161578360079,2,True,,
+CatBoost tuned (Part 4),X-B8__0122,OOD_diagnostic,peak,13.6,16.45161578360079,2,True,,
+CatBoost tuned (Part 4),S100-1.0__0071,in_domain_headline,MOR,11.3,16.582447409761286,2,True,,
+CatBoost tuned (Part 4),H100-1.0__0076,in_domain_headline,MOR,14.2,16.582447409761286,2,True,,
+CatBoost tuned (Part 4),X-B5__0119,OOD_diagnostic,peak,19.7,16.61698259961077,2,True,,
+CatBoost tuned (Part 4),X-B6__0120,OOD_diagnostic,peak,19.7,16.61698259961077,2,True,,
+CatBoost tuned (Part 4),C-S25-LP20__0286,in_domain_headline,MOR,12.0,17.59431178952121,2,True,,
+CatBoost tuned (Part 4),C-S25-LP20__0294,OOD_diagnostic,MOR,10.8,17.59431178952121,2,True,,
+CatBoost tuned (Part 4),C-S25-LP15__0285,in_domain_headline,MOR,14.2,18.242272433887003,2,True,,
+CatBoost tuned (Part 4),C-S25-LP15__0293,OOD_diagnostic,MOR,12.0,18.242272433887003,2,True,,
+CatBoost tuned (Part 4),C-S0-LP20__0282,in_domain_headline,MOR,12.0,18.56862560324583,2,True,,
+CatBoost tuned (Part 4),C-S0-LP20__0290,OOD_diagnostic,MOR,11.0,18.56862560324583,2,True,,
+CatBoost tuned (Part 4),C-S25-LP10__0284,in_domain_headline,MOR,14.5,19.65376405890447,2,True,,
+CatBoost tuned (Part 4),C-S25-LP10__0292,OOD_diagnostic,MOR,13.0,19.65376405890447,2,True,,
+CatBoost tuned (Part 4),S100-1.5__0072,in_domain_headline,MOR,14.4,19.719757199054776,2,True,,
+CatBoost tuned (Part 4),H100-1.5__0077,in_domain_headline,MOR,14.6,19.719757199054776,2,True,,
+CatBoost tuned (Part 4),C-S0-LP15__0281,in_domain_headline,MOR,14.3,19.88493230855031,2,True,,
+CatBoost tuned (Part 4),C-S0-LP15__0289,OOD_diagnostic,MOR,12.5,19.88493230855031,2,True,,
+CatBoost tuned (Part 4),C-S0-LP10__0280,in_domain_headline,MOR,15.0,20.16016489525134,2,True,,
+CatBoost tuned (Part 4),C-S0-LP10__0288,OOD_diagnostic,MOR,13.5,20.16016489525134,2,True,,
+CatBoost tuned (Part 4),noid__0165,in_domain_headline,peak,23.0,20.22017262993144,2,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0170,in_domain_headline,peak,22.0,20.22017262993144,2,False,water_kg_m3,
+CatBoost tuned (Part 4),VMA-0__0268,in_domain_headline,peak,20.0,20.464410068631004,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost tuned (Part 4),VMA-0.5__0269,in_domain_headline,peak,31.0,20.464410068631004,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost tuned (Part 4),C-S25-LP0__0283,in_domain_headline,MOR,15.8,20.7840489773096,2,True,,
+CatBoost tuned (Part 4),C-S25-LP0__0291,OOD_diagnostic,MOR,14.0,20.7840489773096,2,True,,
+CatBoost tuned (Part 4),T0-N__0141,in_domain_headline,peak,18.5,20.809654261977546,2,True,,
+CatBoost tuned (Part 4),T0-c__0142,OOD_diagnostic,peak,18.5,20.809654261977546,2,True,,
+CatBoost tuned (Part 4),C-S0-LP0__0279,in_domain_headline,MOR,15.8,20.983150035892027,2,True,,
+CatBoost tuned (Part 4),C-S0-LP0__0287,OOD_diagnostic,MOR,14.0,20.983150035892027,2,True,,
+CatBoost tuned (Part 4),noid__0181,in_domain_headline,peak,25.5,21.24895454131813,2,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0186,in_domain_headline,peak,21.0,21.24895454131813,2,False,water_kg_m3,
+CatBoost tuned (Part 4),S10-F10__0000,in_domain_headline,MOR,18.65,22.06374607010361,2,False,fly_ash_kg_m3;slag_kg_m3;sand_merged_kg_m3;superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost tuned (Part 4),S10-F8-G2__0001,in_domain_headline,MOR,18.6,22.06374607010361,2,False,fly_ash_kg_m3;slag_kg_m3;sand_merged_kg_m3;superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost tuned (Part 4),SFQF__0004,in_domain_headline,peak,29.0,22.25166007578945,2,True,,
+CatBoost tuned (Part 4),SFQF__0006,OOD_diagnostic,peak,35.0,22.25166007578945,2,True,,
+CatBoost tuned (Part 4),noid__0187,in_domain_headline,peak,22.8,22.33629649718929,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0192,in_domain_headline,peak,20.2,22.33629649718929,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0171,in_domain_headline,peak,22.3,23.030317296224812,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0176,in_domain_headline,peak,20.1,23.030317296224812,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),R0__0235,in_domain_headline,peak,24.7,23.06320392245984,2,True,,
+CatBoost tuned (Part 4),R0__0236,OOD_diagnostic,peak,38.2,23.06320392245984,2,True,,
+CatBoost tuned (Part 4),S100-2.0__0073,in_domain_headline,MOR,17.8,23.13600058751236,2,True,,
+CatBoost tuned (Part 4),H100-2.0__0078,in_domain_headline,MOR,16.5,23.13600058751236,2,True,,
+CatBoost tuned (Part 4),T0-N__0143,in_domain_headline,peak,29.5,25.32908949381026,2,True,,
+CatBoost tuned (Part 4),T0-c__0144,OOD_diagnostic,peak,30.05,25.32908949381026,2,True,,
+CatBoost tuned (Part 4),G-S40__0152,in_domain_headline,peak,31.3,26.05722025738737,2,True,,
+CatBoost tuned (Part 4),G-S40__0156,OOD_diagnostic,peak,29.7,26.05722025738737,2,True,,
+CatBoost tuned (Part 4),Steel-2.0 %__0261,in_domain_headline,peak,20.3,26.68899271422162,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost tuned (Part 4),Ref.__0263,in_domain_headline,peak,19.7,26.68899271422162,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+CatBoost tuned (Part 4),Control__0237,in_domain_headline,peak,21.5,26.822593534749785,2,True,,
+CatBoost tuned (Part 4),Control__0238,OOD_diagnostic,peak,24.9,26.822593534749785,2,True,,
+CatBoost tuned (Part 4),noid__0203,in_domain_headline,peak,26.0,27.189975368299148,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0208,in_domain_headline,peak,24.0,27.189975368299148,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),S100-2.5__0074,in_domain_headline,MOR,18.7,27.626205910354187,2,True,,
+CatBoost tuned (Part 4),H100-2.5__0079,in_domain_headline,MOR,15.8,27.626205910354187,2,True,,
+CatBoost tuned (Part 4),noid__0197,in_domain_headline,peak,35.0,27.78673894032133,2,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0202,in_domain_headline,peak,27.5,27.78673894032133,2,False,water_kg_m3,
+CatBoost tuned (Part 4),S4__0043,in_domain_headline,peak,23.0,28.587616379772317,2,False,cement_kg_m3;fly_ash_kg_m3;silica_fume_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3;steel_fiber_pct,steel_fiber_pct
+CatBoost tuned (Part 4),S5__0044,in_domain_headline,peak,22.0,28.587616379772317,2,False,cement_kg_m3;fly_ash_kg_m3;silica_fume_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3;steel_fiber_pct,steel_fiber_pct
+CatBoost tuned (Part 4),G-S20__0151,in_domain_headline,peak,30.0,30.36787452402013,2,True,,
+CatBoost tuned (Part 4),G-S20__0155,OOD_diagnostic,peak,28.0,30.36787452402013,2,True,,
+CatBoost tuned (Part 4),noid__0215,in_domain_headline,peak,32.5,30.72245447801519,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0220,in_domain_headline,peak,30.5,30.72245447801519,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0216,in_domain_headline,peak,32.0,30.897845169177906,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0221,in_domain_headline,peak,34.0,30.897845169177906,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),MH0__0067,OOD_diagnostic,peak,48.0,30.952569366751963,2,True,,
+CatBoost tuned (Part 4),MH5__0068,OOD_diagnostic,peak,46.0,30.952569366751963,2,True,,
+CatBoost tuned (Part 4),noid__0217,in_domain_headline,peak,34.0,31.121308656002977,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0222,in_domain_headline,peak,31.0,31.121308656002977,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0213,in_domain_headline,peak,34.5,31.26149455803995,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),noid__0218,in_domain_headline,peak,34.5,31.26149455803995,2,False,water_kg_m3,water_kg_m3
+CatBoost tuned (Part 4),G-S0__0150,in_domain_headline,peak,29.3,31.493607519239035,2,True,,
+CatBoost tuned (Part 4),G-S0__0154,OOD_diagnostic,peak,26.7,31.493607519239035,2,True,,
+CatBoost tuned (Part 4),noid__0214,in_domain_headline,peak,34.0,32.4910426137208,2,False,water_kg_m3,
+CatBoost tuned (Part 4),noid__0211,OOD_diagnostic,peak,44.0,32.4910426137208,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),M3__0245,in_domain_headline,peak,37.5,24.129798477237376,5,False,steel_fiber_pct,steel_fiber_pct
+ExtraTrees tuned (5.2),M3__0246,OOD_diagnostic,peak,46.0,24.129798477237376,5,False,steel_fiber_pct,steel_fiber_pct
+ExtraTrees tuned (5.2),M3__0247,OOD_diagnostic,peak,48.0,24.129798477237376,5,False,steel_fiber_pct,steel_fiber_pct
+ExtraTrees tuned (5.2),M3__0248,OOD_diagnostic,peak,56.0,24.129798477237376,5,False,steel_fiber_pct,steel_fiber_pct
+ExtraTrees tuned (5.2),M3__0249,OOD_diagnostic,peak,54.0,24.129798477237376,5,False,steel_fiber_pct,steel_fiber_pct
+ExtraTrees tuned (5.2),noid__0163,in_domain_headline,peak,24.5,22.167793926438875,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0168,in_domain_headline,peak,22.5,22.167793926438875,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0173,in_domain_headline,peak,22.5,22.167793926438875,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0178,in_domain_headline,peak,22.2,22.167793926438875,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0179,in_domain_headline,peak,28.5,22.32732644601345,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0184,in_domain_headline,peak,24.0,22.32732644601345,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0189,in_domain_headline,peak,22.5,22.32732644601345,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0194,in_domain_headline,peak,21.3,22.32732644601345,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0195,in_domain_headline,peak,37.5,26.853299145676,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0200,in_domain_headline,peak,31.5,26.853299145676,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0205,in_domain_headline,peak,30.0,26.853299145676,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0210,in_domain_headline,peak,27.0,26.853299145676,4,False,water_kg_m3,
+ExtraTrees tuned (5.2),M1__0239,in_domain_headline,peak,15.5,12.71860415496242,3,True,,
+ExtraTrees tuned (5.2),M1__0241,OOD_diagnostic,peak,15.5,12.71860415496242,3,True,,
+ExtraTrees tuned (5.2),M1__0243,OOD_diagnostic,peak,17.5,12.71860415496242,3,True,,
+ExtraTrees tuned (5.2),M2__0240,in_domain_headline,peak,17.0,16.11961606751666,3,True,,
+ExtraTrees tuned (5.2),M2__0242,OOD_diagnostic,peak,17.5,16.11961606751666,3,True,,
+ExtraTrees tuned (5.2),M2__0244,OOD_diagnostic,peak,19.0,16.11961606751666,3,True,,
+ExtraTrees tuned (5.2),X-B1__0115,OOD_diagnostic,peak,13.0,19.1160993481768,3,True,,
+ExtraTrees tuned (5.2),X-B2__0116,OOD_diagnostic,peak,15.6,19.1160993481768,3,True,,
+ExtraTrees tuned (5.2),X-B3__0117,OOD_diagnostic,peak,13.6,19.1160993481768,3,True,,
+ExtraTrees tuned (5.2),SFQ__0005,OOD_diagnostic,peak,7.0,19.413440152854356,3,True,,
+ExtraTrees tuned (5.2),SFQ__0007,OOD_diagnostic,peak,9.0,19.413440152854356,3,True,,
+ExtraTrees tuned (5.2),SFQ__0003,in_domain_headline,peak,17.0,19.41344015285436,3,True,,
+ExtraTrees tuned (5.2),SS-0.5__0081,OOD_diagnostic,peak,16.6,19.93055857135561,3,True,,
+ExtraTrees tuned (5.2),SL-0.5__0085,OOD_diagnostic,peak,24.4,19.93055857135561,3,True,,
+ExtraTrees tuned (5.2),HL-0.5__0089,OOD_diagnostic,peak,22.0,19.93055857135561,3,True,,
+ExtraTrees tuned (5.2),U20S__0045,in_domain_headline,peak,25.0,20.65841330980156,3,True,,
+ExtraTrees tuned (5.2),U20C__0049,in_domain_headline,peak,25.0,20.65841330980156,3,True,,
+ExtraTrees tuned (5.2),U20H__0053,in_domain_headline,peak,25.0,20.65841330980156,3,True,,
+ExtraTrees tuned (5.2),SS-1.0__0082,OOD_diagnostic,peak,30.0,20.91278257506575,3,True,,
+ExtraTrees tuned (5.2),SL-1.0__0086,OOD_diagnostic,peak,29.3,20.91278257506575,3,True,,
+ExtraTrees tuned (5.2),HL-1.0__0090,OOD_diagnostic,peak,27.4,20.91278257506575,3,True,,
+ExtraTrees tuned (5.2),LSF2__0097,in_domain_headline,peak,39.4,20.973583875070517,3,True,,
+ExtraTrees tuned (5.2),SSF2__0098,in_domain_headline,peak,30.3,20.973583875070517,3,True,,
+ExtraTrees tuned (5.2),HEF2__0099,in_domain_headline,peak,41.0,20.973583875070517,3,True,,
+ExtraTrees tuned (5.2),U20-1%S__0046,in_domain_headline,peak,30.0,21.68204510176192,3,True,,
+ExtraTrees tuned (5.2),U20-1%C__0050,in_domain_headline,peak,33.0,21.68204510176192,3,True,,
+ExtraTrees tuned (5.2),U20-1%H__0054,in_domain_headline,peak,38.0,21.68204510176192,3,True,,
+ExtraTrees tuned (5.2),noid__0164,in_domain_headline,peak,24.5,21.90495696908451,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0169,in_domain_headline,peak,22.0,21.90495696908451,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0174,in_domain_headline,peak,22.8,21.90495696908451,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0180,in_domain_headline,peak,26.5,22.507814334491982,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0185,in_domain_headline,peak,24.5,22.507814334491982,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0190,in_domain_headline,peak,22.8,22.507814334491982,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0183,in_domain_headline,peak,22.5,22.67473859267552,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0188,in_domain_headline,peak,22.0,22.67473859267552,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0193,in_domain_headline,peak,21.5,22.67473859267552,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),G-S60__0153,in_domain_headline,peak,30.5,22.727530297440797,3,True,,
+ExtraTrees tuned (5.2),G-S60__0157,OOD_diagnostic,peak,27.8,22.727530297440797,3,True,,
+ExtraTrees tuned (5.2),G-S60__0158,OOD_diagnostic,peak,28.5,22.727530297440797,3,True,,
+ExtraTrees tuned (5.2),noid__0167,in_domain_headline,peak,22.0,22.901214405522182,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0172,in_domain_headline,peak,21.5,22.901214405522182,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0177,in_domain_headline,peak,21.0,22.901214405522182,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),SS-1.5__0083,OOD_diagnostic,peak,32.1,23.743665983479527,3,True,,
+ExtraTrees tuned (5.2),SL-1.5__0087,OOD_diagnostic,peak,35.3,23.743665983479527,3,True,,
+ExtraTrees tuned (5.2),HL-1.5__0091,OOD_diagnostic,peak,33.8,23.743665983479527,3,True,,
+ExtraTrees tuned (5.2),G0__0254,in_domain_headline,peak,22.0,24.24267182003455,3,True,,
+ExtraTrees tuned (5.2),G0__0255,OOD_diagnostic,peak,31.5,24.24267182003455,3,True,,
+ExtraTrees tuned (5.2),G0__0256,OOD_diagnostic,peak,33.5,24.24267182003455,3,True,,
+ExtraTrees tuned (5.2),U20-2%H__0055,OOD_diagnostic,peak,44.0,25.818225141828087,3,True,,
+ExtraTrees tuned (5.2),U20-2%S__0047,in_domain_headline,peak,40.0,25.81822514182809,3,True,,
+ExtraTrees tuned (5.2),U20-2%C__0051,in_domain_headline,peak,41.0,25.81822514182809,3,True,,
+ExtraTrees tuned (5.2),noid__0199,in_domain_headline,peak,32.5,26.79281873709746,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0204,in_domain_headline,peak,27.5,26.79281873709746,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0209,in_domain_headline,peak,28.0,26.79281873709746,3,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0196,in_domain_headline,peak,35.5,26.95825102274495,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0201,in_domain_headline,peak,32.0,26.95825102274495,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0206,in_domain_headline,peak,28.0,26.95825102274495,3,False,water_kg_m3,
+ExtraTrees tuned (5.2),S2.0__0093,in_domain_headline,peak,9.9,27.47283078164165,3,True,,
+ExtraTrees tuned (5.2),M2.0__0094,in_domain_headline,peak,14.8,27.47283078164165,3,True,,
+ExtraTrees tuned (5.2),L2.0__0095,in_domain_headline,peak,18.7,27.47283078164165,3,True,,
+ExtraTrees tuned (5.2),SS-2.5__0084,OOD_diagnostic,peak,29.0,30.91776734533396,3,True,,
+ExtraTrees tuned (5.2),SL-2.5__0088,OOD_diagnostic,peak,40.7,30.91776734533396,3,True,,
+ExtraTrees tuned (5.2),HL-2.5__0092,OOD_diagnostic,peak,35.5,30.91776734533396,3,True,,
+ExtraTrees tuned (5.2),U20-3%S__0048,OOD_diagnostic,peak,43.0,30.953537062151213,3,True,,
+ExtraTrees tuned (5.2),U20-3%C__0052,OOD_diagnostic,peak,46.0,30.953537062151213,3,True,,
+ExtraTrees tuned (5.2),U20-3%H__0056,OOD_diagnostic,peak,54.0,30.953537062151213,3,True,,
+ExtraTrees tuned (5.2),noid__0215,in_domain_headline,peak,32.5,32.46768802407123,3,False,water_kg_m3;superplasticizer_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0219,in_domain_headline,peak,30.8,32.46768802407123,3,False,water_kg_m3;superplasticizer_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0220,in_domain_headline,peak,30.5,32.46768802407123,3,False,water_kg_m3;superplasticizer_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),S100-0.5__0070,in_domain_headline,MOR,6.1,17.808791523568374,2,True,,
+ExtraTrees tuned (5.2),H100-0.5__0075,in_domain_headline,MOR,8.7,17.808791523568374,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP20__0286,in_domain_headline,MOR,12.0,18.432070816079893,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP20__0294,OOD_diagnostic,MOR,10.8,18.432070816079893,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP20__0282,in_domain_headline,MOR,12.0,18.714494919181917,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP20__0290,OOD_diagnostic,MOR,11.0,18.71449491918192,2,True,,
+ExtraTrees tuned (5.2),S100-1.0__0071,in_domain_headline,MOR,11.3,18.783836744978345,2,True,,
+ExtraTrees tuned (5.2),H100-1.0__0076,in_domain_headline,MOR,14.2,18.783836744978345,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP15__0285,in_domain_headline,MOR,14.2,18.87662614871323,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP15__0293,OOD_diagnostic,MOR,12.0,18.87662614871323,2,True,,
+ExtraTrees tuned (5.2),X-B4__0118,OOD_diagnostic,peak,13.6,19.01868140604396,2,True,,
+ExtraTrees tuned (5.2),X-B8__0122,OOD_diagnostic,peak,13.6,19.01868140604396,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP15__0281,in_domain_headline,MOR,14.3,19.04719834863045,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP15__0289,OOD_diagnostic,MOR,12.5,19.04719834863045,2,True,,
+ExtraTrees tuned (5.2),X-B5__0119,OOD_diagnostic,peak,19.7,19.13559965323723,2,True,,
+ExtraTrees tuned (5.2),X-B6__0120,OOD_diagnostic,peak,19.7,19.13559965323723,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP10__0284,in_domain_headline,MOR,14.5,19.23571882912448,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP10__0292,OOD_diagnostic,MOR,13.0,19.23571882912448,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP10__0288,OOD_diagnostic,MOR,13.5,19.31302130516694,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP10__0280,in_domain_headline,MOR,15.0,19.313021305166945,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP0__0283,in_domain_headline,MOR,15.8,20.52285194193261,2,True,,
+ExtraTrees tuned (5.2),C-S25-LP0__0291,OOD_diagnostic,MOR,14.0,20.52285194193261,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP0__0279,in_domain_headline,MOR,15.8,20.573066843055685,2,True,,
+ExtraTrees tuned (5.2),C-S0-LP0__0287,OOD_diagnostic,MOR,14.0,20.573066843055692,2,True,,
+ExtraTrees tuned (5.2),S100-1.5__0072,in_domain_headline,MOR,14.4,21.199280394118656,2,True,,
+ExtraTrees tuned (5.2),H100-1.5__0077,in_domain_headline,MOR,14.6,21.199280394118656,2,True,,
+ExtraTrees tuned (5.2),SFQF__0004,in_domain_headline,peak,29.0,21.52407625011997,2,True,,
+ExtraTrees tuned (5.2),SFQF__0006,OOD_diagnostic,peak,35.0,21.52407625011998,2,True,,
+ExtraTrees tuned (5.2),noid__0165,in_domain_headline,peak,23.0,21.835363271953465,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0170,in_domain_headline,peak,22.0,21.835363271953465,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),T0-N__0141,in_domain_headline,peak,18.5,21.946974577041143,2,True,,
+ExtraTrees tuned (5.2),T0-c__0142,OOD_diagnostic,peak,18.5,21.946974577041143,2,True,,
+ExtraTrees tuned (5.2),noid__0181,in_domain_headline,peak,25.5,22.5333515572572,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0186,in_domain_headline,peak,21.0,22.5333515572572,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),Control__0238,OOD_diagnostic,peak,24.9,22.623638816401552,2,True,,
+ExtraTrees tuned (5.2),Control__0237,in_domain_headline,peak,21.5,22.62363881640156,2,True,,
+ExtraTrees tuned (5.2),noid__0187,in_domain_headline,peak,22.8,23.06689709419344,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0192,in_domain_headline,peak,20.2,23.06689709419344,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),S100-2.0__0073,in_domain_headline,MOR,17.8,23.116656811785745,2,True,,
+ExtraTrees tuned (5.2),H100-2.0__0078,in_domain_headline,MOR,16.5,23.116656811785745,2,True,,
+ExtraTrees tuned (5.2),VMA-0__0268,in_domain_headline,peak,20.0,23.301297311288263,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+ExtraTrees tuned (5.2),VMA-0.5__0269,in_domain_headline,peak,31.0,23.301297311288263,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+ExtraTrees tuned (5.2),noid__0171,in_domain_headline,peak,22.3,23.610808741151367,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0176,in_domain_headline,peak,20.1,23.610808741151367,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),R0__0235,in_domain_headline,peak,24.7,24.024129403977422,2,True,,
+ExtraTrees tuned (5.2),R0__0236,OOD_diagnostic,peak,38.2,24.024129403977422,2,True,,
+ExtraTrees tuned (5.2),G-S40__0152,in_domain_headline,peak,31.3,25.18480321429209,2,True,,
+ExtraTrees tuned (5.2),G-S40__0156,OOD_diagnostic,peak,29.7,25.18480321429209,2,True,,
+ExtraTrees tuned (5.2),T0-N__0143,in_domain_headline,peak,29.5,25.26866358173257,2,True,,
+ExtraTrees tuned (5.2),T0-c__0144,OOD_diagnostic,peak,30.05,25.26866358173257,2,True,,
+ExtraTrees tuned (5.2),Steel-2.0 %__0261,in_domain_headline,peak,20.3,25.84635765367616,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+ExtraTrees tuned (5.2),Ref.__0263,in_domain_headline,peak,19.7,25.84635765367616,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+ExtraTrees tuned (5.2),S100-2.5__0074,in_domain_headline,MOR,18.7,26.63147002565154,2,True,,
+ExtraTrees tuned (5.2),H100-2.5__0079,in_domain_headline,MOR,15.8,26.63147002565154,2,True,,
+ExtraTrees tuned (5.2),noid__0203,in_domain_headline,peak,26.0,26.751240782953708,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0208,in_domain_headline,peak,24.0,26.751240782953708,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0197,in_domain_headline,peak,35.0,27.09682933207356,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0202,in_domain_headline,peak,27.5,27.09682933207356,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),M8__0019,in_domain_headline,MOR,30.9,27.39704065809672,2,False,cement_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3,sand_merged_kg_m3
+ExtraTrees tuned (5.2),HSF 2__0066,in_domain_headline,peak,14.0,27.39704065809672,2,False,cement_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3,sand_merged_kg_m3
+ExtraTrees tuned (5.2),MH0__0067,OOD_diagnostic,peak,48.0,27.466391887942976,2,True,,
+ExtraTrees tuned (5.2),MH5__0068,OOD_diagnostic,peak,46.0,27.466391887942976,2,True,,
+ExtraTrees tuned (5.2),G-S20__0151,in_domain_headline,peak,30.0,29.960673006505857,2,True,,
+ExtraTrees tuned (5.2),G-S20__0155,OOD_diagnostic,peak,28.0,29.960673006505864,2,True,,
+ExtraTrees tuned (5.2),G-S0__0150,in_domain_headline,peak,29.3,32.06441190225994,2,True,,
+ExtraTrees tuned (5.2),G-S0__0154,OOD_diagnostic,peak,26.7,32.06441190225994,2,True,,
+ExtraTrees tuned (5.2),noid__0216,in_domain_headline,peak,32.0,32.50011023370873,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0221,in_domain_headline,peak,34.0,32.50011023370873,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0217,in_domain_headline,peak,34.0,32.65929936311393,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0222,in_domain_headline,peak,31.0,32.65929936311393,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0213,in_domain_headline,peak,34.5,32.886337578086,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0218,in_domain_headline,peak,34.5,32.886337578086,2,False,water_kg_m3,water_kg_m3
+ExtraTrees tuned (5.2),noid__0214,in_domain_headline,peak,34.0,33.17801803535246,2,False,water_kg_m3,
+ExtraTrees tuned (5.2),noid__0211,OOD_diagnostic,peak,44.0,33.17801803535246,2,False,water_kg_m3,
+XGBoost tuned (5.2),M3__0245,in_domain_headline,peak,37.5,21.032991,5,False,steel_fiber_pct,steel_fiber_pct
+XGBoost tuned (5.2),M3__0246,OOD_diagnostic,peak,46.0,21.032991,5,False,steel_fiber_pct,steel_fiber_pct
+XGBoost tuned (5.2),M3__0247,OOD_diagnostic,peak,48.0,21.032991,5,False,steel_fiber_pct,steel_fiber_pct
+XGBoost tuned (5.2),M3__0248,OOD_diagnostic,peak,56.0,21.032991,5,False,steel_fiber_pct,steel_fiber_pct
+XGBoost tuned (5.2),M3__0249,OOD_diagnostic,peak,54.0,21.032991,5,False,steel_fiber_pct,steel_fiber_pct
+XGBoost tuned (5.2),C-S25-LP15__0285,in_domain_headline,MOR,14.2,15.882912,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+XGBoost tuned (5.2),C-S25-LP20__0286,in_domain_headline,MOR,12.0,15.882912,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+XGBoost tuned (5.2),C-S25-LP15__0293,OOD_diagnostic,MOR,12.0,15.882912,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+XGBoost tuned (5.2),C-S25-LP20__0294,OOD_diagnostic,MOR,10.8,15.882912,4,False,cement_kg_m3;limestone_kg_m3;sand_merged_kg_m3,
+XGBoost tuned (5.2),P__0080,OOD_diagnostic,peak,14.4,18.243181,4,False,water_kg_m3;steel_fiber_pct,
+XGBoost tuned (5.2),SS-0.5__0081,OOD_diagnostic,peak,16.6,18.243181,4,False,water_kg_m3;steel_fiber_pct,
+XGBoost tuned (5.2),SL-0.5__0085,OOD_diagnostic,peak,24.4,18.243181,4,False,water_kg_m3;steel_fiber_pct,
+XGBoost tuned (5.2),HL-0.5__0089,OOD_diagnostic,peak,22.0,18.243181,4,False,water_kg_m3;steel_fiber_pct,
+XGBoost tuned (5.2),noid__0179,in_domain_headline,peak,28.5,20.777184,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0184,in_domain_headline,peak,24.0,20.777184,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0189,in_domain_headline,peak,22.5,20.777184,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0194,in_domain_headline,peak,21.3,20.777184,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0163,in_domain_headline,peak,24.5,21.077578,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0168,in_domain_headline,peak,22.5,21.077578,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0173,in_domain_headline,peak,22.5,21.077578,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0178,in_domain_headline,peak,22.2,21.077578,4,False,water_kg_m3,
+XGBoost tuned (5.2),MSF 0.75__0058,in_domain_headline,peak,7.4,21.124084,4,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+XGBoost tuned (5.2),MSF 1__0059,in_domain_headline,peak,7.7,21.124084,4,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+XGBoost tuned (5.2),HSF 0.5__0062,in_domain_headline,peak,10.7,21.124084,4,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+XGBoost tuned (5.2),HSF 0.75__0063,in_domain_headline,peak,12.5,21.124084,4,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+XGBoost tuned (5.2),noid__0195,in_domain_headline,peak,37.5,24.776585,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0200,in_domain_headline,peak,31.5,24.776585,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0205,in_domain_headline,peak,30.0,24.776585,4,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0210,in_domain_headline,peak,27.0,24.776585,4,False,water_kg_m3,
+XGBoost tuned (5.2),M1__0239,in_domain_headline,peak,15.5,10.960907,3,True,,
+XGBoost tuned (5.2),M1__0241,OOD_diagnostic,peak,15.5,10.960907,3,True,,
+XGBoost tuned (5.2),M1__0243,OOD_diagnostic,peak,17.5,10.960907,3,True,,
+XGBoost tuned (5.2),M2__0240,in_domain_headline,peak,17.0,12.533977,3,True,,
+XGBoost tuned (5.2),M2__0242,OOD_diagnostic,peak,17.5,12.533977,3,True,,
+XGBoost tuned (5.2),M2__0244,OOD_diagnostic,peak,19.0,12.533977,3,True,,
+XGBoost tuned (5.2),N100-0__0069,in_domain_headline,peak,12.6,15.180832,3,False,steel_fiber_pct,
+XGBoost tuned (5.2),S100-0.5__0070,in_domain_headline,MOR,6.1,15.180832,3,False,steel_fiber_pct,
+XGBoost tuned (5.2),H100-0.5__0075,in_domain_headline,MOR,8.7,15.180832,3,False,steel_fiber_pct,
+XGBoost tuned (5.2),X-B1__0115,OOD_diagnostic,peak,13.0,16.044394,3,True,,
+XGBoost tuned (5.2),X-B2__0116,OOD_diagnostic,peak,15.6,16.044394,3,True,,
+XGBoost tuned (5.2),X-B3__0117,OOD_diagnostic,peak,13.6,16.044394,3,True,,
+XGBoost tuned (5.2),SFQ__0003,in_domain_headline,peak,17.0,17.453459,3,True,,
+XGBoost tuned (5.2),SFQ__0005,OOD_diagnostic,peak,7.0,17.453459,3,True,,
+XGBoost tuned (5.2),SFQ__0007,OOD_diagnostic,peak,9.0,17.453459,3,True,,
+XGBoost tuned (5.2),SS-1.0__0082,OOD_diagnostic,peak,30.0,18.227463,3,True,,
+XGBoost tuned (5.2),SL-1.0__0086,OOD_diagnostic,peak,29.3,18.227463,3,True,,
+XGBoost tuned (5.2),HL-1.0__0090,OOD_diagnostic,peak,27.4,18.227463,3,True,,
+XGBoost tuned (5.2),LSF2__0097,in_domain_headline,peak,39.4,18.514212,3,True,,
+XGBoost tuned (5.2),SSF2__0098,in_domain_headline,peak,30.3,18.514212,3,True,,
+XGBoost tuned (5.2),HEF2__0099,in_domain_headline,peak,41.0,18.514212,3,True,,
+XGBoost tuned (5.2),U20S__0045,in_domain_headline,peak,25.0,19.406431,3,True,,
+XGBoost tuned (5.2),U20C__0049,in_domain_headline,peak,25.0,19.406431,3,True,,
+XGBoost tuned (5.2),U20H__0053,in_domain_headline,peak,25.0,19.406431,3,True,,
+XGBoost tuned (5.2),noid__0180,in_domain_headline,peak,26.5,20.596725,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0185,in_domain_headline,peak,24.5,20.596725,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0190,in_domain_headline,peak,22.8,20.596725,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0164,in_domain_headline,peak,24.5,20.89712,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0169,in_domain_headline,peak,22.0,20.89712,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0174,in_domain_headline,peak,22.8,20.89712,3,False,water_kg_m3,
+XGBoost tuned (5.2),U20-1%S__0046,in_domain_headline,peak,30.0,21.32718,3,True,,
+XGBoost tuned (5.2),U20-1%C__0050,in_domain_headline,peak,33.0,21.32718,3,True,,
+XGBoost tuned (5.2),U20-1%H__0054,in_domain_headline,peak,38.0,21.32718,3,True,,
+XGBoost tuned (5.2),G0__0254,in_domain_headline,peak,22.0,21.41379,3,True,,
+XGBoost tuned (5.2),G0__0255,OOD_diagnostic,peak,31.5,21.41379,3,True,,
+XGBoost tuned (5.2),G0__0256,OOD_diagnostic,peak,33.5,21.41379,3,True,,
+XGBoost tuned (5.2),noid__0165,in_domain_headline,peak,23.0,21.48277,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0166,in_domain_headline,peak,22.5,21.48277,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0170,in_domain_headline,peak,22.0,21.48277,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0181,in_domain_headline,peak,25.5,21.52852,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0182,in_domain_headline,peak,25.0,21.52852,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0186,in_domain_headline,peak,21.0,21.52852,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),S10-F10__0000,in_domain_headline,MOR,18.65,21.807745,3,False,fly_ash_kg_m3;slag_kg_m3;sand_merged_kg_m3;superplasticizer_kg_m3,superplasticizer_kg_m3
+XGBoost tuned (5.2),S10-F8-G2__0001,in_domain_headline,MOR,18.6,21.807745,3,False,fly_ash_kg_m3;slag_kg_m3;sand_merged_kg_m3;superplasticizer_kg_m3,superplasticizer_kg_m3
+XGBoost tuned (5.2),S10-F6-G4__0002,in_domain_headline,MOR,18.5,21.807745,3,False,fly_ash_kg_m3;slag_kg_m3;sand_merged_kg_m3;superplasticizer_kg_m3,superplasticizer_kg_m3
+XGBoost tuned (5.2),G-S60__0153,in_domain_headline,peak,30.5,23.386381,3,True,,
+XGBoost tuned (5.2),G-S60__0157,OOD_diagnostic,peak,27.8,23.386381,3,True,,
+XGBoost tuned (5.2),G-S60__0158,OOD_diagnostic,peak,28.5,23.386381,3,True,,
+XGBoost tuned (5.2),SS-1.5__0083,OOD_diagnostic,peak,32.1,24.458591,3,True,,
+XGBoost tuned (5.2),SL-1.5__0087,OOD_diagnostic,peak,35.3,24.458591,3,True,,
+XGBoost tuned (5.2),HL-1.5__0091,OOD_diagnostic,peak,33.8,24.458591,3,True,,
+XGBoost tuned (5.2),S2.0__0093,in_domain_headline,peak,9.9,24.459911,3,True,,
+XGBoost tuned (5.2),M2.0__0094,in_domain_headline,peak,14.8,24.459911,3,True,,
+XGBoost tuned (5.2),L2.0__0095,in_domain_headline,peak,18.7,24.459911,3,True,,
+XGBoost tuned (5.2),noid__0196,in_domain_headline,peak,35.5,24.596127,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0201,in_domain_headline,peak,32.0,24.596127,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0206,in_domain_headline,peak,28.0,24.596127,3,False,water_kg_m3,
+XGBoost tuned (5.2),noid__0197,in_domain_headline,peak,35.0,26.471315,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0198,in_domain_headline,peak,34.0,26.471315,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0202,in_domain_headline,peak,27.5,26.471315,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),U20-2%S__0047,in_domain_headline,peak,40.0,26.816824,3,True,,
+XGBoost tuned (5.2),U20-2%C__0051,in_domain_headline,peak,41.0,26.816824,3,True,,
+XGBoost tuned (5.2),U20-2%H__0055,OOD_diagnostic,peak,44.0,26.816824,3,True,,
+XGBoost tuned (5.2),noid__0183,in_domain_headline,peak,22.5,28.192577,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0188,in_domain_headline,peak,22.0,28.192577,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0193,in_domain_headline,peak,21.5,28.192577,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0167,in_domain_headline,peak,22.0,28.492971,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0172,in_domain_headline,peak,21.5,28.492971,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0177,in_domain_headline,peak,21.0,28.492971,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0199,in_domain_headline,peak,32.5,29.471333,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0204,in_domain_headline,peak,27.5,29.471333,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0209,in_domain_headline,peak,28.0,29.471333,3,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),SS-2.5__0084,OOD_diagnostic,peak,29.0,32.41077,3,True,,
+XGBoost tuned (5.2),SL-2.5__0088,OOD_diagnostic,peak,40.7,32.41077,3,True,,
+XGBoost tuned (5.2),HL-2.5__0092,OOD_diagnostic,peak,35.5,32.41077,3,True,,
+XGBoost tuned (5.2),noid__0212,in_domain_headline,peak,36.5,33.095665,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0214,in_domain_headline,peak,34.0,33.095665,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),noid__0211,OOD_diagnostic,peak,44.0,33.095665,3,False,water_kg_m3;superplasticizer_kg_m3,
+XGBoost tuned (5.2),U20-3%S__0048,OOD_diagnostic,peak,43.0,34.183395,3,True,,
+XGBoost tuned (5.2),U20-3%C__0052,OOD_diagnostic,peak,46.0,34.183395,3,True,,
+XGBoost tuned (5.2),U20-3%H__0056,OOD_diagnostic,peak,54.0,34.183395,3,True,,
+XGBoost tuned (5.2),UHPC2-0__0129,in_domain_headline,peak,12.0,11.713964,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),UHPC2-0.5__0130,in_domain_headline,peak,14.0,11.713964,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),UHPC3-0__0135,in_domain_headline,peak,17.0,14.292521,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),UHPC3-0.5__0136,in_domain_headline,peak,17.5,14.292521,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),S100-1.0__0071,in_domain_headline,MOR,11.3,15.4596405,2,True,,
+XGBoost tuned (5.2),H100-1.0__0076,in_domain_headline,MOR,14.2,15.4596405,2,True,,
+XGBoost tuned (5.2),X-B4__0118,OOD_diagnostic,peak,13.6,15.895281,2,True,,
+XGBoost tuned (5.2),X-B8__0122,OOD_diagnostic,peak,13.6,15.895281,2,True,,
+XGBoost tuned (5.2),X-B5__0119,OOD_diagnostic,peak,19.7,15.992695,2,True,,
+XGBoost tuned (5.2),X-B6__0120,OOD_diagnostic,peak,19.7,15.992695,2,True,,
+XGBoost tuned (5.2),S100-1.5__0072,in_domain_headline,MOR,14.4,16.617676,2,True,,
+XGBoost tuned (5.2),H100-1.5__0077,in_domain_headline,MOR,14.6,16.617676,2,True,,
+XGBoost tuned (5.2),UHPC1-0__0123,in_domain_headline,peak,18.0,16.682287,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),UHPC1-0.5__0124,in_domain_headline,peak,20.0,16.682287,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),C-S25-LP10__0284,in_domain_headline,MOR,14.5,17.498098,2,True,,
+XGBoost tuned (5.2),C-S25-LP10__0292,OOD_diagnostic,MOR,13.0,17.498098,2,True,,
+XGBoost tuned (5.2),C-S0-LP15__0281,in_domain_headline,MOR,14.3,18.158287,2,True,,
+XGBoost tuned (5.2),C-S0-LP15__0289,OOD_diagnostic,MOR,12.5,18.158287,2,True,,
+XGBoost tuned (5.2),C-S0-LP20__0282,in_domain_headline,MOR,12.0,18.164473,2,True,,
+XGBoost tuned (5.2),C-S0-LP20__0290,OOD_diagnostic,MOR,11.0,18.164473,2,True,,
+XGBoost tuned (5.2),C-S0-LP10__0280,in_domain_headline,MOR,15.0,18.556343,2,True,,
+XGBoost tuned (5.2),C-S0-LP10__0288,OOD_diagnostic,MOR,13.5,18.556343,2,True,,
+XGBoost tuned (5.2),C-S25-LP0__0283,in_domain_headline,MOR,15.8,18.871038,2,True,,
+XGBoost tuned (5.2),C-S25-LP0__0291,OOD_diagnostic,MOR,14.0,18.871038,2,True,,
+XGBoost tuned (5.2),T0-N__0141,in_domain_headline,peak,18.5,19.498974,2,True,,
+XGBoost tuned (5.2),T0-c__0142,OOD_diagnostic,peak,18.5,19.498974,2,True,,
+XGBoost tuned (5.2),SFQF__0004,in_domain_headline,peak,29.0,20.139666,2,True,,
+XGBoost tuned (5.2),SFQF__0006,OOD_diagnostic,peak,35.0,20.139666,2,True,,
+XGBoost tuned (5.2),R0__0235,in_domain_headline,peak,24.7,20.144884,2,True,,
+XGBoost tuned (5.2),R0__0236,OOD_diagnostic,peak,38.2,20.144884,2,True,,
+XGBoost tuned (5.2),C-S0-LP0__0279,in_domain_headline,MOR,15.8,21.074715,2,True,,
+XGBoost tuned (5.2),C-S0-LP0__0287,OOD_diagnostic,MOR,14.0,21.074715,2,True,,
+XGBoost tuned (5.2),S100-2.0__0073,in_domain_headline,MOR,17.8,21.27084,2,True,,
+XGBoost tuned (5.2),H100-2.0__0078,in_domain_headline,MOR,16.5,21.27084,2,True,,
+XGBoost tuned (5.2),VMA-0__0268,in_domain_headline,peak,20.0,21.920528,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+XGBoost tuned (5.2),VMA-0.5__0269,in_domain_headline,peak,31.0,21.920528,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+XGBoost tuned (5.2),T0-N__0143,in_domain_headline,peak,29.5,21.934685,2,True,,
+XGBoost tuned (5.2),T0-c__0144,OOD_diagnostic,peak,30.05,21.934685,2,True,,
+XGBoost tuned (5.2),MSF 1.5__0060,in_domain_headline,peak,7.9,22.63715,2,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+XGBoost tuned (5.2),HSF 1__0064,in_domain_headline,peak,13.2,22.63715,2,False,sand_merged_kg_m3;steel_fiber_pct,sand_merged_kg_m3
+XGBoost tuned (5.2),Ref.-no fiber__0257,in_domain_headline,peak,13.7,24.321829,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),Steel-0.5 %__0258,in_domain_headline,peak,14.9,24.321829,2,False,steel_fiber_pct,
+XGBoost tuned (5.2),Steel-2.0 %__0261,in_domain_headline,peak,20.3,25.421778,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+XGBoost tuned (5.2),Ref.__0263,in_domain_headline,peak,19.7,25.421778,2,False,superplasticizer_kg_m3,superplasticizer_kg_m3
+XGBoost tuned (5.2),MH0__0067,OOD_diagnostic,peak,48.0,26.310898,2,True,,
+XGBoost tuned (5.2),MH5__0068,OOD_diagnostic,peak,46.0,26.310898,2,True,,
+XGBoost tuned (5.2),G-S40__0152,in_domain_headline,peak,31.3,26.945425,2,True,,
+XGBoost tuned (5.2),G-S40__0156,OOD_diagnostic,peak,29.7,26.945425,2,True,,
+XGBoost tuned (5.2),Control__0237,in_domain_headline,peak,21.5,28.085476,2,True,,
+XGBoost tuned (5.2),Control__0238,OOD_diagnostic,peak,24.9,28.085476,2,True,,
+XGBoost tuned (5.2),S100-2.5__0074,in_domain_headline,MOR,18.7,28.22532,2,True,,
+XGBoost tuned (5.2),H100-2.5__0079,in_domain_headline,MOR,15.8,28.22532,2,True,,
+XGBoost tuned (5.2),noid__0187,in_domain_headline,peak,22.8,28.273222,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0192,in_domain_headline,peak,20.2,28.273222,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0171,in_domain_headline,peak,22.3,28.573616,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0176,in_domain_headline,peak,20.1,28.573616,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0203,in_domain_headline,peak,26.0,29.551977,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0208,in_domain_headline,peak,24.0,29.551977,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),M8__0019,in_domain_headline,MOR,30.9,29.69942,2,False,cement_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3,sand_merged_kg_m3
+XGBoost tuned (5.2),HSF 2__0066,in_domain_headline,peak,14.0,29.69942,2,False,cement_kg_m3;sand_merged_kg_m3;water_kg_m3;superplasticizer_kg_m3,sand_merged_kg_m3
+XGBoost tuned (5.2),noid__0213,in_domain_headline,peak,34.5,30.603868,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0218,in_domain_headline,peak,34.5,30.603868,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0215,in_domain_headline,peak,32.5,30.727215,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0220,in_domain_headline,peak,30.5,30.727215,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0216,in_domain_headline,peak,32.0,30.77968,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0221,in_domain_headline,peak,34.0,30.77968,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0217,in_domain_headline,peak,34.0,30.78433,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),noid__0222,in_domain_headline,peak,31.0,30.78433,2,False,water_kg_m3,water_kg_m3
+XGBoost tuned (5.2),G-S20__0151,in_domain_headline,peak,30.0,32.72753,2,True,,
+XGBoost tuned (5.2),G-S20__0155,OOD_diagnostic,peak,28.0,32.72753,2,True,,
+XGBoost tuned (5.2),G-S0__0150,in_domain_headline,peak,29.3,34.826363,2,True,,
+XGBoost tuned (5.2),G-S0__0154,OOD_diagnostic,peak,26.7,34.826363,2,True,,

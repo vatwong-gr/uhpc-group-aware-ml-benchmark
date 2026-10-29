@@ -1,0 +1,79 @@
+{
+  "created": "2026-10-29T13:16:52",
+  "purpose": "R2 6f: Tier B-FS records that still share a prediction after C0",
+  "rule": "predictions equal to 9 decimals; inputs compared on COMMON12; 'beyond V1 range' = every value of the differing input lies outside the V1 ff min-max",
+  "v1_ff_range": {
+    "cement_kg_m3": {
+      "min": 317.0,
+      "max": 1079.0
+    },
+    "fly_ash_kg_m3": {
+      "min": 0.0,
+      "max": 475.0
+    },
+    "slag_kg_m3": {
+      "min": 0.0,
+      "max": 475.0
+    },
+    "silica_fume_kg_m3": {
+      "min": 0.0,
+      "max": 270.0
+    },
+    "nano_silica_kg_m3": {
+      "min": 0.0,
+      "max": 43.7
+    },
+    "limestone_kg_m3": {
+      "min": 0.0,
+      "max": 272.9
+    },
+    "quartz_powder_kg_m3": {
+      "min": 0.0,
+      "max": 175.9
+    },
+    "sand_merged_kg_m3": {
+      "min": 816.0,
+      "max": 1503.401361
+    },
+    "water_kg_m3": {
+      "min": 144.0,
+      "max": 228.0
+    },
+    "superplasticizer_kg_m3": {
+      "min": 8.027211,
+      "max": 52.0
+    },
+    "steel_fiber_pct": {
+      "min": 0.0,
+      "max": 3.0
+    },
+    "curing_days": {
+      "min": 1,
+      "max": 730
+    }
+  },
+  "sources": {
+    "CatBoost tuned (Part 4)": {
+      "file": "runs\\r2_part4\\predictions_intervals.csv",
+      "sha256": "dd97805e644a27acb0ad42c6d6fa2e4ff38a2c114fdca7a719f21e88c952db17"
+    },
+    "XGBoost tuned (5.2)": {
+      "file": "runs\\r2_part5_2\\XGBoost\\predictions_intervals.csv",
+      "sha256": "6960d4232c2b4acdb5f19c4b2f6189cb5233e34599d097560a286122c4964867"
+    },
+    "ExtraTrees tuned (5.2)": {
+      "file": "runs\\r2_part5_2\\ExtraTrees\\predictions_intervals.csv",
+      "sha256": "87d3802bc7a8b805e1c0b55af0217675f1a3fb877af9dca0f1020c1c58390352"
+    },
+    "CatBoost R1 defaults (5.2)": {
+      "file": "runs\\r2_part5_2\\CatBoost_R1default\\predictions_intervals.csv",
+      "sha256": "4bd2a7003ba3e9a5f0062fa801b764959e7de4c53b4e26202235c4abcd0e2220"
+    }
+  },
+  "git": {
+    "commit": "f743282d78536444c78782ddaf61c0db16556c18",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
