@@ -1,0 +1,100 @@
+{
+  "created": "2026-10-29T12:57:15",
+  "purpose": "R2 Part 5.2b: conformal results across 75/25 calibration-split seeds",
+  "bases": [
+    "CatBoost",
+    "XGBoost",
+    "ExtraTrees"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "varied": "seed of the group-wise 75/25 proper-training / calibration split only",
+  "fixed": {
+    "outer_folds": "GroupKFold(5), no shuffle",
+    "inner_tuning": "GroupKFold(3) on the 75 % part",
+    "model_random_state": 42
+  },
+  "grids": {
+    "CatBoost": {
+      "model__depth": [
+        4,
+        6,
+        8
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__l2_leaf_reg": [
+        1,
+        5
+      ]
+    },
+    "XGBoost": {
+      "model__max_depth": [
+        3,
+        5,
+        7
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__subsample": [
+        0.8,
+        1.0
+      ],
+      "model__reg_lambda": [
+        1.0,
+        5.0
+      ]
+    },
+    "ExtraTrees": {
+      "model__max_depth": [
+        null,
+        10,
+        20
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  "grids_source": {
+    "file": "runs\\r2_part4\\run_config.json",
+    "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+    "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410"
+  },
+  "seed42_reference": {
+    "CatBoost": "runs/r2_part4/coverage_summary.csv",
+    "XGBoost": "runs/r2_part5_2/XGBoost/coverage_summary.csv",
+    "ExtraTrees": "runs/r2_part5_2/ExtraTrees/coverage_summary.csv"
+  },
+  "corrections": {
+    "C0_C1_C4_C5": "load time (data_prep.R2_CORRECTIONS = True)",
+    "C6": {
+      "file": "tierC_targets_C6.csv",
+      "sha256": "1febce3b6fdc32d80d32bbc1dcc4545a40550c2b45aadc5b0d9e31e9f8228b9f"
+    }
+  },
+  "cpu_threads": 16,
+  "minutes_total": 31.0,
+  "git": {
+    "commit": "98bc0d124d9ed51498d391d78b530ff97cce26e8",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
