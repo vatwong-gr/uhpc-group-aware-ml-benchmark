@@ -1,0 +1,22 @@
+variable,rounding_step,rule,distinct_exact_fc,distinct_rounded_fc,distinct_exact_ff,distinct_rounded_ff,drops_out
+cement_kg_m3,10.0,nearest 10 kg/m3,79,49,58,36,False
+cement_strength_mpa,exact,exact (category),3,3,3,3,False
+cement_type_code,exact,exact (category),2,2,2,2,False
+cement_class_code,exact,exact (category),2,2,2,2,False
+fly_ash_kg_m3,10.0,nearest 10 kg/m3,11,9,12,9,False
+slag_kg_m3,10.0,nearest 10 kg/m3,17,14,10,7,False
+silica_fume_kg_m3,10.0,nearest 10 kg/m3,43,24,31,17,False
+nano_silica_kg_m3,10.0,nearest 10 kg/m3,27,5,21,5,False
+limestone_kg_m3,10.0,nearest 10 kg/m3,18,13,11,6,False
+sand_kg_m3,10.0,nearest 10 kg/m3,73,48,60,38,False
+coarse_agg_kg_m3,10.0,nearest 10 kg/m3,15,12,9,7,False
+max_agg_size_mm,1.0,nearest 1 mm,14,7,11,6,False
+quartz_powder_kg_m3,10.0,nearest 10 kg/m3,7,6,3,2,False
+water_kg_m3,10.0,nearest 10 kg/m3,49,14,42,10,False
+superplasticizer_kg_m3,10.0,nearest 10 kg/m3,61,5,54,5,False
+ps_fiber_pct,0.5,nearest 0.5 %,9,5,6,5,False
+ps_fiber_dia_um,1.0,nearest 1 um (native unit; 0.05 mm = 50 um would merge values),3,3,3,3,False
+ps_fiber_len_mm,1.0,nearest 1 mm,3,3,3,3,False
+steel_fiber_pct,0.5,nearest 0.5 %,8,7,8,7,False
+steel_fiber_dia_mm,0.05,nearest 0.05 mm,7,4,7,4,False
+steel_fiber_len_mm,1.0,nearest 1 mm,10,10,10,10,False
