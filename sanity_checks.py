@@ -49,6 +49,8 @@ EXPECTED_CORRECTED = {
     "Tier C MSU fc rows": 11,         # unchanged
     "Tier C MSU ff rows": 11,         # unchanged
 }
+# 5.5 (--as-published): V1 without C1 and C5; the other sets keep their corrections
+EXPECTED_AS_PUBLISHED = {**EXPECTED_CORRECTED, "V1 fc rows": 618, "V1 fc groups": 199}
 VALID_TARGETS = set(SHEETS)
 COVERAGE_LO, COVERAGE_HI = 0.85, 0.95
 
@@ -98,7 +100,7 @@ def load_corrected() -> dict:
             "msu_fc": dp.load_msu("fc"), "msu_ff": dp.load_msu("ff")}
 
 
-def check_corrected_counts(data: dict) -> None:
+def check_corrected_counts(data: dict, expected_counts: dict, label: str) -> None:
     v1, malik = data["v1"], data["malik"]
     got = {
         "V1 fc rows": len(v1["fc"]),
@@ -112,8 +114,8 @@ def check_corrected_counts(data: dict) -> None:
         "Tier C MSU fc rows": len(data["msu_fc"]),
         "Tier C MSU ff rows": len(data["msu_ff"]),
     }
-    for name, expected in EXPECTED_CORRECTED.items():
-        report(f"corrected {name}", got[name] == expected, f"{got[name]}, expected {expected}")
+    for name, expected in expected_counts.items():
+        report(f"{label} {name}", got[name] == expected, f"{got[name]}, expected {expected}")
 
 
 def check_folds(sheets: dict, folds_path: str | None) -> None:
@@ -223,12 +225,18 @@ def main() -> int:
     ap.add_argument("--folds", default=None, help="results/fold_assignments.csv")
     ap.add_argument("--intervals", default=None, help="results/predictions_intervals.csv")
     ap.add_argument("--metrics", default=None, help="results/cv_metrics.csv")
+    ap.add_argument("--as-published", action="store_true",
+                    help="5.5: V1 as published (C1 and C5 off), e.g. to check 5.5's fold file")
     args = ap.parse_args()
 
     sheets = load_sheets(args.data)          # raw file, read-only
     check_row_counts(sheets)
+    dp.V1_AS_PUBLISHED = args.as_published
     corrected = load_corrected()             # as the pipeline sees it
-    check_corrected_counts(corrected)
+    if args.as_published:
+        check_corrected_counts(corrected, EXPECTED_AS_PUBLISHED, "as-published")
+    else:
+        check_corrected_counts(corrected, EXPECTED_CORRECTED, "corrected")
     check_folds(corrected["v1"], args.folds)
     check_intervals(args.intervals)
     check_metrics(args.metrics)
