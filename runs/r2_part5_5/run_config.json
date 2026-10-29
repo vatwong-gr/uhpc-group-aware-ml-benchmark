@@ -1,0 +1,88 @@
+{
+  "created": "2026-10-29T17:29:21",
+  "purpose": "R2 Part 5.5: group benchmark on V1 as published (no C1, no C5)",
+  "as_published": true,
+  "corrections_off_for_V1": [
+    "C1",
+    "C5"
+  ],
+  "rows": {
+    "fc": 618,
+    "ff": 316
+  },
+  "algorithms": [
+    "CatBoost",
+    "XGBoost",
+    "ExtraTrees",
+    "Stack"
+  ],
+  "benchmark": {
+    "split": "group",
+    "features": "FULL",
+    "outer": "GroupKFold(5)",
+    "inner": "GroupKFold(3)"
+  },
+  "grids": {
+    "CatBoost": {
+      "model__depth": [
+        4,
+        6,
+        8
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__l2_leaf_reg": [
+        1,
+        5
+      ]
+    },
+    "XGBoost": {
+      "model__max_depth": [
+        3,
+        5,
+        7
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__subsample": [
+        0.8,
+        1.0
+      ],
+      "model__reg_lambda": [
+        1.0,
+        5.0
+      ]
+    },
+    "ExtraTrees": {
+      "model__max_depth": [
+        null,
+        10,
+        20
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  "grids_source": {
+    "file": "runs\\r2_part4\\run_config.json",
+    "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+    "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410"
+  },
+  "xgboost_n_jobs": 4,
+  "seed": 42,
+  "cpu_threads": 16,
+  "minutes_total": 2.6,
+  "git": {
+    "commit": "6ea9b9c1d7ef02930f40d36a25aca98a8a501f12",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}

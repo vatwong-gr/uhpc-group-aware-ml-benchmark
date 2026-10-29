@@ -1,0 +1,9 @@
+target,algorithm,seconds
+fc,CatBoost,48.8
+fc,XGBoost,12.1
+fc,ExtraTrees,14.8
+fc,Stack,12.3
+ff,CatBoost,37.0
+ff,XGBoost,9.0
+ff,ExtraTrees,12.0
+ff,Stack,11.3
