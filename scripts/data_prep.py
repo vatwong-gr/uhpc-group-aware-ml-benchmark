@@ -40,6 +40,9 @@ TIERBFS_FILE = "TierBFS_external_test_cmd60.xlsx"
 # time only; the data files are never modified. R2_CORRECTIONS = False gives the
 # data as published (R1 behaviour) for the sensitivity runs.
 R2_CORRECTIONS = True
+# 5.5 (answer of 20 Oct): V1 as published, i.e. C1 and C5 off for the training
+# data only. Set by the 5.5 runner's --as-published option; off by default.
+V1_AS_PUBLISHED = False
 STEEL_KG_PER_VOLPCT = 78.5                 # C0: 7850 kg/m3 / 100 -> kg/m3 per 1 vol% steel
 C1_FROM, C1_TO = 8.0, 8 * 2400 / 7800      # C1: mass % of concrete (2400) -> vol % of steel (7800)
 C1_EXPECTED = {"fc": 41, "ff": 29}         # C1: rows with steel_fiber_pct == 8.0 (data_flag ok)
@@ -156,7 +159,7 @@ def load_training(target: str, verify: bool = True) -> pd.DataFrame:
         print(f"[data_prep]   flag breakdown: "
               f"{ {k: int(v) for k, v in flags.items() if k != 'ok'} }")
 
-    if R2_CORRECTIONS:
+    if R2_CORRECTIONS and not V1_AS_PUBLISHED:
         # C1 (DATA_CORRECTIONS_R2, [PI-NUMBER-CMD297-1]): fibre 8.0 recorded as
         # mass % of concrete -> 8 x 2400 / 7800 vol % of steel (fc 41, ff 29 rows)
         hit = df["steel_fiber_pct"] == C1_FROM
@@ -213,7 +216,8 @@ def get_groups(df: pd.DataFrame, target: str) -> pd.Series:
 
     n_groups = group_id.nunique()
     max_family = group_id.value_counts().max()
-    expected = EXPECTED_GROUPS if R2_CORRECTIONS else EXPECTED_GROUPS_PUBLISHED
+    corrected = R2_CORRECTIONS and not V1_AS_PUBLISHED
+    expected = EXPECTED_GROUPS if corrected else EXPECTED_GROUPS_PUBLISHED
     if target in expected and n_groups != expected[target]:
         raise AssertionError(
             f"{target}: {n_groups} groups found, spec expects "
