@@ -28,8 +28,10 @@ from sklearn.model_selection import GroupKFold, KFold, GridSearchCV
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 
-def _outer_splitter(split_mode: str, n_splits: int, seed: int):
+def _outer_splitter(split_mode: str, n_splits: int, seed: int, group_shuffle: bool = False):
     if split_mode == "group":
+        if group_shuffle:   # R2 5.4: repeated grouped CV, one shuffle per seed
+            return GroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
         return GroupKFold(n_splits=n_splits)
     if split_mode == "random":
         return KFold(n_splits=n_splits, shuffle=True, random_state=seed)
@@ -53,7 +55,7 @@ def _collect_predictions(out, X, y_te, pred, test_idx, target, split_mode,
 def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
                   size_config="FULL", n_splits=5, tune=False, inner_splits=3,
                   seed=42, numeric_cols=None, categorical_cols=None,
-                  include_stacking=False, predictions_out=None):
+                  include_stacking=False, predictions_out=None, group_shuffle=False):
     """
     Run every algorithm through the outer CV under one split mode.
 
@@ -72,6 +74,9 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
     y_true, y_pred) so a leaderboard cell can be traced back to the rows that
     produced it. Left as None the function behaves exactly as before.
 
+    group_shuffle: if True, the group arm shuffles groups with `seed`
+    (GroupKFold(shuffle=True), R2 5.4). False, the default, keeps the fixed folds.
+
     per_fold_df columns: target, algorithm, split_mode, size_config,
       outer_fold, status, n_test, R2, RMSE, MAE, best_params, error
     """
@@ -80,7 +85,7 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
     # strings "full"/"nosize", not the internal config keys FULL/NO_SIZE.
     contract_size = {"FULL": "full", "NO_SIZE": "nosize"}.get(size_config, size_config.lower())
     size_config = contract_size
-    splitter = _outer_splitter(split_mode, n_splits, seed)
+    splitter = _outer_splitter(split_mode, n_splits, seed, group_shuffle)
     split_args = (X, y, groups) if split_mode == "group" else (X, y)
     folds = list(splitter.split(*split_args))
 
