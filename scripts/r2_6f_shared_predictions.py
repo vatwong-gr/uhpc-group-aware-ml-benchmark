@@ -52,7 +52,8 @@ def shared_groups(intervals, inputs, v1):
 
 
 def summary(rows, setup):
-    groups = rows.groupby("y_pred").agg(n=("row_id", "size"), identical=("inputs_identical", "first"),
+    # same rounded key as shared_groups(), so tie noise cannot split a group
+    groups = rows.groupby(rows.y_pred.round(DECIMALS)).agg(n=("row_id", "size"), identical=("inputs_identical", "first"),
                                         beyond=("differing_inputs_beyond_v1_range", "first"))
     differ = groups[~groups.identical]
     return {"setup": setup, "records_sharing": len(rows), "groups": len(groups),
