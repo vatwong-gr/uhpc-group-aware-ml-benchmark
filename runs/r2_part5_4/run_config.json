@@ -1,0 +1,200 @@
+{
+  "created": "2026-10-30T04:57:05",
+  "purpose": "R2 Part 5.4: repeated CV, paired grouped and random arms (protocol 5.4)",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "outer": {
+    "group": "GroupKFold(5, shuffle=True, random_state=seed)",
+    "random": "KFold(5, shuffle=True, random_state=seed)"
+  },
+  "inner": {
+    "group": "GroupKFold(3)",
+    "random": "KFold(3, shuffle=True, random_state=seed)"
+  },
+  "model_random_state": 42,
+  "features": "FULL",
+  "algorithms": 10,
+  "grids": {
+    "Ridge": {
+      "model__alpha": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ]
+    },
+    "ElasticNet": {
+      "model__alpha": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "model__l1_ratio": [
+        0.2,
+        0.5,
+        0.8
+      ]
+    },
+    "SVR": {
+      "model__regressor__C": [
+        0.1,
+        1,
+        10,
+        100,
+        1000
+      ],
+      "model__regressor__epsilon": [
+        0.01,
+        0.05,
+        0.1,
+        0.2,
+        0.5
+      ],
+      "model__regressor__gamma": [
+        "scale",
+        0.01,
+        0.1,
+        1.0
+      ]
+    },
+    "RandomForest": {
+      "model__max_depth": [
+        null,
+        10,
+        20
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    },
+    "ExtraTrees": {
+      "model__max_depth": [
+        null,
+        10,
+        20
+      ],
+      "model__min_samples_leaf": [
+        1,
+        2,
+        5
+      ]
+    },
+    "MLP": {
+      "model__regressor__hidden_layer_sizes": [
+        [
+          64
+        ],
+        [
+          128
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          64
+        ]
+      ],
+      "model__regressor__alpha": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "model__regressor__learning_rate_init": [
+        0.001,
+        0.01
+      ]
+    },
+    "XGBoost": {
+      "model__max_depth": [
+        3,
+        5,
+        7
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__subsample": [
+        0.8,
+        1.0
+      ],
+      "model__reg_lambda": [
+        1.0,
+        5.0
+      ]
+    },
+    "LightGBM": {
+      "model__max_depth": [
+        3,
+        5,
+        -1
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__num_leaves": [
+        15,
+        31
+      ],
+      "model__reg_lambda": [
+        0.0,
+        5.0
+      ]
+    },
+    "CatBoost": {
+      "model__depth": [
+        4,
+        6,
+        8
+      ],
+      "model__learning_rate": [
+        0.03,
+        0.1
+      ],
+      "model__l2_leaf_reg": [
+        1,
+        5
+      ]
+    }
+  },
+  "grids_source": {
+    "file": "runs\\r2_part4\\run_config.json",
+    "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+    "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410"
+  },
+  "grid_edge_rule": "not applied again (protocol answer 4)",
+  "reproduction_check": {
+    "reference": "Part 4 cv_summary.csv, random / FULL",
+    "seed": 42,
+    "tolerance_R2": 0.001,
+    "largest_abs_diff": 2.220446049250313e-16
+  },
+  "corrections": "C0-C6 at load time (data_prep.R2_CORRECTIONS = True)",
+  "xgboost_n_jobs": 4,
+  "cpu_threads": 16,
+  "minutes_total": 182.7,
+  "git": {
+    "commit": "fa58c80d43ceb372e25e34b733e7a69d238aa507",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
