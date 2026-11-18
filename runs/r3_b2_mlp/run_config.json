@@ -1,0 +1,98 @@
+{
+  "created": "2026-11-18T16:52:07",
+  "purpose": "R3 B2: MLP with the alpha grid extended upward (review point 9)",
+  "protocol": "PROTOCOL_R3_points5_9.md (17 Nov 2026), readings B10.1-11 and the clarifications of 17 Nov",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "targets": [
+    "fc",
+    "ff"
+  ],
+  "outer": {
+    "group": "GroupKFold(5, shuffle=True, random_state=seed)",
+    "random": "KFold(5, shuffle=True, random_state=seed)"
+  },
+  "inner": {
+    "group": "GroupKFold(3)",
+    "random": "KFold(3, shuffle=True, random_state=seed)"
+  },
+  "model_random_state": 42,
+  "features": "FULL",
+  "grid": {
+    "model__regressor__hidden_layer_sizes": [
+      [
+        64
+      ],
+      [
+        128
+      ],
+      [
+        64,
+        64
+      ],
+      [
+        128,
+        64
+      ]
+    ],
+    "model__regressor__alpha": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "model__regressor__learning_rate_init": [
+      0.001,
+      0.01
+    ]
+  },
+  "grid_base": {
+    "file": "runs\\r2_part4\\run_config.json",
+    "sha256": "03e0c1040db3d0d76a881662c7d75468055ea967abc5869b53b32a7f01c00e7b",
+    "part4_commit": "a0e6fafa30ced17952924921d81c5db258d50410"
+  },
+  "fold_check": {
+    "reference": "runs\\r2_part5_4\\fold_assignments.csv",
+    "rows_differing": 0
+  },
+  "limitation_rule": "alpha = 100.0 chosen in >= 3 of 5 folds of a repeat, counted per arm; met if either arm meets it (clarification 1, 17 Nov)",
+  "limitation_met": false,
+  "run": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "scikit-learn": "1.9.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "xgboost": "3.3.0",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "quantile-forest": null,
+      "torch": null,
+      "tabpfn": null
+    },
+    "device": "cpu",
+    "cpu_threads": 16
+  },
+  "minutes_total": 14.0,
+  "git": {
+    "commit": "005fb3379f7cc91608e2c23d16ae137fe78e448a",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
