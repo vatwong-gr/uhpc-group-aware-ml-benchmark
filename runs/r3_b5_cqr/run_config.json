@@ -1,0 +1,83 @@
+{
+  "created": "2026-11-19T02:06:01",
+  "purpose": "R3 B5: conformalised quantile regression (review point 5)",
+  "protocol": "PROTOCOL_R3_points5_9.md (17 Nov 2026), readings B10.1-11 and the clarifications of 17 Nov",
+  "bases": [
+    "CatBoost",
+    "XGBoost",
+    "ExtraTrees"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "quantile_levels": [
+    0.05,
+    0.95
+  ],
+  "tuned_settings": "runs\\r2_part5_2b/conformal_fits.csv, refitted without grid search",
+  "refit_check": {
+    "reference": "runs\\r2_part5_2b/predictions_intervals.csv",
+    "tolerance": 1e-09,
+    "largest_abs_diff": 8.526512829121202e-14
+  },
+  "quantile_models": {
+    "CatBoost": "tuned settings, 500 iterations, loss_function Quantile:alpha=q, one model per level",
+    "XGBoost": "tuned settings, 500 trees, objective reg:quantileerror, quantile_alpha=q, n_jobs 4, one model per level",
+    "ExtraTrees": "quantile_forest.ExtraTreesQuantileRegressor, n_estimators 400, tuned max_depth and min_samples_leaf, default_quantiles [0.05, 0.95], one forest for both levels, default interpolation",
+    "random_state": 42,
+    "inputs": "the base pipeline's preprocessing (one-hot categorical)"
+  },
+  "calibration": {
+    "split": "group_safe_calibration_split, calib_size 0.25, split seed",
+    "alpha": 0.1,
+    "quantile": "ceil((n+1)(1-alpha))/n, method higher"
+  },
+  "score": "E = max(qlo - y, y - qhi)",
+  "interval": "[qlo - Qhat, qhi + Qhat]",
+  "crossing": "sorted where qlo > qhi; counted on calibration and evaluation records separately",
+  "y_pred": "the refitted point model (used for R2 / RMSE / MAE and the refit check)",
+  "out_of_fold_step": "none (clarification 3)",
+  "standard_reference": "runs\\r2_part5_2b predictions_intervals.csv, unchanged (reading 11)",
+  "fly_ash_groups": "CV tier, joined by row_id: > 30 kg/m3 vs none (reading 10)",
+  "clarifications": {
+    "1": "B2 limitation rule counted per arm; met if either arm meets it",
+    "2": "B5 crossed quantiles sorted on calibration and evaluation records, counted separately",
+    "3": "B10 reading 5 (out-of-fold base models) applies to B3 only",
+    "4": "B5 quantile models random_state 42",
+    "5": "fly-ash subgroup width = median over runs of the within-run mean width; reported over the 30 runs (3 bases x 10 seeds) and per base over its 10 runs"
+  },
+  "run": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "scikit-learn": "1.9.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "xgboost": "3.3.0",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "quantile-forest": "1.5.0",
+      "torch": null,
+      "tabpfn": null
+    },
+    "device": "cpu",
+    "cpu_threads": 16
+  },
+  "minutes_total": 15.6,
+  "git": {
+    "commit": "554bde820caeef0135bd365b5f1d19d36b5f4faa",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
