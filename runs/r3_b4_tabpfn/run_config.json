@@ -1,0 +1,104 @@
+{
+  "created": "2026-11-19T23:36:55",
+  "purpose": "R3 B4: TabPFN as an additional baseline (review point 9)",
+  "protocol": "PROTOCOL_R3_points5_9.md (17 Nov 2026), readings B10.1-11 and the clarifications of 17 Nov",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "targets": [
+    "fc",
+    "ff"
+  ],
+  "outer": {
+    "group": "GroupKFold(5, shuffle=True, random_state=seed)",
+    "random": "KFold(5, shuffle=True, random_state=seed)"
+  },
+  "model": "tabpfn.TabPFNRegressor, default settings; random_state = repeat seed; device as below",
+  "tabpfn_version": "10.2.0",
+  "random_state": "repeat seed",
+  "model_params": {
+    "auto_scale_n_estimators": "True",
+    "average_before_softmax": "auto",
+    "categorical_features_indices": "None",
+    "device": "cuda",
+    "differentiable_input": "False",
+    "enable_torch_compile": "False",
+    "eval_metric": "None",
+    "fit_mode": "fit_preprocessors",
+    "group_col": "None",
+    "ignore_pretraining_limits": "False",
+    "inference_config": "None",
+    "inference_precision": "auto",
+    "keep_cache_on_device": "True",
+    "kv_cache_precision": "None",
+    "memory_saving_mode": "auto",
+    "model_path": "auto",
+    "n_estimators": "auto",
+    "n_jobs": "None",
+    "n_preprocessing_jobs": "1",
+    "presets": "None",
+    "show_progress_bar": "False",
+    "softmax_temperature": "auto",
+    "tuning_config": "None"
+  },
+  "tuning": "none",
+  "target_transform": "none",
+  "features": "FULL",
+  "inputs": "tree-ensemble preprocessing: numeric passthrough, one-hot categorical as numeric (reading 6)",
+  "weights": {
+    "name": "TabPFN-3.5",
+    "file": "tabpfn-v3.5-20260909.safetensors",
+    "sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+    "committed": false
+  },
+  "licence": {
+    "file": "tabpfn_licence.txt",
+    "sha256": "78af6a500ca5602989be557d81d242eeec06f28facdd887a125824666eb4e4f9"
+  },
+  "fold_check": {
+    "reference": "runs\\r2_part5_4\\fold_assignments.csv",
+    "rows_differing": 0
+  },
+  "device": {
+    "device": "cuda",
+    "cuda_available": true,
+    "torch_cuda": "12.6",
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "gpu_memory_gb": 4.0,
+    "peak_memory_gb": 1.52
+  },
+  "run": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "scikit-learn": "1.9.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "xgboost": "3.3.0",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "quantile-forest": null,
+      "torch": "2.14.1+cu126",
+      "tabpfn": "10.2.0"
+    },
+    "device": "cuda",
+    "cpu_threads": 16
+  },
+  "minutes_total": 26.9,
+  "git": {
+    "commit": "346a33b3df681b41d698822f82285e3d414712e2",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
