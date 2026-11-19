@@ -1,0 +1,81 @@
+{
+  "created": "2026-11-19T16:53:47",
+  "purpose": "R3 B3: normalised-score split conformal (review point 5)",
+  "protocol": "PROTOCOL_R3_points5_9.md (17 Nov 2026), readings B10.1-11 and the clarifications of 17 Nov",
+  "bases": [
+    "CatBoost",
+    "XGBoost",
+    "ExtraTrees"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "tuned_settings": "runs\\r2_part5_2b/conformal_fits.csv, refitted without grid search",
+  "refit_check": {
+    "reference": "runs\\r2_part5_2b/predictions_intervals.csv",
+    "tolerance": 1e-09,
+    "largest_abs_diff": 8.526512829121202e-14
+  },
+  "calibration": {
+    "split": "group_safe_calibration_split, calib_size 0.25, split seed",
+    "alpha": 0.1,
+    "quantile": "ceil((n+1)(1-alpha))/n, method higher"
+  },
+  "difficulty_model": {
+    "estimator": "ExtraTreesRegressor",
+    "n_estimators": 500,
+    "min_samples_leaf": 5,
+    "n_jobs": 1,
+    "random_state": "split seed",
+    "target": "|out-of-fold residual|, unshuffled GroupKFold(5) on the exact-composition groups of the proper-training part, tuned settings of the same R2 fit (reading 5)",
+    "inputs": "the base pipeline's fitted preprocessed matrix (reading 3)",
+    "floor": "5th percentile of its predictions on the proper-training records (reading 2)"
+  },
+  "extratrees_n_jobs": "1 for the base regressor, its out-of-fold clones and sigma (clarification 6)",
+  "score": "|y - yhat| / sigma(x)",
+  "interval": "yhat +/- qhat * sigma(x)",
+  "standard_reference": "runs\\r2_part5_2b predictions_intervals.csv, unchanged (reading 11)",
+  "fly_ash_groups": "CV tier, joined by row_id: > 30 kg/m3 vs none (reading 10)",
+  "clarifications": {
+    "1": "B2 limitation rule counted per arm; met if either arm meets it",
+    "2": "B5 crossed quantiles sorted on calibration and evaluation records, counted separately",
+    "3": "B10 reading 5 (out-of-fold base models) applies to B3 only",
+    "4": "B5 quantile models random_state 42",
+    "5": "fly-ash subgroup width = median over runs of the within-run mean width; reported over the 30 runs (3 bases x 10 seeds) and per base over its 10 runs",
+    "6": "B3: n_jobs = 1 for every ExtraTrees estimator (base regressor and sigma), so that sigma is repeatable; supersedes B10 reading 4 for B3"
+  },
+  "run": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "scikit-learn": "1.9.0",
+      "numpy": "2.4.6",
+      "pandas": "3.0.3",
+      "scipy": "1.18.0",
+      "xgboost": "3.3.0",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "quantile-forest": null,
+      "torch": null,
+      "tabpfn": null
+    },
+    "device": "cpu",
+    "cpu_threads": 16
+  },
+  "minutes_total": 257.9,
+  "git": {
+    "commit": "d793d8c82f5399474de3793139aea6335b9b2328",
+    "branch": "ml01-r2",
+    "dirty": false,
+    "uncommitted": []
+  }
+}
