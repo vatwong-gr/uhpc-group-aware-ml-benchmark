@@ -6,9 +6,10 @@ R2. A difficulty model sigma(x) is fitted on the out-of-fold absolute residuals
 of the base model (unshuffled GroupKFold(5) inside the proper-training part,
 same tuned settings), floored at the 5th percentile of its proper-training
 predictions. Scores |y - yhat| / sigma on the calibration part give qhat, and the
-interval is yhat +/- qhat * sigma.
+interval is yhat +/- qhat * sigma. Every ExtraTrees estimator (base regressor and
+sigma) runs with n_jobs = 1 so that sigma repeats exactly (clarification 6).
 
-    python -m scripts.run_r3_b3_normalised --out runs/r3_b3_normalised
+    python -m scripts.run_r3_b3_normalised --out runs/r3_b3_normalised_nj1
 """
 
 import argparse
@@ -29,7 +30,7 @@ from scripts.r3_common import PROTOCOL, SEEDS, run_info
 from scripts.revision_provenance import record_environment, require_clean
 
 METHOD = "split_conformal_normalised"
-DIFFICULTY = {"n_estimators": 500, "min_samples_leaf": 5, "n_jobs": -1}
+DIFFICULTY = {"n_estimators": 500, "min_samples_leaf": 5, "n_jobs": 1}
 OOF_FOLDS = 5
 FLOOR_PCT = 5
 
@@ -44,6 +45,8 @@ def oof_abs_residuals(pipe, X, y, groups):
 
 def normalised(fit, base, seed, params, reference):
     pipe = R.tuned_pipeline(base, fit.X, params)
+    if base == "ExtraTrees":
+        pipe.set_params(model__n_jobs=1)
     proper, calib = R.split(fit, seed)
     Xp, yp, gp = fit.X.iloc[proper], fit.y.iloc[proper], fit.groups[proper]
     model = clone(pipe).fit(Xp, yp)
@@ -132,6 +135,7 @@ def main():
                              "inputs": "the base pipeline's fitted preprocessed matrix (reading 3)",
                              "floor": f"{FLOOR_PCT}th percentile of its predictions on the proper-training "
                                       "records (reading 2)"},
+        "extratrees_n_jobs": "1 for the base regressor, its out-of-fold clones and sigma (clarification 6)",
         "score": "|y - yhat| / sigma(x)", "interval": "yhat +/- qhat * sigma(x)",
         "standard_reference": f"{REP.R2_RUN} predictions_intervals.csv, unchanged (reading 11)",
         "fly_ash_groups": "CV tier, joined by row_id: > 30 kg/m3 vs none (reading 10)",

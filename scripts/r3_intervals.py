@@ -26,7 +26,7 @@ from scripts.run_r2_part4 import SEED
 R2_RUN = Path("runs/r2_part5_2b")
 BASES = ("CatBoost", "XGBoost", "ExtraTrees")
 REFIT_TOL = 1e-9
-# KUCSC clarifications of 17-18 Nov, recorded in each run_config.json
+# KUCSC clarifications of 17-19 Nov, recorded in each run_config.json
 CLARIFICATIONS = {
     "1": "B2 limitation rule counted per arm; met if either arm meets it",
     "2": "B5 crossed quantiles sorted on calibration and evaluation records, counted separately",
@@ -34,6 +34,8 @@ CLARIFICATIONS = {
     "4": "B5 quantile models random_state 42",
     "5": "fly-ash subgroup width = median over runs of the within-run mean width; reported over the 30 "
          "runs (3 bases x 10 seeds) and per base over its 10 runs",
+    "6": "B3: n_jobs = 1 for every ExtraTrees estimator (base regressor and sigma), so that sigma is "
+         "repeatable; supersedes B10 reading 4 for B3",
 }
 
 
