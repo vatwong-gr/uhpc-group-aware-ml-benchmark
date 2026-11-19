@@ -1,0 +1,5 @@
+seed,target,split_mode,algorithm,seconds
+42,fc,group,TabPFN,48.9
+42,fc,random,TabPFN,46.0
+42,ff,group,TabPFN,26.4
+42,ff,random,TabPFN,26.0
