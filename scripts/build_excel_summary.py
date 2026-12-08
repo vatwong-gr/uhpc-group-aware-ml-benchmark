@@ -99,7 +99,7 @@ def build(run_dir):
             return
         ws = wb.create_sheet(f"OptimismGap_{target}")
         ws["A1"] = f"{target.upper()} — Optimism gap (flagship): random-split minus GroupKFold R²"; ws["A1"].font = TITLE
-        ws["A2"] = "gap = random R² − group R² (full). Larger ⇒ more leakage-inflation."; ws["A2"].font = SUB
+        ws["A2"] = "gap = random R² − group R² (full). Larger ⇒ larger optimism of the random split."; ws["A2"].font = SUB
         heads = ["Algorithm", "GroupKFold R2", "Random split R2", "optimism gap"]
         for c, h in enumerate(heads, 1):
             cell = ws.cell(4, c, h); cell.font = HFONT; cell.fill = HFILL; cell.border = BORDER

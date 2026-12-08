@@ -161,7 +161,7 @@ def fig_leaderboard(summary, target, out_dir):
             error_kw=dict(ecolor=C_NEUTRAL, capsize=3, lw=1))
     ax.set_yticks(y); ax.set_yticklabels(d.algorithm)
     ax.set_xlabel("R²  (GroupKFold, mean ± SD across folds)")
-    ax.set_title(f"{TARGET_LABEL[target]} — algorithm leaderboard (leakage-safe)")
+    ax.set_title(f"{TARGET_LABEL[target]} — algorithm leaderboard (group-aware GroupKFold)")
     ax.set_xlim(min(0, d.R2_mean.min() - 0.05), 1.0)
     for yi, v in zip(y, d.R2_mean):
         ax.text(v + 0.01, yi, f"{v:.3f}", va="center", fontsize=8, color="#333")
@@ -215,7 +215,7 @@ def fig_size_ablation(summary, target, out_dir):
     ax.set_xticks(x); ax.set_xticklabels(algos, rotation=40, ha="right", fontsize=8)
     ax.set_ylabel("R²  (GroupKFold)")
     ax.set_title(f"{TARGET_LABEL[target]} — size-feature ablation "
-                 f"(near-equal bars ⇒ size is not a leakage shortcut)")
+                 f"(near-equal bars ⇒ the score does not rest on the specimen-size inputs)")
     ax.legend(frameon=False, fontsize=8)
     _style(ax)
     return _save(fig, out_dir / f"size_ablation_{target}.png")

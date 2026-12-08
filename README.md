@@ -1,8 +1,8 @@
 # RPC-ML-2026
 
-**Machine Learning Prediction of the Mechanical Properties of Fly Ash
-Reactive Powder Concrete: A Leakage-Safe Multi-Algorithm Benchmark with
-Conformal Uncertainty Quantification** (Paper P_ML01)
+**Group-Aware Machine Learning Benchmark for Mechanical Properties of
+Ultra-High-Performance Concrete with Conformal Uncertainty Quantification**
+(Results in Engineering)
 
 Dhruv Melwani (KUCSC) · Krit Chaimoon (MSU) · Kittisak Lathong (MSU) ·
 Vatwong Greepala (KUCSC, corresponding)
@@ -28,7 +28,7 @@ Two properties are predicted, as two independent models:
 
 ---
 
-## Why "leakage-safe" matters (the core idea)
+## Why group-aware splitting matters (the core idea)
 
 One concrete recipe is often tested several times (different ages, specimen
 sizes). Those rows all describe the **same mixture**. If you split data into

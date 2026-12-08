@@ -6,7 +6,7 @@ later runs. Contents:
 
 ## cv_metrics.csv — the raw per-fold record
 One row = one algorithm on one outer fold. Columns:
-- `target` (fc/ff), `algorithm`, `split_mode` (group = leakage-safe;
+- `target` (fc/ff), `algorithm`, `split_mode` (group = group-aware GroupKFold;
   random = the deliberately naive arm), `size_config` (FULL/NO_SIZE),
   `outer_fold` (0–4)
 - `status` — OK, or FAILED with the error message in `error`
@@ -20,7 +20,7 @@ Per (target × algorithm × split_mode × config): mean and **sample** standard
 deviation (ddof=1) of each metric across the 5 outer folds, plus `n_failed`
 so any failure surfaces in the summary too. Sorted by RMSE within target.
 Reading example: `fc | LightGBM | group | R2_mean 0.910 | R2_sd 0.042`
-means: across 5 leakage-safe folds, LightGBM explained on average 91% of
+means: across 5 grouped folds, LightGBM explained on average 91% of
 strength variance, ±4.2 points fold-to-fold.
 
 ## fold_assignments.csv — the audit trail for grouping
