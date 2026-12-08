@@ -22,6 +22,7 @@ Rules:
 | MSU_RPC_2026_v1schema.xlsx | 5be206a1b7b929f620ccdf5d28b9f40bf33499f58a8ff85831fe81a66ca714cc | verified vs e-mail fragment |
 | Marani810_testready_v1schema.xlsx | bb3b76f96dfb18de0dbfbb05145e2d4a67586397d89230902bf6af9496739768 | verified vs e-mail fragment (start + end) |
 | TierBFS_external_test_cmd60.xlsx | e6d304e44aaca9478745ca3d76c79c36239729a1676016a52488c9272d03aed0 | Malik Tier B-FS ff external test (301 rows); self-computed on receipt 2026-07-23 |
+| tierC_targets_C6.csv | ee09e7ef089b8c4790f6a3487ccaca7572c5382ead222b229a2624d1f1abc9a3 | Tier C targets: 28-day mean strengths of the eleven experimental mixtures; published form, kept in this repository (`data/raw/`) |
 
 ## Not used in Paper 1 (listed for completeness)
 
