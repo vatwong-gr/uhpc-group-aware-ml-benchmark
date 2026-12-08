@@ -61,15 +61,27 @@ def _empirical_coverage(y_true, lo, hi):
 
 def _conformal_quantile(residuals, alpha):
     """
-    Finite-sample split-conformal quantile of absolute residuals.
+    Calibration quantile of the non-conformity scores, as used for every
+    interval reported in the article.
 
-    Uses the level ceil((n+1)(1-alpha)) / n rather than a plain (1-alpha)
-    quantile. This is the standard finite-sample correction that guarantees
-    marginal coverage >= 1-alpha for split conformal; on small calibration
-    sets a plain quantile slightly under-covers. If the corrected level
-    exceeds 1 (very small n), the interval is unbounded in theory -> we
-    return the max residual as the tightest finite width available and the
-    caller can flag it. (professor 2026-07-26)
+    With n scores and k = ceil((n+1)(1-alpha)), the function evaluates
+    np.quantile at level k/n with method="higher". NumPy's "higher" rule
+    takes the sorted value at 0-based index ceil((n-1)*k/n), so the
+    function returns
+      - the (k+1)-th smallest score when k < n  (n >= 19 at alpha = 0.10),
+      - the largest score when k >= n           (level >= 1).
+
+    The minimal split-conformal choice is the k-th smallest score. For
+    k < n the value returned here is one rank above it: the intervals are
+    slightly wider and the marginal guarantee, coverage >= 1-alpha, holds
+    with a small margin (slightly conservative). For k = n the two
+    coincide. For k > n (n <= 8 at alpha = 0.10) split conformal has no
+    finite quantile; the largest score is returned as the tightest finite
+    width, and no coverage guarantee is claimed for that case.
+
+    The article states this rule in Supplementary Eq. (S4.2):
+    q = r_(min(k+1, n)). Behaviour unchanged; only this description was
+    corrected after acceptance.
     """
     residuals = np.asarray(residuals, dtype=float)
     n = len(residuals)
