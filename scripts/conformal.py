@@ -1,34 +1,18 @@
 """
 conformal.py  (M3 -- conformal prediction intervals)
 ----------------------------------------------------
-Wraps a trained regressor in SPLIT conformal prediction intervals.
+The intervals of the article use two functions of this module only:
+group_safe_calibration_split (the group-wise 75/25 split) and
+_conformal_quantile (the calibration quantile, computed in NumPy). They
+are called from scripts/r2_conformal.py and scripts/r3_intervals.py. One
+quantile is pooled over all calibration records of a target and fit; no
+calibration per fly-ash band is applied. The MAPIE path and the per-band
+path further down are those of the first version of the pipeline
+(run.py --conformal, scripts/predict_tiers.py) and of the archived runs
+made with it; the intervals reported in the article do not use them.
 
-WHY SPLIT (and not CV+/Jackknife+):
-  Split conformal gives the clean 1 - alpha coverage guarantee (90% at
-  alpha=0.10). MAPIE's CrossConformalRegressor / JackknifeAfterBootstrap
-  guarantee only 1 - 2*alpha in the worst case (= 80% here). Using the
-  wrong one would silently invalidate every "90%" claim in the paper.
-  We therefore use mapie.regression.SplitConformalRegressor explicitly,
-  and every output records method="split_conformal" + guarantee level so
-  the claim is auditable. (Requirement, professor 2026-07-22.)
-
-GROUP SAFETY:
-  The calibration set is carved out of the training data GROUP-WISE: a
-  mixture (group_id) is either entirely in proper-train or entirely in
-  calibration, never split. If it straddled, the model would half-know
-  the calibration mixtures, the measured errors would be too small, and
-  the intervals would come out falsely narrow. GroupShuffleSplit enforces
-  this.
-
-MONDRIAN (group-conditional) CALIBRATION:
-  Plain conformal gives 90% coverage ON AVERAGE, which can hide e.g. 97%
-  at low fly-ash and 80% at high fly-ash. Mondrian calibration computes a
-  SEPARATE interval width within each fly-ash band, so ~90% holds ACROSS
-  the FA range -- important because high-FA is the low-carbon regime that
-  matters most. Implemented as one split-conformal calibration per band.
-
-This module returns tidy per-row records shaped for the M4 output
-contract (predictions_intervals.csv): target, tier, row_id, y_true,
+This module returns tidy per-row records in the layout of
+predictions_intervals.csv: target, tier, row_id, y_true,
 y_pred, lo, hi, method, alpha, plus fa_band for the Mondrian variant.
 """
 
@@ -40,7 +24,7 @@ from sklearn.model_selection import GroupShuffleSplit
 from mapie.regression import SplitConformalRegressor
 
 METHOD_NAME = "split_conformal"          # recorded in every output row
-GUARANTEE = "1-alpha (split conformal)"  # the honest guarantee label
+GUARANTEE = "1-alpha (split conformal)"  # the guarantee label recorded in every output row
 
 
 @dataclass
@@ -165,7 +149,7 @@ def conformal_plain(estimator, X_train, y_train, groups_train,
 
 def _fa_band(fa_values, edges=(15.0, 30.0)):
     """
-    Map fly-ash replacement % to a band label. Default edges split into
+    Map fly-ash content (kg/m3) to a band label. Default edges split into
     low / mid / high; tweak via config as the protocol firms up. Returns a
     pandas Series of string labels aligned to the input index.
     """
@@ -202,7 +186,7 @@ def conformal_mondrian(estimator, X_train, y_train, groups_train, fa_train,
     resid_c = np.abs(np.asarray(yc) - est.predict(Xc))
 
     MIN_CALIB = 20  # below this, a band's own quantile is unreliable -> pooled
-    # Finite-sample split-conformal quantile (professor 2026-07-26): use the
+    # Finite-sample split-conformal quantile: use the
     # ceil((n+1)(1-alpha))/n level, not a plain (1-alpha) quantile. On small
     # calibration sets a plain quantile slightly UNDER-covers; this correction
     # restores the exact 1-alpha guarantee. Guard the level at <=1.0.
@@ -241,13 +225,13 @@ def conformal_mondrian(estimator, X_train, y_train, groups_train, fa_train,
 def conformal_cv_tier(prebuilt_pipeline, X, y, groups, fa, row_ids, *, target,
                       n_splits=5, alpha=0.10, seed=42, fa_edges=(15.0, 30.0)):
     """
-    CV-tier conformal: the IN-DOMAIN coverage baseline (professor 2026-07-29).
+    CV-tier conformal: the IN-DOMAIN coverage baseline.
 
     Splits the training data into GroupKFold outer folds. For each fold, the
     other folds form the train+calibration pool (group-safe split within
     them, handled by conformal_mondrian), and the held-out fold receives
     Mondrian split-conformal intervals. Concatenated across folds, this
-    gives one out-of-fold interval per training row -- the honest in-domain
+    gives one out-of-fold interval per training row -- the in-domain
     coverage that Tier C should corroborate and Tier B should degrade from.
 
     prebuilt_pipeline: an UNFITTED pipeline already matched to X's columns

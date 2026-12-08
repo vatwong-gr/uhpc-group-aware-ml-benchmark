@@ -12,9 +12,8 @@ Each entry = (pipeline, search_space).
   nested CV fits it, every statistic is computed on training folds only
   (manuscript section 3.3 requirement).
 - search_space: modest, defensible hyperparameter ranges for the inner
-  GroupKFold tuning loop. You (Dhruv) own the justification of these
-  ranges (professor's assignment); each dict below has a one-line
-  rationale comment you can expand into prose.
+  GroupKFold tuning loop; each dict below has a one-line rationale
+  comment.
 
 Boosting libraries are imported lazily so the module still loads where
 they're absent (algorithms silently skipped with a printed notice).
@@ -32,7 +31,7 @@ from sklearn.neural_network import MLPRegressor
 
 RANDOM_STATE = 42
 
-# R2 protocol (b): XGBoost with subsample < 1 grows different trees for
+# XGBoost with subsample < 1 grows different trees for
 # different thread counts, so its threads are pinned for reproducibility.
 XGB_N_JOBS = 4
 
@@ -89,7 +88,7 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE, gr
     )
 
     # Kernel method -- C spans tolerance to fitting hard; epsilon ~ MPa noise scale
-    # SVR and MLP (R2 protocol c1): the target is standardised inside the
+    # SVR and MLP: the target is standardised inside the
     # pipeline, so C and epsilon act in units of the target SD.
     algos["SVR"] = (
         Pipeline([("prep", scaled()), ("model", _standardised_target(SVR(kernel="rbf")))]),

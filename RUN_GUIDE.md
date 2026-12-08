@@ -1,4 +1,4 @@
-# RUN_GUIDE.md — How to read a `runs/` folder (P_ML01)
+# RUN_GUIDE.md — How to read a `runs/` folder
 
 Every `python run.py` invocation creates one self-contained, auditable
 folder: `runs/<timestamp>_<targets>/`. Nothing in it is ever overwritten by

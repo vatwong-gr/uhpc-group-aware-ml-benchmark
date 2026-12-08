@@ -1,5 +1,5 @@
 """
-sanity_checks.py - standalone leakage & integrity checks for the P_ML01 pipeline.
+sanity_checks.py - standalone leakage & integrity checks for the pipeline.
 
 Run this yourself BEFORE every push. Every check prints [PASS]/[FAIL]/[SKIP];
 exit code is 1 if anything FAILs.
@@ -10,7 +10,7 @@ Usage:
         [--intervals results/predictions_intervals.csv] \
         [--metrics results/cv_metrics.csv]
 
-File formats expected = the M4 output contract in IMPLEMENTATION_BRIEF_FOR_DHRUV.md.
+File formats expected = the output files written by run.py.
 The dataset file is opened READ-ONLY and never modified.
 
 Two layers (R2): the raw-file check confirms the Excel file is untouched;
@@ -25,7 +25,7 @@ import pandas as pd
 
 from scripts import data_prep as dp
 
-# The 21 composition columns that define mixture identity (GROUPING_SPEC).
+# The 21 composition columns that define mixture identity.
 COMP_COLS = [
     "cement_kg_m3", "cement_strength_mpa", "cement_type_code", "cement_class_code",
     "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3", "nano_silica_kg_m3",
@@ -181,15 +181,15 @@ def check_intervals(intervals_path: str | None) -> None:
     # conformal's guarantee is expected to hold: the CV tier and Tier C
     # (MSU experimental). External-transfer tiers (Tier B Marani, Tier B-FS
     # Malik) are EXPECTED to fall outside the window under distribution
-    # shift -- that under-coverage is a reported finding, not a failure
-    # (ratified 2026-07-29). They are reported as INFO, no pass/fail.
+    # shift -- that under-coverage is a reported finding, not a failure.
+    # They are reported as INFO, no pass/fail.
     def _is_gated(tier_name: str) -> bool:
         return tier_name.startswith("TierC") or tier_name.startswith("CV")
 
     for (tgt, tier), grp in headline.groupby(["target", "tier"]):
         cov = ((grp.y_true >= grp.lo) & (grp.y_true <= grp.hi)).mean()
         if _is_gated(tier):
-            # One-sided gate (professor 2026-07-31, Q1): require coverage
+            # One-sided gate: require coverage
             # >= COVERAGE_LO only. Over-coverage is the SAFE direction, and
             # for small-n tiers (e.g. Tier C, n=11) the only reachable values
             # near target are 90.9% or 100% -- a two-sided upper bound would

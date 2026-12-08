@@ -1,4 +1,4 @@
-"""Tiers for the R2 main run (protocol c2).
+"""Tiers for the R2 main run.
 
 Per target: the in-domain CV tier, one tuned COMMON12 model (Tier B Marani for
 fc, Tier B-FS Malik for ff) and one tuned FULL model (Tier C MSU at both cement

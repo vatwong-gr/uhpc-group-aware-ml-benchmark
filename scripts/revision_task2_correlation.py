@@ -1,4 +1,4 @@
-"""Reviewer comment 10: Spearman correlation of the FULL input variables.
+"""Spearman correlation of the FULL input variables.
 
 Writes, per target, the full correlation matrix (CSV), a heatmap (PDF + PNG),
 and the list of pairs with |rho| > 0.6. Uses the flag-cleaned training rows

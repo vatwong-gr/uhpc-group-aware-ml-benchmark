@@ -1,4 +1,4 @@
-"""R3 B2 (review point 9): MLP with the alpha grid extended upward.
+"""R3 B2: MLP with the alpha grid extended upward.
 
 Only MLP is rerun, in the repeated benchmark of R2 Part 5.4: seeds 42-51, grouped
 and random arms with the same seed, FULL, fc and ff. The grid is Part 4's MLP

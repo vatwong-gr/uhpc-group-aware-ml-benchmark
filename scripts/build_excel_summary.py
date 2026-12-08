@@ -2,8 +2,8 @@
 build_excel_summary.py  (M4 -- simplified results workbook)
 -----------------------------------------------------------
 Turns a run folder's contract CSVs into ONE readable, formula-linked
-Excel workbook for humans (professor asked explicitly for a simplified
-Excel with the key tables). The raw CSVs remain the source of truth /
+Excel workbook for humans (a simplified Excel with the key tables).
+The raw CSVs remain the source of truth /
 audit contract; this workbook only PRESENTS them -- it never replaces
 them and computes derived quantities (optimism gap, coverage) with live
 Excel formulas that trace back to a raw sheet.

@@ -1,4 +1,4 @@
-"""Pooled split conformal with a nested-tuned base model (R2 protocol c2).
+"""Pooled split conformal with a nested-tuned base model.
 
 No Mondrian partition: one quantile of the absolute calibration residuals,
 interval y_pred +/- q. The calibration split is R1's (GroupShuffleSplit, 25 %,

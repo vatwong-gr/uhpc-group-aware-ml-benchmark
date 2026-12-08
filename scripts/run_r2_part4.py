@@ -1,4 +1,4 @@
-"""R2 Part 4: the main run on the corrected data (protocol c).
+"""R2 Part 4: the main run on the corrected data.
 
 1. Benchmark: 10 algorithms x {group, random} x {FULL, NO_SIZE} x {fc, ff}, nested
    tuning as in run 142807; per-fold metrics, per-record predictions and the time

@@ -1,4 +1,4 @@
-"""Grid-edge rule for SVR and MLP (R2 protocol c1).
+"""Grid-edge rule for SVR and MLP.
 
 If the chosen value of a parameter sits on the lowest or highest value of its
 grid in at least 3 of the 5 outer folds, in any target x split x size cell,

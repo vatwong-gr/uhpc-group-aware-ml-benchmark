@@ -1,8 +1,8 @@
-"""R2 Part 5.5: group benchmark on V1 as published (protocol, part 5.5).
+"""R2 Part 5.5: group benchmark on V1 as published.
 
 CatBoost, XGBoost, ExtraTrees and Stack, FULL, fc and ff, nested tuning as in
 Part 4 with Part 4's final grids, XGBoost thread pin kept. With --as-published
-(answer of 20 Oct) C1 and C5 are switched off for V1 only, the rows must be fc
+C1 and C5 are switched off for V1 only, the rows must be fc
 618 and ff 316, and the switch is written to run_config.json. Without it the
 corrections stay on (the default), which reproduces Part 4 for these models.
 

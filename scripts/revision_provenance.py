@@ -40,7 +40,7 @@ def require_clean(allow_dirty=False):
 
 def record_environment(out_dir):
     """Write environment.txt: Python, platform, CPU threads, key package
-    versions and the full pip freeze (R2 protocol e)."""
+    versions and the full pip freeze."""
     import os
     import sys
     lines = [f"python: {platform.python_version()}", f"platform: {platform.platform()}",

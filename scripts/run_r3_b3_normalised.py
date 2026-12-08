@@ -1,4 +1,4 @@
-"""R3 B3 (review point 5): normalised-score split conformal.
+"""R3 B3: normalised-score split conformal.
 
 For each R2 fit (three base models, split seeds 42-51) the base model is refitted
 from its saved tuned settings on the proper-training part and checked against

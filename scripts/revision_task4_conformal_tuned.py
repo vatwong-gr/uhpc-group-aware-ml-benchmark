@@ -1,4 +1,4 @@
-"""Reviewer comment 4: conformal sensitivity to tuned CatBoost.
+"""Conformal sensitivity to tuned CatBoost.
 
 Repeats the official conformal step exactly (same call as run.py: seed 42, same
 folds, 25% group-wise calibration, fly-ash bands with pooled fallback, all

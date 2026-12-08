@@ -1,4 +1,4 @@
-"""Reviewer comment 3: grouping sensitivity check.
+"""Grouping sensitivity check.
 
 Repeats the official benchmark (nested GroupKFold, outer 5 / inner 3, seed 42,
 FULL features, tuned) with coarser group keys, so we can see whether
@@ -37,8 +37,8 @@ K1_COLS = ["cement_kg_m3", "silica_fume_kg_m3", "fly_ash_kg_m3", "slag_kg_m3",
            "nano_silica_kg_m3", "limestone_kg_m3", "quartz_powder_kg_m3",
            "water_kg_m3"]
 
-# K2 rounding steps per column (None = kept exact), as agreed with the
-# professor: the same 21-variable key made slightly coarser, with no variable
+# K2 rounding steps per column (None = kept exact): the same
+# 21-variable key made slightly coarser, with no variable
 # allowed to drop out. The table written with the results records these.
 K2_RULES = {
     **{c: 10.0 for c in COMP_COLS if c.endswith("_kg_m3")},

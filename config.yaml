@@ -1,4 +1,4 @@
-# config.yaml -- P_ML01 protocol constants (from IMPLEMENTATION_BRIEF + GROUPING_SPEC)
+# config.yaml -- protocol constants of the benchmark
 # Single source of truth for the pipeline; run.py reads this.
 
 seed: 42
@@ -9,7 +9,7 @@ data:
   marani_file: Marani810_testready_v1schema.xlsx
   msu_file: MSU_RPC_2026_v1schema.xlsx
   # tier_bfs_file: TierBFS_external_test_cmd60.xlsx   # Malik screened set -- NOT YET RECEIVED
-  group_col: group_id          # constructed in-pipeline (GROUPING_SPEC d.3); file immutable
+  group_col: group_id          # constructed in-pipeline; file immutable
 
 cv:
   outer_folds: 5               # GroupKFold, grouped
@@ -28,7 +28,7 @@ conformal:
                                # (revisit against the real FA distribution)
 
 metrics:
-  # ADDENDUM item 3 -- canonical definition:
+  # canonical definition:
   # compute R2/RMSE/MAE PER OUTER FOLD on that fold's test set;
   # report mean across folds +/- SAMPLE std (ddof=1); never pool predictions.
   per_fold: true

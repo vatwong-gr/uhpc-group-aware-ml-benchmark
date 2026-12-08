@@ -2,7 +2,7 @@
 make_figure.py  (M4 -- per-figure generation CLI)
 -------------------------------------------------
 The manuscript requires each figure to be reproducible by its own generating
-script/command (professor: "commit the generating script per figure"). Rather
+script/command. Rather
 than duplicate code into 19 near-identical files, this single CLI regenerates
 any ONE named figure (or all) from a run folder, calling the corresponding
 function in visualize.py. Every figure therefore has an explicit, committed,

@@ -1,4 +1,4 @@
-"""R3 B4 (review point 9): TabPFN as an additional baseline.
+"""R3 B4: TabPFN as an additional baseline.
 
 TabPFNRegressor with its default settings and random_state = repeat seed, in the
 repeated benchmark of R2 Part 5.4: seeds 42-51, grouped and random arms with the

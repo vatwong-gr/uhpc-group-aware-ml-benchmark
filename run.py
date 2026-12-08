@@ -1,7 +1,7 @@
 """
 run.py  (M1 version)
 --------------------
-Entry point for the P_ML01 benchmark.
+Entry point for the group-aware benchmark of the article.
 
 Usage:
     python run.py --target fc          # one target
@@ -18,7 +18,7 @@ Each invocation writes a self-contained per-run folder:
         run_config.json       exact settings + verified input hashes
 
 Pipeline order per target: verify hashes -> load + flag-drop -> build
-group_id (GROUPING_SPEC, acceptance counts enforced) -> benchmark.
+group_id (expected group counts enforced) -> benchmark.
 """
 
 import argparse
@@ -43,14 +43,13 @@ CONFIG = yaml.safe_load(Path("config.yaml").read_text())
 def git_provenance():
     """
     Capture the exact code state that produced a run, so every results
-    folder self-identifies its source commit (traceability requirement,
-    review 2026-07-21).
+    folder self-identifies its source commit (traceability requirement).
 
     Returns a dict with:
       commit    - full 40-char HEAD hash, or None if not a git repo
       dirty     - True if the working tree has uncommitted changes at run
                   time (means the commit hash alone does NOT fully describe
-                  the code that ran -- reported honestly rather than hidden)
+                  the code that ran -- reported rather than hidden)
       branch    - current branch name
     A dirty=True run is a warning sign: commit before reporting the numbers.
     """
@@ -76,7 +75,7 @@ def git_provenance():
 def run_target(target, *, tune, random_arm, size_configs, verified_hashes):
     seed = CONFIG["seed"]
     df = load_training(target, verify=False)  # verified once in main()
-    gid = get_groups(df, target)              # enforces GROUPING_SPEC counts
+    gid = get_groups(df, target)              # enforces the expected group counts
     groups = gid.to_numpy()
     df = df.set_index("row_id")               # row_id flows into fold_assignments
 
@@ -155,7 +154,7 @@ def main():
         interval_frames = []
         chosen = {}
         for target in targets:
-            # Pick the best model by honest group/full RMSE, excluding Stack
+            # Pick the best model by group/full RMSE, excluding Stack
             # (its per-fold CV construction isn't a single refit-able factory;
             # we export intervals on the best single algorithm and record it).
             grp = summary[(summary.target == target) &

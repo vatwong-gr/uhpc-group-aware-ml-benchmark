@@ -10,11 +10,11 @@ Rules:
 - If a hash mismatch is reported: STOP. Do not train. Re-download the file
   or escalate.
 - Hashes verified against the fragments circulated by e-mail
-  (MSU `5be206a1…`, Marani `bb3b76f9…9768`) and the P2 outline (V3
-  `61b7e4ec…`). V1's full hash was never circulated; the value below is
-  self-computed and awaits official confirmation.
+  (MSU `5be206a1…`, Marani `bb3b76f9…9768`). V1's full hash was never
+  circulated; the value below is self-computed and awaits official
+  confirmation.
 
-## Paper 1 files
+## Files read by the pipeline
 
 | File | SHA-256 | Status |
 |---|---|---|
@@ -24,8 +24,8 @@ Rules:
 | TierBFS_external_test_cmd60.xlsx | e6d304e44aaca9478745ca3d76c79c36239729a1676016a52488c9272d03aed0 | Malik Tier B-FS ff external test (301 rows); self-computed on receipt 2026-07-23 |
 | tierC_targets_C6.csv | ee09e7ef089b8c4790f6a3487ccaca7572c5382ead222b229a2624d1f1abc9a3 | Tier C targets: 28-day mean strengths of the eleven experimental mixtures; published form, kept in this repository (`data/raw/`) |
 
-## Not used in Paper 1 (listed for completeness)
+## Not read by the pipeline (listed for completeness)
 
 | File | SHA-256 | Status |
 |---|---|---|
-| Mahjoubi2022_V3_labeled.xlsx | 61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc | verified vs P2 outline — P2 training base; MUST NOT be used in P1 |
+| Mahjoubi2022_V3_labeled.xlsx | 61b7e4ec247ea0f307a1c30654875c331c8920727d4c5cfa8d4e648f9c1a10cc | not read by this pipeline |

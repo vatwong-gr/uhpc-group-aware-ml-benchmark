@@ -1,4 +1,4 @@
-"""R3 B5 (review point 5): conformalised quantile regression (Romano et al., 2019).
+"""R3 B5: conformalised quantile regression (Romano et al., 2019).
 
 For each R2 fit (three base models, split seeds 42-51) the point model is
 refitted from its saved tuned settings and checked against R2. Lower and upper

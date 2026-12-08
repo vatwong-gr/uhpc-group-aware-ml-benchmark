@@ -1,7 +1,7 @@
 """
 sensitivity_mor.py  (M4 supplementary -- MOR-55 vs all-rows sensitivity)
 ------------------------------------------------------------------------
-Supplementary robustness check requested in the Q12 checklist (F-SENS-MOR,
+Supplementary robustness check (F-SENS-MOR,
 Supplementary S5): does the flexural (ff) model behave differently on the
 55 rows whose flexural value was measured by the strict Modulus-of-Rupture
 (MOR) standard, versus all Tier B-FS records (290 after C4/C5) (which mix MOR with the

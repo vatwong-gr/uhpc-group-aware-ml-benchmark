@@ -4,7 +4,7 @@ visualize.py  (M4 -- figures generated from the run output CSVs)
 Every figure is generated FROM the committed output CSVs (cv_summary.csv,
 predictions_intervals.csv) -- never from in-memory numbers -- so each figure
 is reproducible from the run folder alone and matches the audited data
-exactly (professor's rule: figures = png + the script that made them, no
+exactly (rule: figures = png + the script that made them, no
 screenshots).
 
 Figures produced (per run folder, into figures/):
@@ -30,8 +30,8 @@ from matplotlib.ticker import MultipleLocator, FormatStrFormatter
 # ---------------------------------------------------------------------------
 # PALETTE -- Okabe & Ito (2008) colour-blind-safe qualitative palette, the
 # international de-facto standard for accessible scientific figures. Every
-# colour in every figure is drawn from this single dict, so if the team later
-# supplies a FIGURE_STYLE file we swap ONE block and all figures update.
+# colour in every figure is drawn from this single dict, so a change of
+# palette means swapping ONE block and all figures update.
 # Reference: Okabe & Ito, "Color Universal Design" (2008).
 # ---------------------------------------------------------------------------
 OKABE_ITO = {
@@ -47,7 +47,7 @@ OKABE_ITO = {
 }
 
 # Semantic role -> palette colour (used consistently across all figures).
-C_GROUP   = OKABE_ITO["blue"]          # honest / GroupKFold
+C_GROUP   = OKABE_ITO["blue"]          # group-aware / GroupKFold
 C_RANDOM  = OKABE_ITO["vermillion"]    # leaky / random split
 C_ACCENT  = OKABE_ITO["bluish_green"]  # targets / good / in-band
 C_WARN    = OKABE_ITO["orange"]        # external / caution
@@ -86,7 +86,7 @@ plt.rcParams.update({
 # ---------------------------------------------------------------------------
 # Journal-style axis labels. Single source of truth: raw column / quantity
 # name -> the label the manuscript uses. Applied via axis_label() so wording
-# and maths formatting stay consistent everywhere (professor 2026-08, 2a).
+# and maths formatting stay consistent everywhere.
 # ---------------------------------------------------------------------------
 LABELS = {
     "fc":            r"$f_c$ (MPa)",
@@ -118,7 +118,7 @@ def axis_label(key, default=None):
 
 
 def panel_letter(ax, letter):
-    """Bold (a)/(b)/(c) panel tag, top-left of an axis (professor 2026-08, 2b)."""
+    """Bold (a)/(b)/(c) panel tag, top-left of an axis."""
     ax.text(0.02, 0.98, f"({letter})", transform=ax.transAxes,
             fontsize=11, fontweight="bold", va="top", ha="left")
 
@@ -466,8 +466,7 @@ def fig_ood(intervals, target, out_dir, boundary=41.5):
     # so the data range is ~1e-11 and matplotlib's autoscaler degenerates
     # (offset / 15-digit ticks). Pin the axis to a meaningful MPa window with
     # clean 1.0 steps -- the points then sit as one flat line at ~12.8, which
-    # IS the figure's message: width does not adapt in vs out of distribution
-    # (professor 2026-08, Fig 12).
+    # IS the figure's message: width does not adapt in vs out of distribution.
     ax.set_ylim(10, 15)
     ax.yaxis.set_major_locator(MultipleLocator(1.0))
     ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
@@ -482,7 +481,7 @@ def fig_shap_2panel(run_dir, out_dir, top_n=12):
     """
     F-SHAP: single 2-panel figure, (a) fc and (b) ff, each a horizontal bar of
     mean|SHAP| from feature_importance_<target>.csv. Numbers quoted directly
-    from the CSV (professor's item 6). Returns None if a CSV is missing.
+    from the CSV. Returns None if a CSV is missing.
     """
     run_dir = Path(run_dir)
     csvs = {t: run_dir / f"feature_importance_{t}.csv" for t in ("fc", "ff")}

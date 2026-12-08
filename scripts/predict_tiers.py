@@ -20,10 +20,10 @@ TIERS
     - Tier B-FS (Malik 301): COMMON12 features; report ONLY the 235
       in_domain_headline rows for coverage; the 66 OOD_diagnostic rows are
       predicted but flagged final_role=OOD_diagnostic, NEVER pooled into
-      headline coverage (ratified มติ 31).
+      headline coverage.
     - Tier C  (MSU 11):     FULL features, dual cement grade
 
-Every interval is SPLIT conformal (conformal.py) -> the honest 1-alpha
+Every interval is SPLIT conformal (conformal.py) -> the 1-alpha
 guarantee. Conformal calibration uses the training data, group-safe.
 """
 
