@@ -1,9 +1,9 @@
-"""R2 Part 5.3: in-domain CV of the 12-variable (COMMON12) model.
+"""Run r2_part5_3: in-domain CV of the 12-variable (COMMON12) model.
 
 The external tiers B and B-FS use the COMMON12 model, so their coverage is
 compared with this in-domain reference rather than with the 24-input CV tier.
-CatBoost is tuned as in Part 4 (inner GroupKFold 3 on the 75 % proper-training
-part of each outer GroupKFold fold), with Part 4's final grid.
+CatBoost is tuned as in r2_part4 (inner GroupKFold 3 on the 75 % proper-training
+part of each outer GroupKFold fold), with the final grid of r2_part4.
 
     python -m scripts.run_r2_part5_3 --out runs/r2_part5_3
 """
@@ -79,7 +79,7 @@ def main():
         print(f"[5.3] {target} done")
     rows = pd.concat(rows, ignore_index=True)
 
-    # Part 4's 24-input CV tier, summarised the same way, as the reference next to it
+    # The 24-input CV tier of r2_part4, summarised the same way, as the reference next to it
     p4 = pd.read_csv(Path(args.part4) / "predictions_intervals.csv")
     for target in TARGETS:
         ref = p4[(p4.target == target) & (p4.tier == "CV_indomain")]

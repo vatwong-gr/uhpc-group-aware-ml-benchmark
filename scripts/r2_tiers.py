@@ -1,9 +1,9 @@
-"""Tiers for the R2 main run.
+"""Tiers for the main run of the revised article (runs/r2_part4).
 
 Per target: the in-domain CV tier, one tuned COMMON12 model (Tier B Marani for
 fc, Tier B-FS Malik for ff) and one tuned FULL model (Tier C MSU at both cement
-grades). Inputs are the matrices from r2_inputs.model_inputs(), the ones KUCSC
-checked. Output rows keep the R1 columns and tier names, so visualize.py reads
+grades). Inputs are the matrices from r2_inputs.model_inputs(), the ones exported
+for checking. Output rows keep the columns and tier names of the first version, so visualize.py reads
 them unchanged.
 """
 
@@ -47,7 +47,7 @@ def cv_tier(mats, target, base, seed=RC.SEED):
 
 def external_tiers(mats, target, base, seed=RC.SEED):
     """Tier B / B-FS from the COMMON12 model and Tier C from the FULL model.
-    seed sets the 75/25 calibration split of both models (default 42, as Part 4)."""
+    seed sets the 75/25 calibration split of both models (default 42, as in runs/r2_part4)."""
     rows, fits = [], []
 
     X, y, groups, _ = training(mats, target, "COMMON12")
@@ -89,7 +89,7 @@ def clopper_pearson(k, n, level=0.95):
 
 
 def _reported_sets(rows):
-    """The sets the protocol reports, per target and tier."""
+    """The sets reported in the article, per target and tier."""
     for (target, tier), g in rows.groupby(["target", "tier"], sort=False):
         if tier == "TierBFS_Malik":
             yield target, tier, "in_domain_headline", g[g.final_role == "in_domain_headline"]

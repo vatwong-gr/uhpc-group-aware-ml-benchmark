@@ -1,10 +1,10 @@
-"""R2 Part 5.5: group benchmark on V1 as published.
+"""Run r2_part5_5: group benchmark on V1 as published.
 
 CatBoost, XGBoost, ExtraTrees and Stack, FULL, fc and ff, nested tuning as in
-Part 4 with Part 4's final grids, XGBoost thread pin kept. With --as-published
+r2_part4 with its final grids, XGBoost thread pin kept. With --as-published
 C1 and C5 are switched off for V1 only, the rows must be fc
 618 and ff 316, and the switch is written to run_config.json. Without it the
-corrections stay on (the default), which reproduces Part 4 for these models.
+corrections stay on (the default), which reproduces r2_part4 for these models.
 
     python -m scripts.run_r2_part5_5 --as-published --out runs/r2_part5_5
 """
@@ -75,7 +75,7 @@ def main():
         out / "fold_assignments.csv", index=False)
     pd.DataFrame(times).to_csv(out / "timings.csv", index=False)
 
-    # next to Part 4 (corrected data), same algorithms, group / FULL
+    # next to r2_part4 (corrected data), same algorithms, group / FULL
     p4 = pd.read_csv(Path(args.part4) / "cv_summary.csv")
     p4 = p4[(p4.split_mode == "group") & (p4.size_config == "full")]
     key = ["target", "algorithm"]

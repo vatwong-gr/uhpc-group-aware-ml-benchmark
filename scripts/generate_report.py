@@ -1,8 +1,8 @@
 """
 generate_report.py
 -------------------
-Builds a timestamped, auto-numbered Excel report every time run.py
-finishes a pipeline run.
+Builds a timestamped, auto-numbered Excel report from a results dataframe
+(not called by run.py or by the runners of the article; kept from the first version).
 
 Naming convention:
     reports/run{N:03d}_{YYYYMMDD_HHMMSS}.xlsx
@@ -10,8 +10,7 @@ Naming convention:
 
 N increments every time a report is generated (tracked in
 reports/.run_counter), regardless of date -- so "run 1", "run 2", "run 3"
-always means "the 1st time you ran this, the 2nd time, etc." in order,
-exactly as you described.
+always means "the 1st time this ran, the 2nd time, etc." in order.
 """
 
 from datetime import datetime

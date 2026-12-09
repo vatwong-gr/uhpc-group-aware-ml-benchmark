@@ -1,12 +1,12 @@
 """
-data_prep.py  (real-data version, dual-target)
+data_prep.py  (dual-target)
 ----------------------------------------------
 Loads and prepares the verified data files as described in the article.
 
 Targets:  fc (Compressive strength sheet)  |  ff (Flexural strength sheet)
 Rules implemented here:
   - data_flag exclusions: only rows with data_flag == "ok" are used
-    (8 flagged rows in fc, 1 in ff -- manuscript section 2.2 / 2.5)
+    (8 flagged rows in fc, 1 in ff -- Sections 2.2 and 2.5 of the article)
   - RULE_3 (V1 _provenance): cement_strength_mpa, cement_type_code,
     cement_class_code are CATEGORICAL, never continuous
   - Feature configurations:
@@ -14,7 +14,7 @@ Rules implemented here:
       COMMON12    = 12 shared inputs        -> Tier B (fc) and Tier B-FS (ff)
       NO_SIZE     = FULL minus specimen dims -> size-ablation check
   - COMMON12 harmonisation: V1's sand + coarse are summed AT RUNTIME to
-    match Marani's merged-aggregate definition (manuscript section 3.6).
+    match Marani's merged-aggregate definition (Section 3.6 of the article).
     The data files are never modified.
   - GROUPS: one group = one mixture, by exact match on the 21 composition
     columns (COMP_COLS); see get_groups() below. No similarity-based
@@ -33,13 +33,13 @@ MARANI_FILE = "Marani810_testready_v1schema.xlsx"
 MSU_FILE = "MSU_RPC_2026_v1schema.xlsx"
 TIERBFS_FILE = "TierBFS_external_test_cmd60.xlsx"
 
-# ---- R2 data corrections ---------------------------------------------------
+# ---- Data corrections C0-C6 ---------------------------------------------------
 # Applied at load time only; the data files are never modified.
-# R2_CORRECTIONS = False gives the data as published (R1 behaviour) for the
+# R2_CORRECTIONS = False gives the data as published (first version of the pipeline) for the
 # sensitivity runs.
 R2_CORRECTIONS = True
-# Run 5.5: V1 as published, i.e. C1 and C5 off for the training
-# data only. Set by the 5.5 runner's --as-published option; off by default.
+# Run r2_part5_5: V1 as published, i.e. C1 and C5 off for the training
+# data only. Set by the --as-published option of run_r2_part5_5.py; off by default.
 V1_AS_PUBLISHED = False
 STEEL_KG_PER_VOLPCT = 78.5                 # C0: 7850 kg/m3 / 100 -> kg/m3 per 1 vol% steel
 C1_FROM, C1_TO = 8.0, 8 * 2400 / 7800      # C1: mass % of concrete (2400) -> vol % of steel (7800)
@@ -85,7 +85,7 @@ MALIK_TO_V1 = {
     "sp": "superplasticizer_kg_m3", "fiber_kg": "steel_fiber_pct",
 }
 
-# Path of an optional row_id -> source lookup (CSV with columns row_id,source_id).
+# Optional row_id -> source lookup (no such file is distributed here).
 # Not used: groups are built by get_groups() from the composition columns.
 SOURCE_MAP_PATH = Path("data/group_map/v1_source_map.csv")
 
@@ -108,7 +108,7 @@ NUMERIC_FEATURES = [
 
 FULL_FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES  # 21 + 3 = 24
 
-# Manuscript section 3.6 -- the 12 descriptors genuinely present in BOTH
+# Section 3.6 of the article -- the 12 descriptors present in BOTH
 # V1 and Marani. sand here means the runtime-merged (sand + coarse) column.
 COMMON12_FEATURES = [
     "cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3",
@@ -128,7 +128,7 @@ FEATURE_CONFIGS = {
 
 
 def _add_merged_aggregate(df: pd.DataFrame) -> pd.DataFrame:
-    """Runtime harmonisation for COMMON12 (section 3.6). Never saved to disk."""
+    """Runtime harmonisation for COMMON12 (Section 3.6 of the article). Never saved to disk."""
     df = df.copy()
     df["sand_merged_kg_m3"] = df["sand_kg_m3"].fillna(0) + df["coarse_agg_kg_m3"].fillna(0)
     return df
@@ -192,7 +192,7 @@ COMP_COLS = [
 ]
 
 # Expected group counts (after dropping the flagged rows):
-# R2 corrections: fc 199 -> 198 after C2/C5 (5 rows = 1 mixture); ff unchanged
+# With the load-time corrections: fc 199 -> 198 after C2/C5 (5 rows = 1 mixture); ff unchanged
 EXPECTED_GROUPS = {"fc": 198, "ff": 137}
 EXPECTED_GROUPS_PUBLISHED = {"fc": 199, "ff": 137}   # data as published (R2_CORRECTIONS = False)
 EXPECTED_MAX_FAMILY = 12
@@ -273,8 +273,8 @@ def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
     Tier C experimental set (11 mixes) for either target.
     Returns df including mix_id and subset_tag (in_domain / ood_ca);
     the two subsets must always be REPORTED SEPARATELY.
-    NOTE: cement grade 42.5 in this file is an ASSUMED value; run.py must
-    run the mandatory 42.5 vs 52.5 sensitivity pair for Tier C.
+    NOTE: cement grade 42.5 in this file is an ASSUMED value; Tier C is run at
+    both grades, 42.5 and 52.5 (predict_tiers.py).
     """
     if verify:
         verify_required([MSU_FILE], data_dir=DATA_DIR)
@@ -295,7 +295,7 @@ def load_msu(target: str, verify: bool = True) -> pd.DataFrame:
 def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
     """
     Tier B-FS external FLEXURAL test set (Malik 2025), 301 rows in the file.
-    EXTERNAL TEST ONLY -- never training (READ_ME rule).
+    EXTERNAL TEST ONLY -- never training.
 
     Reads the pre-computed governance flags verbatim (never recomputes):
       final_role: in_domain_headline | OOD_diagnostic
@@ -313,7 +313,7 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
     df = pd.read_excel(DATA_DIR / TIERBFS_FILE, sheet_name="TierBFS_external_test")
     assert len(df) == 301, f"Expected 301 Tier B-FS rows, found {len(df)}"
 
-    # FIX: drop byte-identical duplicate rows, then
+    # Drop byte-identical duplicate rows, then
     # give every row a GUARANTEED-UNIQUE row_id. Malik's 'mixid' has ~59
     # blank values and short labels reused across papers, so it is not a
     # safe unique key. We drop exact full-row duplicates first, then build
@@ -335,7 +335,7 @@ def load_tier_bfs(verify: bool = True) -> pd.DataFrame:
                                   .fillna(0) / STEEL_KG_PER_VOLPCT)
     out["coarse_agg_kg_m3"] = 0.0
     out["sand_merged_kg_m3"] = out["sand_kg_m3"].fillna(0)
-    # DOCUMENTED ASSUMPTION (Malik READ_ME): the Malik flexural block has NO
+    # DOCUMENTED ASSUMPTION (Malik): the Malik flexural block has NO
     # age column, so ff is taken at the standard 28-day test age. This
     # caveat is declared in the article -- not a silent fill.
     out["curing_days"] = 28.0

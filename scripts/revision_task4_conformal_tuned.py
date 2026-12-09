@@ -1,13 +1,13 @@
 """Conformal sensitivity to tuned CatBoost.
 
-Repeats the official conformal step exactly (same call as run.py: seed 42, same
+Repeats the reference conformal step exactly (same call as run.py: seed 42, same
 folds, 25% group-wise calibration, fly-ash bands with pooled fallback, all
 tiers). The only change is the CatBoost base model, which uses the values the
 nested grid chose most often across the five outer folds instead of the
 default pipeline. The tuned values are applied to every tier's CatBoost,
 including the 12-feature model used for the Marani and Malik tiers.
 
-Before running, the tuned values are checked against the official run's
+Before running, the tuned values are checked against the reference run's
 per-fold selections, so a typo cannot slip through.
 
     python -m scripts.revision_task4_conformal_tuned --out runs/<new_folder>
@@ -39,7 +39,7 @@ TUNED = {
 
 
 def modal_choice(official_dir, target):
-    """Most frequent CatBoost setting across the official run's outer folds."""
+    """Most frequent CatBoost setting across the reference run's outer folds."""
     m = pd.read_csv(Path(official_dir) / "cv_metrics.csv")
     m = m[(m.target == target) & (m.algorithm == "CatBoost")
           & (m.split_mode == "group") & (m.size_config.str.lower() == "full")]
@@ -62,7 +62,7 @@ def tuned_factory(target, seed):
 
 def tier_metrics(intervals):
     """Coverage, width and accuracy per tier, using the headline rule
-    (OOD diagnostic rows excluded, as in the official coverage summary)."""
+    (OOD diagnostic rows excluded, as in the coverage summary of the reference run)."""
     df = intervals.copy()
     rows = []
     if "final_role" in df.columns:

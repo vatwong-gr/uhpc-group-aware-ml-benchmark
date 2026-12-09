@@ -1,13 +1,13 @@
-"""R3 B3: normalised-score split conformal.
+"""Normalised-score split conformal (run r3_b3_normalised).
 
-For each R2 fit (three base models, split seeds 42-51) the base model is refitted
+For each fit of r2_part5_2b (three base models, split seeds 42-51) the base model is refitted
 from its saved tuned settings on the proper-training part and checked against
-R2. A difficulty model sigma(x) is fitted on the out-of-fold absolute residuals
+that run. A difficulty model sigma(x) is fitted on the out-of-fold absolute residuals
 of the base model (unshuffled GroupKFold(5) inside the proper-training part,
 same tuned settings), floored at the 5th percentile of its proper-training
 predictions. Scores |y - yhat| / sigma on the calibration part give qhat, and the
 interval is yhat +/- qhat * sigma. Every ExtraTrees estimator (base regressor and
-sigma) runs with n_jobs = 1 so that sigma repeats exactly (clarification 6).
+sigma) runs with n_jobs = 1 so that sigma repeats exactly.
 
     python -m scripts.run_r3_b3_normalised --out runs/r3_b3_normalised_nj1
 """

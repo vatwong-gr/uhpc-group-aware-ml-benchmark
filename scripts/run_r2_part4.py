@@ -1,11 +1,11 @@
-"""R2 Part 4: the main run on the corrected data.
+"""Main run on the corrected data (runs/r2_part4).
 
 1. Benchmark: 10 algorithms x {group, random} x {FULL, NO_SIZE} x {fc, ff}, nested
-   tuning as in run 142807; per-fold metrics, per-record predictions and the time
+   tuning as in runs/2026-07-31_142807_fc-ff; per-fold metrics, per-record predictions and the time
    each algorithm takes.
 2. Grid-edge rule for SVR / MLP, applied here only: edge counts, one extension,
    rerun of the extended algorithms, edge counts again. The final grids go to
-   run_config.json, where 5.1 and 5.4 read them.
+   run_config.json, where r2_part5_1 and r2_part5_4 read them.
 3. Conformal with the base model tuned on the 75 % proper-training part:
    CV tier and external tiers.
 4. SHAP (base model tuned on the full training set), MOR sensitivity, figures, Excel.
@@ -15,7 +15,7 @@
 
 --mock runs every step with one value per grid parameter, to check the chain end
 to end, and times one outer fold of every algorithm with its full grid to estimate
-the run time of Part 4 and 5.4. Mock outputs are not results.
+the run time of this run and of r2_part5_4. Mock outputs are not results.
 """
 
 import argparse

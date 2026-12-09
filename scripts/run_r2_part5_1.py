@@ -1,11 +1,11 @@
-"""R2 Part 5.1: K1 and K2 group keys for all 10 algorithms (protocol, part 5.1).
+"""Run r2_part5_1: K1 and K2 group keys for all 10 algorithms.
 
 The keys come from scripts/revision_task1_grouping.py (group_ids, unchanged); that
-R1 script itself is left as it was, so the R1 Task 1 results stay reproducible.
+script itself is left as it was, so the results of runs/revision_task1_grouping stay reproducible.
 Group benchmark, FULL, nested tuning with the inner folds on the same key, and
-Part 4's final grids passed to get_algorithms(grids=...) without re-applying the
-grid-edge rule. The exact key runs first and must reproduce Part 4's group / FULL
-results; 5.6 (random minus K1) is computed by KUCSC from Parts 4 and 5.1.
+the final grids of runs/r2_part4 passed to get_algorithms(grids=...) without re-applying the
+grid-edge rule. The exact key runs first and must reproduce the group / FULL
+results of r2_part4; the random-minus-K1 difference is computed from the two runs.
 
     python -m scripts.run_r2_part5_1 --out runs/r2_part5_1
 """
@@ -60,7 +60,7 @@ def run_key(df, target, key, grids, preds):
 
 
 def reproduction_check(summary_exact, part4_dir):
-    """Exact key against Part 4 (group / FULL): mean R2 per target and algorithm."""
+    """Exact key against runs/r2_part4 (group / FULL): mean R2 per target and algorithm."""
     p4 = pd.read_csv(Path(part4_dir) / "cv_summary.csv")
     p4 = p4[(p4.split_mode == "group") & (p4.size_config == "full")]
     key = ["target", "algorithm"]

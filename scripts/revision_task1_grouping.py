@@ -1,16 +1,16 @@
 """Grouping sensitivity check.
 
-Repeats the official benchmark (nested GroupKFold, outer 5 / inner 3, seed 42,
-FULL features, tuned) with coarser group keys, so we can see whether
+Repeats the reference benchmark (nested GroupKFold, outer 5 / inner 3, seed 42,
+FULL features, tuned) with coarser group keys, to see whether
 near-duplicate mixtures from the same study were leaking across folds.
 
-  exact  the official 21-column key (rerun here as a reproduction check)
+  exact  the 21-column key of the reference run (rerun here as a reproduction check)
   K1     binder-and-water family: cement, silica fume, fly ash, slag,
          nano-silica, limestone, quartz powder and water only
   K2     the 21 columns rounded (rules in K2_RULES below)
 
 The inner tuning folds use the same key as the outer folds, as in the
-official run. Writes to a new folder; the official run is never touched.
+reference run. Writes to a new folder; the reference run is never touched.
 
     python -m scripts.revision_task1_grouping --out runs/<new_folder> --keys exact,K1
 """
@@ -94,7 +94,7 @@ def k2_rounding_table(frames):
 
 def group_ids(df, target, key):
     if key == "exact":
-        return get_groups(df, target).to_numpy()   # also asserts 199 / 137
+        return get_groups(df, target).to_numpy()   # also asserts the expected group counts (198 / 137)
     if key == "K1":
         cols = K1_COLS
         frame = df[cols]
@@ -186,7 +186,7 @@ def main():
     side = side.reindex(columns=keys, level=1)
     side.to_csv(out / "grouping_sensitivity_side_by_side.csv")
 
-    # Reproduction check: the exact-key rerun against the official numbers.
+    # Reproduction check: the exact-key rerun against the reference run.
     official = Path(args.official) / "cv_summary.csv"
     if "exact" in keys and official.exists():
         off = pd.read_csv(official)

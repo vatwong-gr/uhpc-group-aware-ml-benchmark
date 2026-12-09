@@ -1,12 +1,12 @@
-"""R2 Part 5.2b: sensitivity of the conformal results to the 75/25 calibration split.
+"""Run r2_part5_2b: sensitivity of the conformal results to the 75/25 calibration split.
 
-The three tuned base models of Part 4 / 5.2 (CatBoost, XGBoost, ExtraTrees), with
-Part 4's final grids, every tier and subset, fc and ff. Only the seed of the
+The three tuned base models of r2_part4 and r2_part5_2 (CatBoost, XGBoost, ExtraTrees), with
+the final grids of r2_part4, every tier and subset, fc and ff. Only the seed of the
 group-wise proper-training / calibration split varies (42-51); the outer folds,
 the inner tuning folds and the model random_state stay at 42.
 
 Seed 42 is run first for each base model and must reproduce the covered counts
-of Part 4 (CatBoost) and 5.2 (XGBoost, ExtraTrees); the run stops if it does not.
+of r2_part4 (CatBoost) and r2_part5_2 (XGBoost, ExtraTrees); the run stops if it does not.
 
     python -m scripts.run_r2_part5_2b --out runs/r2_part5_2b
 """

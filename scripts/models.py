@@ -1,7 +1,7 @@
 """
 models.py  (10-algorithm version)
 ---------------------------------
-The benchmark set from manuscript section 3.3: Ridge, Elastic Net, SVR,
+The benchmark set from Section 3.3 of the article: Ridge, Elastic Net, SVR,
 RandomForest, Extra Trees, MLP (scikit-learn), XGBoost, LightGBM,
 CatBoost, and a Stacking ensemble (XGB+LGBM+CatBoost+RF bases under an
 elastic-net meta-learner fitted on out-of-fold predictions only).
@@ -10,8 +10,8 @@ Each entry = (pipeline, search_space).
 - pipeline: ColumnTransformer preprocessing + estimator. Preprocessing
   (scaling, one-hot encoding) lives INSIDE the pipeline so that when
   nested CV fits it, every statistic is computed on training folds only
-  (manuscript section 3.3 requirement).
-- search_space: modest, defensible hyperparameter ranges for the inner
+  (requirement of Section 3.3 of the article).
+- search_space: modest hyperparameter ranges for the inner
   GroupKFold tuning loop; each dict below has a one-line rationale
   comment.
 
@@ -69,7 +69,7 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE, gr
     Search-space keys are addressed as 'model__<param>' (sklearn pipeline
     convention: step name + double underscore + parameter).
     grids: optional {name: search_space} replacing the default spaces, e.g. the
-    grids extended by the R2 grid-edge rule.
+    grids extended by the grid-edge rule (scripts/r2_grid_edge.py).
     """
     scaled = lambda: make_preprocessor(numeric_cols, categorical_cols, True)
     raw = lambda: make_preprocessor(numeric_cols, categorical_cols, False)
@@ -171,7 +171,7 @@ def get_algorithms(numeric_cols, categorical_cols, random_state=RANDOM_STATE, gr
 def make_stacking(numeric_cols, categorical_cols, cv_indices,
                   random_state=RANDOM_STATE):
     """
-    Stacking ensemble (manuscript section 3.3):
+    Stacking ensemble (Section 3.3 of the article):
       bases = XGBoost + LightGBM + CatBoost + RandomForest
       meta  = ElasticNet (regularised so correlated base predictions
               don't overfit the combination step)

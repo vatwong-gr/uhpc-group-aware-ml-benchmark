@@ -1,13 +1,13 @@
 """
-evaluate.py  (M1+ version)
+evaluate.py
 --------------------------
 Benchmark engine implementing the protocol of the article:
 
 - GroupKFold outer loop (5 folds, config.yaml) with the constructed
   group_id; optional parallel 'random' arm (plain KFold) for the
-  optimism gap (M2).
-- Optional nested tuning (inner GroupKFold, 3 folds) -- OFF for M1
-  ("existing baseline"), ON for M2.
+  optimism gap.
+- Optional nested tuning (inner GroupKFold, 3 folds) -- off for the baseline run
+  ("existing baseline"), on for the tuned runs.
 - Metrics (canonical definition): R2/RMSE/MAE computed PER
   OUTER FOLD on that fold's test set; summaries report mean +/- SAMPLE
   standard deviation (ddof=1). Predictions are never pooled across
@@ -17,8 +17,8 @@ Benchmark engine implementing the protocol of the article:
   results -- never a silent hole.
 
 Outputs:
-  per-fold rows -> results/cv_metrics.csv
-  row-level fold membership -> results/fold_assignments.csv
+  per-fold rows -> runs/<folder>/cv_metrics.csv
+  row-level fold membership -> runs/<folder>/fold_assignments.csv
 """
 
 import numpy as np
@@ -30,7 +30,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 def _outer_splitter(split_mode: str, n_splits: int, seed: int, group_shuffle: bool = False):
     if split_mode == "group":
-        if group_shuffle:   # R2 5.4: repeated grouped CV, one shuffle per seed
+        if group_shuffle:   # runs/r2_part5_4: repeated grouped CV, one shuffle per seed
             return GroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
         return GroupKFold(n_splits=n_splits)
     if split_mode == "random":
@@ -75,7 +75,7 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
     produced it. Left as None the function behaves exactly as before.
 
     group_shuffle: if True, the group arm shuffles groups with `seed`
-    (GroupKFold(shuffle=True), R2 5.4). False, the default, keeps the fixed folds.
+    (GroupKFold(shuffle=True), runs/r2_part5_4). False, the default, keeps the fixed folds.
 
     per_fold_df columns: target, algorithm, split_mode, size_config,
       outer_fold, status, n_test, R2, RMSE, MAE, best_params, error
@@ -214,8 +214,8 @@ def run_benchmark(X, y, groups, algorithms, *, target, split_mode="group",
 
 def stacking_dnf_rows(target, split_mode, size_config, n_splits):
     """
-    Until the stacking ensemble is wired into the evaluation loop (M2), it is
-    recorded as an explicit DNF row per fold -- never silently omitted.
+    Explicit DNF row per fold for a stacking ensemble that was not run (the current
+    pipeline does not call this: the stack is fitted per outer fold in run_benchmark).
     The status column exists exactly for this. One row per outer fold,
     mirroring the OK/FAILED schema.
     """
@@ -248,7 +248,7 @@ def summarise(per_fold: pd.DataFrame) -> pd.DataFrame:
     keys = ["target", "algorithm", "split_mode", "size_config"]
     summary = (per_fold.groupby(keys, sort=False).apply(agg, include_groups=False)
                .reset_index().sort_values(["target", "split_mode", "RMSE_mean"]))
-    # Fix c10: counts are integers, not floats (strict equality in the audit).
+    # Counts are integers, not floats (strict equality in the audit).
     for col in ("n_folds", "n_failed", "n_dnf"):
         summary[col] = summary[col].astype(int)
     return summary

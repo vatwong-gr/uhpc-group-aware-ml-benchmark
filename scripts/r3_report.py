@@ -1,4 +1,4 @@
-"""B6 reporting for the R3 interval methods, beside R2's standard intervals."""
+"""Reporting for the new interval methods, beside the standard intervals of runs/r2_part5_2b."""
 
 from pathlib import Path
 
@@ -17,7 +17,7 @@ B6_SETS = [("fc", "CV_indomain", "all"), ("ff", "CV_indomain", "all"),
 
 
 def _widths(rows):
-    """Width percentiles within a run, per reported set (B6 item 3)."""
+    """Width percentiles within a run, per reported set."""
     out = []
     for target, tier, subset, g in T._reported_sets(rows):
         w = g.hi - g.lo
@@ -33,7 +33,7 @@ def per_run(rows):
 
 
 def over_runs(by_run, by=()):
-    """Median and range over runs (B6 items 1-4)."""
+    """Median and range over runs."""
     g = by_run.groupby(list(by) + KEY, sort=False)
     s = g.agg(runs=("seed", "size"), n=("n", "first"),
               coverage_median=("coverage", "median"), coverage_min=("coverage", "min"),
@@ -49,7 +49,7 @@ def over_runs(by_run, by=()):
 
 
 def fly_ash(rows):
-    """CV tier only: > 30 kg/m3 of fly ash against none, by row_id join (reading 10)."""
+    """CV tier only: > 30 kg/m3 of fly ash against none, by row_id join."""
     fa = pd.concat([dp.load_training(t).set_index("row_id")["fly_ash_kg_m3"] for t in ("fc", "ff")])
     cv = rows[rows.tier == "CV_indomain"].copy()
     cv["fly_ash"] = fa.loc[cv.row_id].to_numpy()
@@ -59,7 +59,7 @@ def fly_ash(rows):
     cv["width"] = cv.hi - cv.lo
     per = cv.groupby(["method", "base", "seed", "target", "group"]).agg(
         n=("covered", "size"), coverage=("covered", "mean"), mean_width=("width", "mean")).reset_index()
-    # clarification 5: median over runs of the within-run mean width, like the coverage medians
+    # median over runs of the within-run mean width, like the coverage medians
     summary = lambda by: per.groupby(by).agg(
         runs=("seed", "size"), n=("n", "first"), coverage_median=("coverage", "median"),
         coverage_min=("coverage", "min"), coverage_max=("coverage", "max"),
@@ -68,14 +68,14 @@ def fly_ash(rows):
 
 
 def standard_reference():
-    """R2's standard intervals (5.2b), summarised the same way (reading 11)."""
+    """The standard intervals of runs/r2_part5_2b, summarised the same way."""
     rows = pd.read_csv(R2_RUN / "predictions_intervals.csv")
     runs = [per_run(g).assign(base=b, seed=s) for (b, s), g in rows.groupby(["base", "seed"])]
     return rows, pd.concat(runs, ignore_index=True)
 
 
 def b6_tables(method, rows, by_run):
-    """The B6 comparison: the new method beside the standard intervals."""
+    """The comparison: the new method beside the standard intervals."""
     std_rows, std_runs = standard_reference()
     both = pd.concat([over_runs(by_run).assign(method=method),
                       over_runs(std_runs).assign(method="standard (R2 5.2b)")], ignore_index=True)

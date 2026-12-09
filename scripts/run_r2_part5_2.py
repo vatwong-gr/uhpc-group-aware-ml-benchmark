@@ -1,9 +1,9 @@
-"""R2 Part 5.2: conformal with other base models (protocol, part 5.2).
+"""Run r2_part5_2: conformal with other base models.
 
-1. XGBoost and ExtraTrees as the base model: every tier, Part 4's final grids,
-   tuned on the 75 % proper-training part only (the Part 4 conformal code).
-2. CatBoost with library defaults through the unchanged R1 code (predict_tiers.py,
-   Mondrian on, as run.py ran it for 142807) on the corrected data. Next to Part 4
+1. XGBoost and ExtraTrees as the base model: every tier, the final grids of r2_part4,
+   tuned on the 75 % proper-training part only (the conformal code of r2_part4).
+2. CatBoost with library defaults through the unchanged code of the first version (predict_tiers.py,
+   Mondrian on, as run.py ran it for runs/2026-07-31_142807_fc-ff) on the corrected data. Next to r2_part4
    it separates the effect of the data corrections from the effect of the new
    conformal set-up.
 
@@ -32,7 +32,7 @@ TUNED_BASES = ("XGBoost", "ExtraTrees")
 
 
 def r1_default(base):
-    """The R1 path on the corrected data: library defaults, Mondrian fly-ash bands."""
+    """The path of the first version on the corrected data: library defaults, Mondrian fly-ash bands."""
     conf = CONFIG["conformal"]
     frames = []
     for target in TARGETS:

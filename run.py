@@ -1,20 +1,20 @@
 """
-run.py  (M1 version)
+run.py  (first version of the pipeline)
 --------------------
 Entry point for the group-aware benchmark of the article.
 
 Usage:
     python run.py --target fc          # one target
     python run.py --target both        # fc then ff
-    python run.py --target fc --tune   # M2 mode: nested tuning ON
+    python run.py --target fc --tune   # nested tuning ON
     python run.py --target fc --random-arm   # add the plain-KFold arm
 
 Each invocation writes a self-contained per-run folder:
     runs/<timestamp>_<target(s)>/
-        cv_metrics.csv        per-fold rows (M4 file 1)
+        cv_metrics.csv        per-fold rows
         cv_summary.csv        mean +/- sd (ddof=1) leaderboard
-        fold_assignments.csv  row -> group_id -> outer fold (M4 file 2)
-        environment.txt       pip freeze + seed (M4 file 4)
+        fold_assignments.csv  row -> group_id -> outer fold
+        environment.txt       pip freeze + seed
         run_config.json       exact settings + verified input hashes
 
 Pipeline order per target: verify hashes -> load + flag-drop -> build
@@ -145,7 +145,7 @@ def main():
      .to_csv(out_dir / "fold_assignments.csv", index=False))
     summary.to_csv(out_dir / "cv_summary.csv", index=False)
 
-    # ---- M3/M4: conformal tier predictions ---------------------------------
+    # ---- conformal tier predictions ---------------------------------
     if args.conformal:
         from scripts.data_prep import load_training
         from scripts.models import make_model_factory
@@ -184,8 +184,8 @@ def main():
               f"({len(intervals)} rows) + coverage_summary.csv")
         print(cov.to_string(index=False))
 
-        # ---- M4 data outputs that figures depend on (run BEFORE figures) ---
-        # SHAP importance CSVs (feed the F-SHAP 2-panel figure)
+        # ---- data outputs that figures depend on (run BEFORE figures) ---
+        # SHAP importance CSVs (feed the two-panel SHAP figure)
         try:
             from scripts.shap_analysis import run_shap
             for target in targets:
@@ -194,7 +194,7 @@ def main():
         except Exception as e:
             print(f"[run] SHAP step failed (non-fatal): {type(e).__name__}: {e}")
 
-        # MOR-55 sensitivity CSV (feeds F-SENS-MOR); ff only, needs Tier B-FS
+        # MOR-55 sensitivity CSV (feeds the MOR-sensitivity figure); ff only, needs Tier B-FS
         try:
             if "ff" in targets:
                 from scripts.sensitivity_mor import build_sensitivity_mor
@@ -205,7 +205,7 @@ def main():
             print(f"[run] MOR sensitivity step failed (non-fatal): "
                   f"{type(e).__name__}: {e}")
 
-        # ---- M4 figures (vector PDF) + simplified Excel (from the CSVs) -----
+        # ---- figures (vector PDF) + simplified Excel (from the CSVs) -----
         try:
             from scripts.visualize import generate_all
             figs = generate_all(out_dir, targets=tuple(targets))
@@ -220,7 +220,7 @@ def main():
         except Exception as e:
             print(f"[run] Excel step failed (non-fatal): {type(e).__name__}: {e}")
 
-    # M4 file 4: environment snapshot (reproducibility record)
+    # environment snapshot (reproducibility record)
     freeze = subprocess.run([sys.executable, "-m", "pip", "freeze"],
                             capture_output=True, text=True).stdout
     (out_dir / "environment.txt").write_text(

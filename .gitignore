@@ -1,4 +1,4 @@
-# Raw data files — never commit (immutable, live on shared drive)
+# Raw data files — never commit (immutable; not distributed here, except data/raw/tierC_targets_C6.csv)
 data/raw/*.xlsx
 data/raw/*.xls
 data/processed/*

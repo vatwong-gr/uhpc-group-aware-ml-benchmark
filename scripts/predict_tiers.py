@@ -1,14 +1,14 @@
 """
-predict_tiers.py  (M3/M4 -- external-tier predictions + intervals)
+predict_tiers.py  (external-tier predictions + intervals)
 ------------------------------------------------------------------
-The model used here is CatBoost with library defaults (500 iterations), selected
+In the archived run.py runs the model is CatBoost with library defaults (500 iterations), selected
 as the single algorithm with the lowest group-wise CV RMSE, excluding Stack.
 For a target, this:
   1. fits it on the 75% proper-training groups and calibrates the intervals
      on the held-out 25% (split group-wise; see conformal.py),
   2. produces point predictions + split-conformal intervals for each
      external tier, and
-  3. returns tidy rows for the M4 predictions_intervals.csv contract:
+  3. returns tidy rows for the predictions_intervals.csv layout:
      target, tier, row_id, y_true, y_pred, lo, hi, method, alpha (+ fa_band,
      final_role where relevant).
 
@@ -17,7 +17,7 @@ TIERS
     - Tier B  (Marani-651): COMMON12 features, sand+coarse merged at runtime
     - Tier C  (MSU 11):     FULL features, run TWICE (cement grade 42.5/52.5)
   ff:
-    - Tier B-FS (Malik 301): COMMON12 features; report ONLY the 235
+    - Tier B-FS (Malik, 290 after C4/C5): COMMON12 features; report ONLY the 224
       in_domain_headline rows for coverage; the 66 OOD_diagnostic rows are
       predicted but flagged final_role=OOD_diagnostic, NEVER pooled into
       headline coverage.
@@ -101,7 +101,7 @@ def predict_all_tiers(model_factory, df_train, target, *, alpha=0.10,
                             mondrian=mondrian, fa_edges=fa_edges)
         frames.append(res.predictions)
 
-    # ---- Tier B-FS (ff only): Malik-301, COMMON12, OOD kept separate ------
+    # ---- Tier B-FS (ff only): Malik-290 after C4/C5, COMMON12, OOD kept separate ------
     if target == "ff":
         malik = load_tier_bfs(verify=False)
         Xbfs = malik[Xtr12.columns]

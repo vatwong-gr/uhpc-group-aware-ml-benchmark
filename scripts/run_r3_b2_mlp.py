@@ -1,8 +1,8 @@
-"""R3 B2: MLP with the alpha grid extended upward.
+"""MLP with the alpha grid extended upward (run r3_b2_mlp).
 
-Only MLP is rerun, in the repeated benchmark of R2 Part 5.4: seeds 42-51, grouped
-and random arms with the same seed, FULL, fc and ff. The grid is Part 4's MLP
-grid with alpha = {1e-4 ... 100}; nothing else changes. The folds must equal
+Only MLP is rerun, in the repeated benchmark of r2_part5_4: seeds 42-51, grouped
+and random arms with the same seed, FULL, fc and ff. The grid is the MLP
+grid of r2_part4 with alpha = {1e-4 ... 100}; nothing else changes. The folds must equal
 runs/r2_part5_4/fold_assignments.csv row for row, checked after seed 42 and at
 the end.
 

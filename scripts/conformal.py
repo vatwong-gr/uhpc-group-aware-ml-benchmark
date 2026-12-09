@@ -1,5 +1,5 @@
 """
-conformal.py  (M3 -- conformal prediction intervals)
+conformal.py  (conformal prediction intervals)
 ----------------------------------------------------
 The intervals of the article use two functions of this module only:
 group_safe_calibration_split (the group-wise 75/25 split) and
@@ -150,7 +150,7 @@ def conformal_plain(estimator, X_train, y_train, groups_train,
 def _fa_band(fa_values, edges=(15.0, 30.0)):
     """
     Map fly-ash content (kg/m3) to a band label. Default edges split into
-    low / mid / high; tweak via config as the protocol firms up. Returns a
+    low / mid / high; set in config.yaml (conformal.fa_edges). Returns a
     pandas Series of string labels aligned to the input index.
     """
     fa = pd.Series(np.asarray(fa_values, dtype=float))
@@ -170,7 +170,7 @@ def conformal_mondrian(estimator, X_train, y_train, groups_train, fa_train,
     proper-train, then within EACH fa band calibrate its own conformal
     quantile on that band's calibration rows and apply it to that band's
     eval rows. Bands with too few calibration rows fall back to the pooled
-    calibration (flagged), so we never emit a nonsense interval.
+    calibration (flagged), so an unreliable band quantile is never used.
     """
     confidence_level = 1 - alpha
     proper_idx, calib_idx = group_safe_calibration_split(
@@ -189,7 +189,7 @@ def conformal_mondrian(estimator, X_train, y_train, groups_train, fa_train,
     # Finite-sample split-conformal quantile: use the
     # ceil((n+1)(1-alpha))/n level, not a plain (1-alpha) quantile. On small
     # calibration sets a plain quantile slightly UNDER-covers; this correction
-    # restores the exact 1-alpha guarantee. Guard the level at <=1.0.
+    # restores the 1-alpha coverage guarantee. Guard the level at <=1.0.
     pooled_q = _conformal_quantile(resid_c, alpha)
 
     band_q = {}
@@ -232,7 +232,7 @@ def conformal_cv_tier(prebuilt_pipeline, X, y, groups, fa, row_ids, *, target,
     them, handled by conformal_mondrian), and the held-out fold receives
     Mondrian split-conformal intervals. Concatenated across folds, this
     gives one out-of-fold interval per training row -- the in-domain
-    coverage that Tier C should corroborate and Tier B should degrade from.
+    coverage against which Tiers B and C are compared.
 
     prebuilt_pipeline: an UNFITTED pipeline already matched to X's columns
     (conformal_mondrian clones it per fold, so one instance is safe to pass).

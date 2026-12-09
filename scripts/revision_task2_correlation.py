@@ -2,7 +2,7 @@
 
 Writes, per target, the full correlation matrix (CSV), a heatmap (PDF + PNG),
 and the list of pairs with |rho| > 0.6. Uses the flag-cleaned training rows
-(618 fc / 316 ff) and the 24 FULL inputs exactly as the models received them.
+(613 fc / 316 ff) and the 24 FULL inputs exactly as the models received them.
 
     python -m scripts.revision_task2_correlation runs/<new_folder>
 """

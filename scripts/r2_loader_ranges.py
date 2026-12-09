@@ -1,4 +1,4 @@
-"""6g: range of every COMMON12 input in each loader, after the R2 corrections.
+"""Range of every COMMON12 input in each loader, after the load-time corrections.
 
 A unit error shows up as one dataset sitting far outside the others (the Malik
 fibre error looked like 36-624 against 0-8), so this table supports the

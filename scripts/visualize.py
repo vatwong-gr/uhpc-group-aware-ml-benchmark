@@ -1,19 +1,18 @@
 """
-visualize.py  (M4 -- figures generated from the run output CSVs)
+visualize.py  (figures generated from the run output CSVs)
 ---------------------------------------------------------------
 Every figure is generated FROM the committed output CSVs (cv_summary.csv,
 predictions_intervals.csv) -- never from in-memory numbers -- so each figure
 is reproducible from the run folder alone and matches the audited data
-exactly (rule: figures = png + the script that made them, no
-screenshots).
+exactly.
 
 Figures produced (per run folder, into figures/):
-  1. leaderboard_<target>.png       ranked R2 with error bars (group/full)
-  2. optimism_gap_<target>.png      dumbbell: group vs random R2 (FLAGSHIP)
-  3. size_ablation_<target>.png     full vs nosize R2 (feature-level check)
-  4. parity_<target>.png            predicted vs actual per external tier
-  5. coverage_<target>.png          empirical coverage per tier vs 90% target
-  6. interval_width_<target>.png    interval width distribution per tier
+  1. leaderboard_<target>.pdf       ranked R2 with error bars (group/full)
+  2. optimism_gap_<target>.pdf      dumbbell: group vs random R2 (key figure)
+  3. size_ablation_<target>.pdf     full vs nosize R2 (feature-level check)
+  4. parity_<target>.pdf            predicted vs actual per external tier
+  5. coverage_<target>.pdf          empirical coverage per tier vs 90% target
+  6. interval_width_<target>.pdf    interval width distribution per tier
 
 Design choices are deliberately plain and legible (no chartjunk): one idea
 per figure, direct labels, a reference line where a target exists.
@@ -65,7 +64,7 @@ TARGET_LABEL = {"fc": "Compressive strength (fc)", "ff": "Flexural strength (ff)
 UNIT = "MPa"
 
 # Output format(s). The journal needs VECTOR figures, so PDF is the default.
-# PNG can be added for quick preview; the manuscript uses the PDF.
+# PNG can be added for quick preview; the article uses the PDF.
 SAVE_FORMATS = ("pdf",)
 
 ALGO_ORDER = ["Ridge", "ElasticNet", "SVR", "MLP", "RandomForest", "ExtraTrees",
@@ -85,7 +84,7 @@ plt.rcParams.update({
 
 # ---------------------------------------------------------------------------
 # Journal-style axis labels. Single source of truth: raw column / quantity
-# name -> the label the manuscript uses. Applied via axis_label() so wording
+# name -> the label the article uses. Applied via axis_label() so wording
 # and maths formatting stay consistent everywhere.
 # ---------------------------------------------------------------------------
 LABELS = {
@@ -265,7 +264,7 @@ def _parity_panel(ax, s, title, envelope=0.10):
     _style(ax)
 
 
-# tier -> panel title; the 3 panels the spec asks for (CV / Tier B / Tier C).
+# tier -> panel title; the three panels (CV / Tier B / Tier C).
 def _parity_tier_map(target):
     if target == "fc":
         return [("CV_indomain", "CV (in-domain)"),
@@ -353,10 +352,10 @@ def fig_interval_width(intervals, target, out_dir):
 
 
 # ---------------------------------------------------------------- driver
-# ---------------------------------------------------------------- F-INTERVALS
+# ---------------------------------------------------------------- intervals figure
 def fig_intervals(intervals, target, out_dir, tier="TierB_Marani", alpha=0.10):
     """
-    F-INTERVALS: sorted predictions with their conformal band on an external
+    Intervals figure: sorted predictions with their conformal band on an external
     tier. x = record rank (sorted by predicted), y = strength; shaded band =
     [lo, hi]; dots = measured; coverage + mean width in the subtitle.
     """
@@ -394,10 +393,10 @@ def fig_intervals(intervals, target, out_dir, tier="TierB_Marani", alpha=0.10):
     return _save(fig, out_dir / f"intervals_{target}.png")
 
 
-# ---------------------------------------------------------------- F-MSU
+# ---------------------------------------------------------------- experimental-mixtures figure
 def fig_msu(intervals, target, out_dir):
     """
-    F-MSU: the 11 MSU Tier-C mixes with their conformal intervals as whiskers,
+    Experimental-mixtures figure: the 11 MSU Tier-C mixes with their conformal intervals as whiskers,
     ±10% envelope, and in-domain (M001-M006) vs RPC-CA (M007-M011) marked by
     filled vs hollow markers. Small-N by design.
     """
@@ -439,10 +438,10 @@ def fig_msu(intervals, target, out_dir):
     return _save(fig, out_dir / f"msu_{target}.png")
 
 
-# ---------------------------------------------------------------- F-OOD
+# ---------------------------------------------------------------- OOD-width figure
 def fig_ood(intervals, target, out_dir, boundary=41.5):
     """
-    F-OOD (ff only): interval width vs true ff, in-domain headline vs
+    OOD-width figure (ff only): interval width vs true ff, in-domain headline vs
     OOD-diagnostic by colour+shape, with a dashed line at the V1-FS boundary.
     Shows that intervals widen / behave differently out of distribution.
     """
@@ -476,10 +475,10 @@ def fig_ood(intervals, target, out_dir, boundary=41.5):
     return _save(fig, out_dir / f"ood_{target}.png")
 
 
-# ---------------------------------------------------------------- F-SHAP (2-panel)
+# ---------------------------------------------------------------- two-panel SHAP figure
 def fig_shap_2panel(run_dir, out_dir, top_n=12):
     """
-    F-SHAP: single 2-panel figure, (a) fc and (b) ff, each a horizontal bar of
+    SHAP figure: single 2-panel figure, (a) fc and (b) ff, each a horizontal bar of
     mean|SHAP| from feature_importance_<target>.csv. Numbers quoted directly
     from the CSV. Returns None if a CSV is missing.
     """
@@ -502,10 +501,10 @@ def fig_shap_2panel(run_dir, out_dir, top_n=12):
     return _save(fig, out_dir / "shap_2panel.png")
 
 
-# ---------------------------------------------------------------- F-SENS-MOR
+# ---------------------------------------------------------------- MOR-sensitivity figure
 def fig_sens_mor(run_dir, out_dir):
     """
-    F-SENS-MOR (Suppl. S5): grouped bars comparing the ff model on the strict
+    MOR-sensitivity figure (Suppl. S5): grouped bars comparing the ff model on the strict
     MOR-55 subset vs the full Tier B-FS set, across RMSE / R² / coverage.
     Reads sensitivity_mor55.csv (built by sensitivity_mor.py). Returns None if
     that file is absent.
@@ -559,14 +558,14 @@ def generate_all(run_dir, targets=("fc", "ff")):
             made.append(fig_coverage(intervals, target, out_dir))
             made.append(fig_interval_width(intervals, target, out_dir))
             made.append(fig_msu(intervals, target, out_dir))
-            # F-INTERVALS: fc on Tier B (Marani); ff on Tier B-FS (Malik)
+            # intervals figure: fc on Tier B (Marani); ff on Tier B-FS (Malik)
             itier = "TierB_Marani" if target == "fc" else "TierBFS_Malik"
             made.append(fig_intervals(intervals, target, out_dir, tier=itier))
-            if target == "ff":                       # F-OOD is ff-only
+            if target == "ff":                       # the OOD-width figure is ff-only
                 made.append(fig_ood(intervals, target, out_dir))
-    # F-SHAP 2-panel (both targets in one figure)
+    # two-panel SHAP figure (both targets in one figure)
     made.append(fig_shap_2panel(run_dir, out_dir))
-    # F-SENS-MOR (supplementary; needs sensitivity_mor55.csv)
+    # MOR-sensitivity figure (supplementary; needs sensitivity_mor55.csv)
     made.append(fig_sens_mor(run_dir, out_dir))
     return [m for m in made if m is not None]
 

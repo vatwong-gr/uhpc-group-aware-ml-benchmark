@@ -1,5 +1,5 @@
 """
-build_excel_summary.py  (M4 -- simplified results workbook)
+build_excel_summary.py  (simplified results workbook)
 -----------------------------------------------------------
 Turns a run folder's contract CSVs into ONE readable, formula-linked
 Excel workbook for humans (a simplified Excel with the key tables).
@@ -14,7 +14,7 @@ Sheets:
   Leaderboard_fc / _ff  ranked R2 (group/full), formula-linked
   OptimismGap_fc / _ff  group vs random R2, gap = formula
   Coverage              per-tier empirical coverage vs 90% target
-  Embedded figures are NOT inserted here (kept as PNGs in figures/);
+  Embedded figures are NOT inserted here (kept in figures/);
   this file stays lightweight and recalculable.
 """
 

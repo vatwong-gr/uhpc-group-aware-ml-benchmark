@@ -1,7 +1,7 @@
-"""Export the 15 R2 input matrices for KUCSC's cell-by-cell check.
+"""Export the 15 input matrices of the revised runs for a cell-by-cell check.
 
-No model is fitted. Each matrix is checked against reference_matrices_R2_schema.md
-(row count, column count, first row_id, unique row_ids) before anything is written.
+No model is fitted. Each matrix is checked against a reference schema (not in this
+repository: row count, column count, first row_id, unique row_ids) before anything is written.
 
     python -m scripts.export_input_matrices_r2 --out runs/r2_input_matrices
 """
@@ -19,7 +19,7 @@ from scripts.revision_provenance import record_environment, require_clean
 PROTOCOL_SHA256 = "28a0c5e30a7556ef9df11a44c9a17a38262d9fabdcb4ea30760a4585014022df"
 PATCH_SHA256 = "376d64f991aeb4681b964f5744ea6bddeb88deb076a55ec86550de2c8d335314"
 
-# Column sets copied from reference_matrices_R2_schema.md (kept separate from
+# Column sets copied from the reference schema (kept separate from
 # data_prep so the check does not compare the code with itself).
 FULL = ["cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3", "nano_silica_kg_m3",
         "limestone_kg_m3", "sand_kg_m3", "coarse_agg_kg_m3", "max_agg_size_mm", "quartz_powder_kg_m3",
@@ -30,7 +30,7 @@ COMMON12 = ["cement_kg_m3", "fly_ash_kg_m3", "slag_kg_m3", "silica_fume_kg_m3", 
             "limestone_kg_m3", "quartz_powder_kg_m3", "sand_merged_kg_m3", "water_kg_m3",
             "superplasticizer_kg_m3", "steel_fiber_pct", "curing_days"]
 
-# file name -> (rows, columns, first row_id), from reference_matrices_R2_schema.md
+# file name -> (rows, columns, first row_id), from the reference schema
 SCHEMA = {
     "V1_fc_FULL": (613, 26, "V1_CS_0001"),
     "V1_fc_COMMON12": (613, 14, "V1_CS_0001"),

@@ -1,6 +1,6 @@
-"""6f: Tier B-FS records that still share a prediction after the fibre fix (C0).
+"""Tier B-FS records that still share a prediction after the fibre fix (C0).
 
-Reads the committed per-record predictions of Part 4 and 5.2; no model is fitted.
+Reads the committed per-record predictions of runs/r2_part4 and runs/r2_part5_2; no model is fitted.
 For each group of records with the same prediction it records whether their
 COMMON12 inputs are identical (then the same prediction is expected) and, if not,
 which inputs differ and whether those values all lie beyond the V1 flexural

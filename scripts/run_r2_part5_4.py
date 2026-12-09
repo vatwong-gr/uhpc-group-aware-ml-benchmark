@@ -1,12 +1,12 @@
-"""R2 Part 5.4: repeated cross-validation for the optimism gap (protocol, part 5.4).
+"""Run r2_part5_4: repeated cross-validation for the optimism gap.
 
 Ten repeats, seeds 42-51. In each repeat both arms use the same seed:
 GroupKFold(5, shuffle=True) and KFold(5, shuffle=True), so they pair up repeat
 by repeat. All 10 algorithms, FULL, fc and ff, nested tuning as in the benchmark
-with Part 4's final grids; the models keep random_state 42. The random arm at
-seed 42 is Part 4's random arm and must reproduce it before the other repeats
-run. Results are written after every repeat. KUCSC computes the confidence
-intervals from the per-repeat, per-fold scores.
+with the final grids of r2_part4; the models keep random_state 42. The random arm at
+seed 42 is the random arm of r2_part4 and must reproduce it before the other repeats
+run. Results are written after every repeat. The confidence
+intervals are computed afterwards from the per-repeat, per-fold scores.
 
     python -m scripts.run_r2_part5_4 --out runs/r2_part5_4
 """
@@ -61,7 +61,7 @@ def run_repeat(frames, seed, grids, preds):
 
 
 def reproduction_check(metrics_42, part4_dir):
-    """Random arm at seed 42 against Part 4's random arm (FULL), mean R2."""
+    """Random arm at seed 42 against the random arm of r2_part4 (FULL), mean R2."""
     mine = summarise(metrics_42[metrics_42.split_mode == "random"])
     p4 = pd.read_csv(Path(part4_dir) / "cv_summary.csv")
     p4 = p4[(p4.split_mode == "random") & (p4.size_config == "full")]

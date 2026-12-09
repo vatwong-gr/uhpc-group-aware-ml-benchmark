@@ -1,7 +1,7 @@
-"""Model inputs for the R2 runs.
+"""Model inputs for the runs of the revised article.
 
-Built in one place so that the matrices exported for KUCSC's check and the
-matrices the R2 runs fit on are the same objects. Tier handling follows
+Built in one place so that the matrices exported for checking and the
+matrices the revised runs fit on are the same objects. Tier handling follows
 predict_tiers.py: COMMON12 for Tier B and B-FS, FULL for Tier C, and the
 grade 52.5 arm of Tier C relabels cement_strength_mpa only.
 """

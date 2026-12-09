@@ -1,4 +1,4 @@
-"""Shared pieces of the R3 runs (protocol PROTOCOL_R3_points5_9.md)."""
+"""Shared pieces of the runs r3_b2 to r3_b5."""
 
 import os
 import platform
@@ -13,7 +13,7 @@ PACKAGES = ("scikit-learn", "numpy", "pandas", "scipy", "xgboost", "lightgbm", "
 
 
 def run_info(device="cpu"):
-    """Versions, device and thread counts for run_config.json (B10 reading 1)."""
+    """Versions, device and thread counts for run_config.json."""
     versions = {}
     for name in PACKAGES:
         try:
@@ -25,7 +25,7 @@ def run_info(device="cpu"):
 
 
 def same_folds(new, reference_file, seeds):
-    """Row-for-row comparison of fold assignments with an R2 run (B0 item 4)."""
+    """Row-for-row comparison of fold assignments with an earlier run."""
     key = ["seed", "target", "split_mode", "row_id"]
     ref = pd.read_csv(reference_file)
     ref = ref[ref.seed.isin(seeds)]

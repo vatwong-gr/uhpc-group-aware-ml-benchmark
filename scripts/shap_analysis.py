@@ -1,8 +1,8 @@
 """
-shap_analysis.py  (M4 -- feature importance via SHAP)
+shap_analysis.py  (feature importance via SHAP)
 -----------------------------------------------------
 Explains WHICH mix variables drive the model's predictions, as the
-manuscript's "SHAP sanity check" (does the model rely on physically
+article's "SHAP sanity check" (does the model rely on physically
 sensible features, e.g. w/b, age, silica fume -- not on artefacts?).
 
 Design:
@@ -50,8 +50,8 @@ def run_shap(run_dir, target, best_algo, *, config="FULL", seed=42,
     Fit best_algo on the full training data for `target`, compute SHAP
     values, and write the importance CSV + two plots into run_dir/figures/.
     Returns the ranked importance DataFrame.
-    pipeline: an already fitted pipeline to explain (R2: CatBoost tuned on the
-    full training set). If None, best_algo is built with library defaults (R1).
+    pipeline: an already fitted pipeline to explain (revised runs: CatBoost tuned on the
+    full training set). If None, best_algo is built with library defaults (first version).
     """
     run_dir = Path(run_dir)
     fig_dir = run_dir / "figures"; fig_dir.mkdir(exist_ok=True)

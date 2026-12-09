@@ -1,4 +1,4 @@
-"""R2 conformal fits rebuilt for the R3 interval methods (B3, B5).
+"""Fits of runs/r2_part5_2b rebuilt for the new interval methods.
 
 Every fit of runs/r2_part5_2b is rebuilt from its saved tuned settings (no grid
 search) on the same group-wise calibration split, and the refitted predictions
@@ -26,7 +26,7 @@ from scripts.run_r2_part4 import SEED
 R2_RUN = Path("runs/r2_part5_2b")
 BASES = ("CatBoost", "XGBoost", "ExtraTrees")
 REFIT_TOL = 1e-9
-# KUCSC clarifications of 17-19 Nov, recorded in each run_config.json
+# Settings fixed for the runs, recorded in each run_config.json
 CLARIFICATIONS = {
     "1": "B2 limitation rule counted per arm; met if either arm meets it",
     "2": "B5 crossed quantiles sorted on calibration and evaluation records, counted separately",
@@ -40,7 +40,7 @@ CLARIFICATIONS = {
 
 
 class Fit:
-    """One R2 fit: its training rows, evaluation sets and tuned settings."""
+    """One fit of runs/r2_part5_2b: its training rows, evaluation sets and tuned settings."""
 
     def __init__(self, target, model, outer_fold, X, y, groups, evals):
         self.target, self.model, self.outer_fold = target, model, outer_fold
@@ -55,7 +55,7 @@ def _eval_set(X, y, ids, tier, **extra):
 
 
 def r2_fits(mats, target):
-    """The fits R2 made for one target, in the order of r2_tiers."""
+    """The fits of runs/r2_part5_2b for one target, in the order of r2_tiers."""
     fits = []
     X, y, groups, ids = T.training(mats, target, "FULL")
     for fold, (tr, te) in enumerate(GroupKFold(n_splits=5).split(X, y, groups)):
@@ -112,7 +112,7 @@ def r2_predictions(run=R2_RUN):
 
 
 def check_refit(model, fit, base, seed, reference):
-    """Largest |refitted y_pred - R2 y_pred| over the fit's evaluation rows."""
+    """Largest |refitted y_pred - stored y_pred| over the fit's evaluation rows."""
     worst = 0.0
     for e in fit.evals:
         ref = reference.loc[[(base, seed, fit.target, e["tier"], i) for i in e["ids"]]].to_numpy()

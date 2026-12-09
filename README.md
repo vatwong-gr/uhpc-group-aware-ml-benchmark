@@ -123,9 +123,9 @@ The files in `runs/r3_b4_tabpfn` and `runs/r3_b4_tabpfn_repeat42` are outputs of
 
 ## The Tier C target file
 
-`data/raw/tierC_targets_C6.csv` gives the 28-day strengths of the eleven experimental mixtures. The specimen-level results of M010 and M011 are not included: they belong to a separate project at the testing laboratory and are available from the corresponding author on reasonable request with the permission of that project. Their means are included, and the pipeline reads only the column `mean_mpa_C6`.
+`data/raw/tierC_targets_C6.csv` gives the 28-day strengths of the eleven experimental mixtures. The specimen-level results of M010 and M011, and their standard deviations and coefficients of variation, are not included: they belong to a separate project at the testing laboratory and are available from the corresponding author on reasonable request with the permission of that project. Their means are included, and the pipeline reads only the column `mean_mpa_C6`.
 
-The run records of `runs/r2_part4`, `r2_part5_2`, `r2_part5_2b` and `r2_part5_3` carry the SHA-256 of the full target file used at run time. The published file differs from it in the specimen-level cells of M010 and M011, which are empty, and in three columns that the pipeline does not read and that are not included; that hash therefore does not match the published file, while every Tier C target is the same.
+The run records of `runs/r2_part4`, `r2_part5_2`, `r2_part5_2b` and `r2_part5_3` carry the SHA-256 of the full target file used at run time. The published file differs from it in the specimen-level, standard-deviation and coefficient-of-variation cells of M010 and M011, which are empty, and in three columns that the pipeline does not read and that are not included; that hash therefore does not match the published file, while every Tier C target is the same.
 
 ## What was removed from the history
 

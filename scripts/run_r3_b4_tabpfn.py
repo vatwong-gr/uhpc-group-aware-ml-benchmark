@@ -1,7 +1,7 @@
-"""R3 B4: TabPFN as an additional baseline.
+"""TabPFN as an additional baseline (run r3_b4_tabpfn).
 
 TabPFNRegressor with its default settings and random_state = repeat seed, in the
-repeated benchmark of R2 Part 5.4: seeds 42-51, grouped and random arms with the
+repeated benchmark of r2_part5_4: seeds 42-51, grouped and random arms with the
 same seed, FULL, fc and ff. No tuning, no target transform; the inputs go through
 the tree ensembles' preprocessing (one-hot categorical as numeric columns). The
 folds must equal runs/r2_part5_4/fold_assignments.csv row for row. Any failed fold
@@ -84,7 +84,7 @@ def run_seed(frames, seed, device, preds):
 
 
 def compare_with_r2(metrics, seeds):
-    """TabPFN beside the ten R2 algorithms: mean R2 per target and arm, and the gap."""
+    """TabPFN beside the ten algorithms of r2_part5_4: mean R2 per target and arm, and the gap."""
     r2 = pd.read_csv(R2_RUN / "cv_metrics.csv").query("seed in @seeds")
     both = pd.concat([r2, metrics], ignore_index=True)
     r2_mean = both.groupby(["target", "algorithm", "split_mode"]).R2.mean().unstack("split_mode")

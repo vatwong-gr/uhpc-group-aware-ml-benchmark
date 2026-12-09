@@ -1,19 +1,19 @@
 """
 sanity_checks.py - standalone leakage & integrity checks for the pipeline.
 
-Run this yourself BEFORE every push. Every check prints [PASS]/[FAIL]/[SKIP];
+Run this after every run, before reporting its numbers. Every check prints [PASS]/[FAIL]/[SKIP];
 exit code is 1 if anything FAILs.
 
 Usage:
     python sanity_checks.py --data <Mahjoubi2021_V1_labeled.xlsx> \
-        [--folds results/fold_assignments.csv] \
-        [--intervals results/predictions_intervals.csv] \
-        [--metrics results/cv_metrics.csv]
+        [--folds runs/<folder>/fold_assignments.csv] \
+        [--intervals runs/<folder>/predictions_intervals.csv] \
+        [--metrics runs/<folder>/cv_metrics.csv]
 
 File formats expected = the output files written by run.py.
 The dataset file is opened READ-ONLY and never modified.
 
-Two layers (R2): the raw-file check confirms the Excel file is untouched;
+Two layers: the raw-file check confirms the Excel file is untouched;
 the corrected-data check runs the pipeline's own loaders (data_prep), so the
 row and group counts include the load-time corrections C0, C1, C4 and C5.
 """
@@ -37,7 +37,7 @@ COMP_COLS = [
 SHEETS = {"fc": "Compressive strength", "ff": "Flexural strength"}
 EXPECTED_OK = {"fc": 618, "ff": 316}   # raw file, data_flag == ok
 
-# Corrected data as returned by data_prep (R2 load-time corrections).
+# Corrected data as returned by data_prep (load-time corrections C0-C6).
 EXPECTED_CORRECTED = {
     "V1 fc rows": 613,                # 618 - 5 removed by C5 (V1_CS_0173..0177)
     "V1 ff rows": 316,                # C1 changes 29 values, removes no rows
@@ -49,7 +49,7 @@ EXPECTED_CORRECTED = {
     "Tier C MSU fc rows": 11,         # unchanged
     "Tier C MSU ff rows": 11,         # unchanged
 }
-# 5.5 (--as-published): V1 without C1 and C5; the other sets keep their corrections
+# runs/r2_part5_5 (--as-published): V1 without C1 and C5; the other sets keep their corrections
 EXPECTED_AS_PUBLISHED = {**EXPECTED_CORRECTED, "V1 fc rows": 618, "V1 fc groups": 199}
 VALID_TARGETS = set(SHEETS)
 COVERAGE_LO, COVERAGE_HI = 0.85, 0.95

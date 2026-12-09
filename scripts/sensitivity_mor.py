@@ -1,8 +1,8 @@
 """
-sensitivity_mor.py  (M4 supplementary -- MOR-55 vs all-rows sensitivity)
+sensitivity_mor.py  (supplementary -- MOR-55 vs all-rows sensitivity)
 ------------------------------------------------------------------------
-Supplementary robustness check (F-SENS-MOR,
-Supplementary S5): does the flexural (ff) model behave differently on the
+Supplementary robustness check (MOR-sensitivity figure,
+Supplementary Section S5): does the flexural (ff) model behave differently on the
 55 rows whose flexural value was measured by the strict Modulus-of-Rupture
 (MOR) standard, versus all Tier B-FS records (290 after C4/C5) (which mix MOR with the
 looser 'peak' readings)?
@@ -48,7 +48,7 @@ def build_sensitivity_mor(run_dir):
     """
     Generate sensitivity_mor55.csv in run_dir. Returns the DataFrame.
     Groups: 'MOR_only' (ff_source == MOR), 'peak_only', and 'all' (every
-    Tier B-FS row; 290 after the R2 corrections C4 and C5).
+    Tier B-FS row; 290 after the corrections C4 and C5).
     """
     run_dir = Path(run_dir)
     preds = pd.read_csv(run_dir / "predictions_intervals.csv")

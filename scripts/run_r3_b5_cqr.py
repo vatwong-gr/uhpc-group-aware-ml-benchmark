@@ -1,12 +1,12 @@
-"""R3 B5: conformalised quantile regression (Romano et al., 2019).
+"""Conformalised quantile regression (Romano et al., 2019; run r3_b5_cqr).
 
-For each R2 fit (three base models, split seeds 42-51) the point model is
-refitted from its saved tuned settings and checked against R2. Lower and upper
+For each fit of r2_part5_2b (three base models, split seeds 42-51) the point model is
+refitted from its saved tuned settings and checked against that run. Lower and upper
 quantile models (0.05, 0.95) keep the same tuned settings with only the loss
 changed, random_state 42. Crossed quantiles are sorted, and counted separately
 on the calibration and evaluation records. Scores E = max(qlo - y, y - qhi) on
 the calibration part give Qhat; the interval is [qlo - Qhat, qhi + Qhat].
-Runs in the rpc_r3 environment (quantile-forest).
+Needs the package quantile-forest (version in runs/r3_b5_cqr/environment.txt).
 
     python -m scripts.run_r3_b5_cqr --out runs/r3_b5_cqr
 """

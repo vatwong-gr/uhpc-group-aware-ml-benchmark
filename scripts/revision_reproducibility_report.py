@@ -1,5 +1,5 @@
-"""Reproducibility answers for the ML01 revision, read from the code and the
-official run rather than typed by hand.
+"""Reproducibility details for the revision, read from the code and the
+reference run (runs/2026-07-31_142807_fc-ff) rather than typed by hand.
 
   A      search spaces, grid sizes, number of fits, selected values per outer
          fold, and seeds, for every algorithm
